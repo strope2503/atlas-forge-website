@@ -458,7 +458,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
       </div>
       <div id="ev-title" class="subtxt"></div>
       <div class="radial-stage">
-        <svg id="ev-svg" class="radial-svg" viewBox="0 0 1000 1000" role="img" aria-label="Everyone tree, all 1679 people, pinch to zoom"></svg>
+        <svg id="ev-svg" class="radial-svg" viewBox="0 0 1000 1000" role="img" aria-label="Everyone tree, all 1678 people, pinch to zoom"></svg>
         <div class="radial-hint">Pinch / drag to explore &middot; tap a face</div>
       </div>
       <div class="art-legend" id="ev-legend"></div>
@@ -561,10 +561,10 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   <section id="view-search" class="view" aria-label="Search All People">
     <div class="page">
       <h2>Search Tree</h2>
-      <div class="subtxt" id="sr-sub">Search all 1679 people by name, surname, town, or year.</div>
+      <div class="subtxt" id="sr-sub">Search all 1678 people by name, surname, town, or year.</div>
       <input id="sr-q" class="field" type="search" placeholder="e.g. Hindmand, Koefoot, Verdigre, 1902…">
       <div class="chips" id="sr-chips">
-        <button class="chip on" data-line="">All (1679)</button>
+        <button class="chip on" data-line="">All (1678)</button>
         <button class="chip" data-line="hindmand">Hindmand</button>
         <button class="chip" data-line="helen">Stoural</button>
         <button class="chip" data-line="mila">McDonald</button>
@@ -646,7 +646,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   </div>
 </div>
 
-<script src="data.js?v=1af3e2f8fdc9"></script>
+<script src="data.js?v=4634e2f8734a"></script>
 <script src="assets/hatch-maps.js"></script>
 <script src="assets/map_helpers.js"></script>
 <script>
@@ -923,7 +923,7 @@ function relHeadHtml(pid) {
 let focusId = D.meta.root_left;
 let focusTrail = [focusId];
 
-const parentsOf = p => (p.parents || []).filter(x => byId.has(x.person_id));
+const parentsOf = p => (p.parents || []).filter(x => byId.has(x.person_id) && x.relationship !== "ruled_down" && x.evidence_tier !== "ruled-down");
 const spousesOf = p => (p.spouses || []).map(x => x.person_id).filter(id => byId.has(id));
 // Children = union of the person's children array AND anyone whose parents
 // list names them (biological/adopted/step). Merge batches sometimes update
@@ -1221,8 +1221,9 @@ function renderSheetBody() {
       return `<button class="rel-chip" data-pid="${esc(r.id)}">${avatarHtml(r)}<div style="min-width:0;flex:1"><b>${esc(r.names.display)}</b><div class="st-meta">${esc(tag)} · ${esc(lifespan(r))}${viewerId && r.id !== viewerId ? " · " + esc(relLabel(r.id)) : ""}</div></div></button>`;
     };
     let out = "";
-    if (p.parents?.length) {
-      out += `<h3>Parents</h3>` + p.parents.map(par => chip(par.person_id, `${par.role} (${par.relationship}${par.evidence_tier !== "claim" ? ", " + par.evidence_tier : ""})`)).join("");
+    const displayParents = parentsOf(p);
+    if (displayParents.length) {
+      out += `<h3>Parents</h3>` + displayParents.map(par => chip(par.person_id, `${par.role} (${par.relationship}${par.evidence_tier !== "claim" ? ", " + par.evidence_tier : ""})`)).join("");
     }
     if (p.spouses?.length) {
       out += `<h3>Spouses</h3>` + p.spouses.map(s => chip(s.person_id, s.marriage_date?.year ? `Spouse · m. ${s.marriage_date.year}` : "Spouse")).join("");
@@ -1985,7 +1986,7 @@ function buildEveryoneLayout() {
   const adj = new Map(D.persons.map(p => [p.id, new Set()]));
   const link = (a, b) => { if (adj.has(a) && adj.has(b)) { adj.get(a).add(b); adj.get(b).add(a); } };
   for (const p of D.persons) {
-    for (const par of p.parents || []) link(p.id, par.person_id);
+    for (const par of p.parents || []) if (par.relationship !== "ruled_down" && par.evidence_tier !== "ruled-down") link(p.id, par.person_id);
     for (const c of p.children || []) link(p.id, c);
     for (const s of p.spouses || []) link(p.id, s.person_id);
   }
