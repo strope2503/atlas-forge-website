@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hindmand Family Tree — Research Tracker</title>
+<meta name="description" content="Hindmand / Hindman family genealogy research tracker: pedigree, evidence, migration timeline, and brick walls.">
+<style>
+:root{
+  --bg:#0b0e13; --panel:#12161f; --panel2:#171c28; --line:#262e40;
+  --text:#eef2f8; --muted:#9aa7bd; --gold:#d8b26a; --gold2:#f0d49a;
+  --green:#3ecf8e; --amber:#f5b84c; --red:#f26d6d; --blue:#5eb1ef; --violet:#b18cff;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 500px at 50% -120px,#1c2438 0%,var(--bg) 60%);color:var(--text);
+  font-family:Georgia,'Times New Roman',serif;line-height:1.55;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header{text-align:center;padding:34px 8px 10px}
+.eyebrow{font-family:system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+h1{font-size:clamp(34px,7vw,58px);font-weight:600;margin:8px 0 4px}
+h1 .amp{color:var(--gold);font-style:italic}
+.sub{color:var(--muted);font-style:italic;max-width:640px;margin:0 auto}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto;max-width:520px;opacity:.6}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-family:system-ui,sans-serif;font-size:13px;margin-bottom:8px}
+nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+nav a:active,nav a:hover{border-color:var(--gold);color:var(--gold2)}
+section{margin-top:40px}
+h2{font-size:clamp(24px,4.5vw,32px);font-weight:600;margin-bottom:6px}
+h2 .no{color:var(--gold);font-size:.62em;vertical-align:super;margin-right:8px;font-family:system-ui,sans-serif}
+.lede{color:var(--muted);max-width:760px;margin-bottom:18px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;border:1px solid;vertical-align:middle;white-space:nowrap}
+.tag.verified{color:var(--green);border-color:var(--green)}
+.tag.claim{color:var(--blue);border-color:var(--blue)}
+.tag.candidate{color:var(--amber);border-color:var(--amber)}
+.tag.ruled{color:var(--red);border-color:var(--red)}
+.tag.open{color:var(--violet);border-color:var(--violet)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);align-items:center}
+/* pedigree */
+.ped{display:flex;flex-direction:column;align-items:center;gap:0}
+.gen{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+.person{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;min-width:210px;max-width:320px;flex:1 1 210px;text-align:center}
+.person.key{border-color:var(--gold);box-shadow:0 0 0 1px rgba(216,178,106,.25),0 10px 30px rgba(0,0,0,.35)}
+.person.wall{border-style:dashed;border-color:var(--violet);background:rgba(177,140,255,.06)}
+.person .name{font-size:19px;font-weight:600}
+.person .dates{color:var(--gold2);font-size:14.5px}
+.person .place{color:var(--muted);font-size:13.5px;font-style:italic}
+.person .note{color:var(--muted);font-size:13px;margin-top:8px;text-align:left}
+.connector{width:1px;height:26px;background:linear-gradient(180deg,transparent,var(--gold));opacity:.7}
+.genlabel{font-family:system-ui,sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px;text-align:center}
+/* timeline */
+.tl{position:relative;margin-left:10px;padding-left:26px;border-left:1px solid var(--line)}
+.tl .ev{position:relative;padding:0 0 20px}
+.tl .ev::before{content:"";position:absolute;left:-32.5px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--gold)}
+.tl .ev.cand::before{border-color:var(--amber);border-style:dashed}
+.tl .when{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.tl .what{font-size:17px;font-weight:600}
+.tl .detail{color:var(--muted);font-size:14.5px;max-width:720px}
+/* tables / lists */
+ul.clean{list-style:none}
+ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:none}
+.small{font-size:13.5px;color:var(--muted)}
+.src{font-family:system-ui,sans-serif;font-size:12.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-family:system-ui,sans-serif}
+.filters button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;
+  padding:9px 15px;font-size:13px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:rgba(216,178,106,.08)}
+.fact{padding:12px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:none}
+.fact .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.fact .title{font-weight:600;font-size:16.5px}
+footer{margin-top:56px;text-align:center;color:var(--muted);font-size:13.5px;font-style:italic}
+.kids{display:grid;gap:12px}
+@media(min-width:760px){.kids{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Atlas Forge · Family Research</div>
+  <h1>Hindmand <span class="amp">&amp;</span> Hindman</h1>
+  <p class="sub">A working family tree — every fact tagged by how well it's proven.
+  Verified records, tree claims, candidates, and ruled-out leads are kept apart on purpose,
+  so a good story never gets mistaken for a proven one.</p>
+  <div class="rule"></div>
+  <nav>
+    <a href="#pedigree">Pedigree</a><a href="#children">James &amp; Victoria's children</a>
+    <a href="#timeline">Migration timeline</a><a href="#evidence">Evidence board</a>
+    <a href="#walls">Brick walls</a><a href="#log">Update log</a>
+  </nav>
+  <div class="legend" style="justify-content:center;margin-top:14px">
+    <span class="tag verified">Verified record</span><span class="tag claim">Tree claim</span>
+    <span class="tag candidate">Candidate</span><span class="tag ruled">Ruled down / out</span>
+    <span class="tag open">Open question</span>
+  </div>
+</header>
+
+<section id="pedigree">
+  <h2><span class="no">01</span>The line, as far as it goes</h2>
+  <p class="lede">From Justin back to the brick wall. Living generations are names and relationships only.
+  The wall is James's parents — both born in Kentucky, names still unknown.</p>
+  <div class="ped">
+    <div class="genlabel">Living generations</div>
+    <div class="gen"><div class="person"><div class="name">Justin Hindmand</div><div class="place">Texas</div></div></div>
+    <div class="connector"></div>
+    <div class="gen"><div class="person"><div class="name">Randy Hindmand</div><div class="note">Father of Justin, per FamilySearch tree. <span class="tag claim">Tree claim</span></div></div></div>
+    <div class="connector"></div>
+    <div class="genlabel">Nebraska generations</div>
+    <div class="gen"><div class="person">
+      <div class="name">Alvin Eugene Hindmand</div><div class="dates">1921 – 1985</div>
+      <div class="place">Johnstown, Nebraska → Lincoln, Nebraska</div>
+      <div class="note">Son of Frank Hindmand per Justin's Genealogy.com tree; the FamilySearch tree attaches Alvin directly under Albert. The Frank link needs a record to settle it. <span class="tag claim">Tree claim</span></div>
+    </div></div>
+    <div class="connector"></div>
+    <div class="gen"><div class="person">
+      <div class="name">Frank Hindmand</div><div class="dates">d. 22 May 1986</div>
+      <div class="place">Lincoln, Nebraska</div>
+      <div class="note">Married Mila Lenna McDonald, 13 Sept 1920, Brown County, Nebraska. Children included Alvin Eugene, Vivian, and Howard. <span class="tag claim">Tree claim</span></div>
+    </div></div>
+    <div class="connector"></div>
+    <div class="gen"><div class="person key">
+      <div class="name">Albert F. Hindmand</div><div class="dates">1867 – 27 May 1926</div>
+      <div class="place">Independence, Iowa → Ainsworth, Nebraska</div>
+      <div class="note">Married Effie Eva Haas, 4 Jan 1898, Brown County, Nebraska <span class="tag verified">Verified record</span>.
+      Obituary: moved as a young man with his father, mother, brother, and sisters to Creighton, Nebraska; later homesteaded in Cherry County near Marsh Lake; buried Grand Prairie Cemetery near Johnstown (tree) / Ainsworth Cemetery (FamilySearch tree) — burial place conflict to resolve.
+      Effie's parents are named George Haas &amp; Phoebe Louenshimer in one tree and Henry Haas &amp; Emma in the marriage index — also to resolve.</div>
+    </div></div>
+    <div class="connector"></div>
+    <div class="genlabel">The brick-wall generation</div>
+    <div class="gen">
+      <div class="person key">
+        <div class="name">James Hindmand / Hindman</div><div class="dates">b. ~1816–1820, Kentucky</div>
+        <div class="place">Kentucky → St. Louis → Iowa → Nebraska → Iowa</div>
+        <div class="note">Farmer. Ages vary by census (54 in 1870, 62 in 1880, 68 in 1885, 75 in 1895).
+        1880 census: <strong>father born Kentucky, mother born Kentucky</strong> <span class="tag verified">Verified record</span>.
+        Surname recorded both Hindman and Hindmand. Death and burial not yet found; likely died 1895–1900 in Buchanan County, Iowa.</div>
+      </div>
+      <div class="person key">
+        <div class="name">Victoria Denoyer</div><div class="dates">b. ~1831, Missouri — d. 18 July 1891</div>
+        <div class="place">Missouri → Iowa → Nebraska → Iowa</div>
+        <div class="note">Maiden name Denoyer (also indexed Denoyn; corrupted to Denoria / Denoy / Deuoria in her children's marriage records)
+        <span class="tag verified">Verified record</span>. 1880 census: both parents born Missouri.
+        Buried Spangler Cemetery, Aurora, Buchanan County, Iowa. One tree says died 1894 — same day and month; the gravestone index says 1891.</div>
+      </div>
+    </div>
+    <div class="connector"></div>
+    <div class="gen">
+      <div class="person wall"><div class="name">James's father</div><div class="dates">born Kentucky</div>
+        <div class="note">Name unknown. <span class="tag open">Open question</span></div></div>
+      <div class="person wall"><div class="name">James's mother</div><div class="dates">born Kentucky</div>
+        <div class="note">Name unknown. <span class="tag open">Open question</span></div></div>
+      <div class="person wall"><div class="name">Victoria's parents</div><div class="dates">both born Missouri</div>
+        <div class="note">Denoyer family, possibly St. Louis / Carondelet French. Names unknown. <span class="tag open">Open question</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="children">
+  <h2><span class="no">02</span>James &amp; Victoria's children</h2>
+  <p class="lede">Four children in the 1870 and 1880 censuses, all born in Iowa. A possible earlier set of four
+  (1860, Dubuque, as “Hingman”) is listed separately as a candidate — not merged in.</p>
+  <div class="kids">
+    <div class="card"><div class="name" style="font-size:19px;font-weight:600">John Hindmand</div>
+      <div class="small">b. ~1861, Iowa (censuses) — one tree says 1855; census wins for now. Age 9 in 1870, 19 in 1880.
+      Possibly the John, age 31, living with widowed James in Buchanan County in the 1895 Iowa census. Survived Albert in 1926.</div></div>
+    <div class="card"><div class="name" style="font-size:19px;font-weight:600">Mary E. Hindmand</div>
+      <div class="small">b. ~1863, Iowa — d. 1888. Printed as “Mary, daughter of James <em>Hindman</em>” in a 1912 Nebraska biography:
+      married William Graham of Niobrara 16 Dec 1885, died 16 May 1888, leaving daughter Eva. Proof the final “d” was unstable even among siblings.</div></div>
+    <div class="card"><div class="name" style="font-size:19px;font-weight:600">Albert F. Hindmand</div>
+      <div class="small">1867–1926. The direct line — see pedigree above.</div></div>
+    <div class="card"><div class="name" style="font-size:19px;font-weight:600">Adelia “Delia” Hindman</div>
+      <div class="small">b. ~1868, Iowa — d. ~1890. Married Edward H. Tucker, 23 Mar 1887, Knox County, Nebraska;
+      the record names her mother “Victoria Denoria.” <span class="tag verified">Verified record</span></div></div>
+  </div>
+  <div class="card" style="margin-top:14px;border-style:dashed;border-color:var(--amber)">
+    <strong>Possible earlier children — candidate only.</strong>
+    <span class="small">1860 census, Centre Township, Dubuque, Iowa, household of James &amp; Victoria “Hingman”
+    (he born Kentucky, she born Missouri): Amelia b. ~1854 Missouri, James b. ~1855 Missouri,
+    Octava b. ~1857 Iowa, Louis b. ~1858 Iowa. Names and birth states fit the St. Louis marriage,
+    but ages are a few years off and none of the four appear in 1870. Early deaths, or a different couple. Not proven.</span>
+    <span class="tag candidate">Candidate</span>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2><span class="no">03</span>Migration timeline</h2>
+  <p class="lede">Kentucky to Missouri to Iowa to Nebraska — and back to Iowa. Dashed markers are unproven legs.</p>
+  <div class="tl">
+    <div class="ev"><div class="when">~1816–1820</div><div class="what">James born in Kentucky</div>
+      <div class="detail">County unknown. Both parents born in Kentucky (1880 census). Kentucky Hindman households of the era cluster in Adair, Barren, Green, and Pulaski counties — candidates only.</div></div>
+    <div class="ev"><div class="when">~1831</div><div class="what">Victoria Denoyer born in Missouri</div>
+      <div class="detail">Both parents born in Missouri (1880 census). Denoyer is an old French St. Louis / Carondelet name.</div></div>
+    <div class="ev"><div class="when">1853 / 1854</div><div class="what">Marriage in St. Louis, Missouri</div>
+      <div class="detail">James Hindman + Victorie Denoyer, St. Louis Marriage Book 6, page 356 (index entries verified; the 1856 indexing is an error — the index film ends in 1854). The actual record image, with officiant and possible witnesses, is still to be obtained.</div></div>
+    <div class="ev cand"><div class="when">1860 · candidate</div><div class="what">Possible household in Dubuque, Iowa</div>
+      <div class="detail">James &amp; Victoria “Hingman” with four young children born in Missouri and Iowa. Unproven.</div></div>
+    <div class="ev"><div class="when">1870</div><div class="what">Byron Township, Buchanan County, Iowa</div>
+      <div class="detail">James Hindman 54, “Victora” 39, John 9, Mary 5, Albert 3, “Addia” 1. Surname without the final d.</div></div>
+    <div class="ev"><div class="when">14 June 1880</div><div class="what">Creighton, Knox County, Nebraska</div>
+      <div class="detail">James Hindmand 62, farmer; Victoria 49; John 19, Mary 17, Albert 13, Delia 12. This census gives all four grandparents' birthplaces: Kentucky, Kentucky, Missouri, Missouri.</div></div>
+    <div class="ev"><div class="when">1885</div><div class="what">Still in Creighton, Nebraska</div>
+      <div class="detail">Nebraska state census agriculture schedule: James Hindman, 68, born Kentucky.</div></div>
+    <div class="ev"><div class="when">18 July 1891</div><div class="what">Victoria dies; buried Aurora, Iowa</div>
+      <div class="detail">Spangler Cemetery, Aurora, Buchanan County, Iowa — the family had returned to Iowa.</div></div>
+    <div class="ev"><div class="when">1895</div><div class="what">James widowed in Buchanan County, Iowa</div>
+      <div class="detail">Iowa state census: James Hindman, 75, born Kentucky, widowed, in a household with John Hindman, 31. Identification plausible; ages drift across every census.</div></div>
+    <div class="ev"><div class="when">1895–1900 · inferred</div><div class="what">James dies — place unknown</div>
+      <div class="detail">No 1905 Iowa census entry and no death/burial index entry found yet. Whether he rests beside Victoria at Spangler is unknown.</div></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2><span class="no">04</span>Evidence board</h2>
+  <p class="lede">Filter by confidence. If it isn't tagged verified, it isn't proven — no matter how good it sounds.</p>
+  <div class="filters" role="group" aria-label="Filter evidence">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="verified" aria-pressed="false">Verified</button>
+    <button data-f="claim" aria-pressed="false">Tree claims</button>
+    <button data-f="candidate" aria-pressed="false">Candidates</button>
+    <button data-f="ruled" aria-pressed="false">Ruled down / out</button>
+  </div>
+  <div class="card" id="facts"></div>
+</section>
+
+<section id="walls">
+  <h2><span class="no">05</span>Brick walls &amp; next moves</h2>
+  <div class="grid c2">
+    <div class="card"><strong>1 · James's parents (Kentucky)</strong>
+      <p class="small" style="margin-top:8px">Next: Green &amp; Pulaski County 1850 Hindman households; Adair County probate for Alexander / Robert Hindman;
+      Kentucky marriage and tax records; a James who disappears from a Kentucky household between 1840 and 1850.
+      Samuel Hindman of Adair (b. 1811, Kentucky) is a possible older brother — too young to be the father.</p></div>
+    <div class="card"><strong>2 · The St. Louis marriage record itself</strong>
+      <p class="small" style="margin-top:8px">Next: obtain Marriage Book 6, page 356 image. Officiant, church, and witnesses may name kin on either side.
+      Also St. Louis Catholic parish registers (Carondelet's Sts. Mary &amp; Joseph baptized Denoyer children in the 1830s).</p></div>
+    <div class="card"><strong>3 · Victoria Denoyer's parents</strong>
+      <p class="small" style="margin-top:8px">Not in the 1850 St. Louis census under exact “Denoyer.” Next: variant spellings
+      (Denoyn / Denoy / De Noyer / Desnoyers), Carondelet households, baptisms ~1831, probate.</p></div>
+    <div class="card"><strong>4 · James in 1850 &amp; the 1860 Hingmans</strong>
+      <p class="small" style="margin-top:8px">James is not indexed in 1850 in Kentucky, Missouri, or St. Louis under obvious variants.
+      Next: Illinois / Iowa 1850, mangled-surname households, Dubuque land and tax records, and any trace of Amelia, James, Octava, and Louis after 1860.</p></div>
+    <div class="card"><strong>5 · James's death &amp; burial</strong>
+      <p class="small" style="margin-top:8px">Next: Buchanan County death registers 1895–1900, Spangler Cemetery sexton records,
+      Aurora / Independence newspapers, probate for James or Victoria.</p></div>
+    <div class="card"><strong>6 · Clean up the known conflicts</strong>
+      <p class="small" style="margin-top:8px">John's birth year (1855 tree vs ~1861 census) · Victoria's death year (1891 vs 1894) ·
+      Albert's burial place · Effie Haas's parents · Frank → Alvin link. Each needs one record, not another tree copying the last tree.</p></div>
+  </div>
+</section>
+
+<section id="log">
+  <h2><span class="no">06</span>Update log</h2>
+  <div class="card"><ul class="clean">
+    <li><strong>22 Dec 2026 — Page created; first two research rounds folded in.</strong>
+      <div class="small">Found Justin's Genealogy.com tree (Justin-E-Hindmand-NE) and FamilySearch tree; verified the 1870 / 1880 / 1885 / 1895 census trail;
+      recovered Victoria's maiden name <em>Denoyer</em> and the St. Louis marriage (Book 6, p. 356, 1853/54);
+      established both of James's parents were born in Kentucky and both of Victoria's in Missouri;
+      corrected Victoria's death to 18 July 1891, Aurora, Iowa; ruled down the Barren/Adair Williams as James's father;
+      ruled out Rachel Hindmand Robertson (Maryland family) and any proven link to Confederate Maj. Gen. Thomas C. Hindman.</div></li>
+  </ul></div>
+  <p class="small" style="margin-top:14px">Sources consulted so far include FamilySearch census, marriage, state-census, and BillionGraves indexes;
+  Justin's Genealogy.com and FamilySearch trees; Albert F. Hindmand's transcribed obituary; and the 1912
+  <em>Compendium of History, Reminiscence and Biography of Nebraska</em> (William Graham sketch). Key record links are on the evidence board.</p>
+</section>
+
+<footer>Hindmand family research · maintained by Jade for Justin · last updated 22 Dec 2026<br>
+Spelling note: Hindmand, Hindman, Hyndman, Hinman, Hingman — the records use them all. Search every one.</footer>
+</div>
+
+<script>
+const FACTS=[
+ {t:"1880 census, Creighton, Nebraska — grandparents' birthplaces",s:"verified",
+  d:"James Hindmand, 62, farmer, born Kentucky; father born Kentucky, mother born Kentucky. Victoria, 49, born Missouri; both parents born Missouri. Children John 19, Mary 17, Albert 13, Delia 12, all Iowa-born.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:M8YF-42P"},
+ {t:"1870 census, Byron Township, Buchanan County, Iowa",s:"verified",
+  d:"James Hindman 54 (Kentucky), Victora 39 (Missouri), John 9, Mary 5, Albert 3, Addia 1 — surname without the final d.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:MDJK-T8Y"},
+ {t:"St. Louis marriage index — James Hindman + Victorie Denoyer",s:"verified",
+  d:"Two index entries, same record: St. Louis Marriage Book 6, page 356. Index film runs 1806–1854, so the marriage was 1853/54; the 1856 indexing is an error. Actual record image not yet obtained.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:668M-4DYB"},
+ {t:"Victoria's maiden name: Denoyer",s:"verified",
+  d:"Children's Nebraska marriage records name their mother Victoria Denoria / Denoy / Deuoria — corruptions of Denoyer, matching the St. Louis marriage index.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:Q2ZL-M4YF"},
+ {t:"Victoria's death and burial, Aurora, Iowa",s:"verified",
+  d:"BillionGraves index: Victoria Hindman, died 18 July 1891, Spangler Cemetery, Aurora, Buchanan County, Iowa. A tree says 1894 — same day and month.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:6B3K-77GB"},
+ {t:"Albert F. Hindmand married Effie Eva Haas, 1898",s:"verified",
+  d:"4 Jan 1898, Brown County, Nebraska. Albert 30, born Iowa, father James Hindmand. Mother's name misindexed in one entry; other indexings give Victoria Denoy / Deuoria.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:Q5W9-96XZ"},
+ {t:"Adelia Hindman married Edward H. Tucker, 1887",s:"verified",
+  d:"23 Mar 1887, Knox County, Nebraska. Adelia 19, born Iowa, father James Hindman, mother Victoria Denoria.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:Q2ZL-M4YF"},
+ {t:"Mary Hindman Graham, d. 1888 (1912 Nebraska biography)",s:"verified",
+  d:"William Graham of Niobrara married Mary, daughter of James Hindman, 16 Dec 1885; she died 16 May 1888, leaving daughter Eva. Printed surname: Hindman, no d."},
+ {t:"1885 Nebraska state census — James in Creighton",s:"verified",
+  d:"Agriculture schedule: James Hindman, 68, born Kentucky, Creighton, Knox County.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:X3FM-L55"},
+ {t:"1895 Iowa census — widowed James with son John",s:"candidate",
+  d:"Buchanan County: James Hindman, 75, born Kentucky, widowed, household with John Hindman, 31, born Iowa. Plausibly our James after Victoria's death; ages drift in every census.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:VTSJ-D42"},
+ {t:"1860 Dubuque “Hingman” household",s:"candidate",
+  d:"James (Kentucky) & Victoria (Missouri) Hingman with Amelia, James, Octava, and Louis, born Missouri/Iowa 1854–1858. Fits the St. Louis marriage; ages off, children untraced after 1860. Unproven.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:M82R-SW3"},
+ {t:"Samuel Hindman of Adair County, Kentucky (b. 1811)",s:"candidate",
+  d:"1850 census household in Adair County. Only ~7 years older than James — cannot be his father; possible older brother or cousin. Closest Kentucky kin candidate so far.",
+  u:"https://www.familysearch.org/ark:/61903/1:1:M65R-CR9"},
+ {t:"Denoyer family of Carondelet, St. Louis",s:"candidate",
+  d:"Louis Denoyer, born France, had daughter Elizabeth baptized 1837 at Sts. Mary & Joseph, Carondelet. Victoria (b. ~1831, Missouri, parents Missouri-born) may belong to this French cluster. Unproven."},
+ {t:"John Hindmand born 1855",s:"claim",
+  d:"FamilySearch tree year. The 1870 and 1880 censuses both imply ~1861. Census preferred until a birth/baptism record appears."},
+ {t:"Frank Hindmand → Alvin Eugene link",s:"claim",
+  d:"Genealogy.com tree makes Alvin the son of Frank; FamilySearch attaches Alvin directly under Albert. Needs a birth, census, or obituary record to settle."},
+ {t:"Albert buried Grand Prairie Cemetery, Johnstown",s:"claim",
+  d:"Per obituary transcription in Justin's tree. FamilySearch tree says Ainsworth Cemetery. One record will settle it."},
+ {t:"William Hindman of Barren County as James's father",s:"ruled",
+  d:"Born ~1787 in Pennsylvania (1850 census). Conflicts with the 1880 census: James's father born in Kentucky. Ruled down unless that census answer was wrong."},
+ {t:"William Hindman of Adair County as James's father",s:"ruled",
+  d:"Born ~1789 in Virginia (1850 census). Same conflict with father-born-Kentucky. Ruled down."},
+ {t:"Rachel Hindmand Robertson as a missing sister",s:"ruled",
+  d:"Born 1870, homestead near Niobrara, Nebraska — tempting, but her 1910 census says she and both parents were born in Maryland. Different Hindman family."},
+ {t:"Kinship to Confederate Maj. Gen. Thomas C. Hindman",s:"ruled",
+  d:"Thomas Carmichael Hindman (1828 Knoxville, Tennessee – 1868 Helena, Arkansas, assassinated), no final d. His documented family runs Tennessee → Alabama → Mississippi → Arkansas. No proven connection to James of Kentucky; do not graft."},
+ {t:"James Hindman, 28th Iowa Infantry, buried Ogallala",s:"ruled",
+  d:"Grand Army burial record: born 1811, died 1891, Keith County, Nebraska. Birth year, place, and death before the 1895 census argue against it being our James."}
+];
+const LABEL={verified:"Verified record",claim:"Tree claim",candidate:"Candidate",ruled:"Ruled down / out"};
+const box=document.getElementById('facts');
+function render(f){
+  box.innerHTML=FACTS.filter(x=>f==='all'||x.s===f).map(x=>
+   `<div class="fact"><div class="head"><span class="title">${x.t}</span><span class="tag ${x.s}">${LABEL[x.s]}</span></div>
+    <div class="small" style="margin-top:6px">${x.d}</div>
+    ${x.u?`<div class="src" style="margin-top:6px"><a href="${x.u}" target="_blank" rel="noopener">View source record ↗</a></div>`:''}
+   </div>`).join('')||'<p class="small">Nothing in this tier yet.</p>';
+}
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');render(b.dataset.f);
+}));
+</script>
+</body>
+</html>
