@@ -36,54 +36,74 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));left:0;right:0;overflow:hidden}
 .view{display:none;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .view.active{display:block}
-#view-tree{overflow:hidden;position:relative;
-  background:radial-gradient(900px 420px at 50% 65%,#241c12 0%,var(--bg) 72%)}
-
-/* Tree canvas & cards */
-#tree-vp{width:100%;height:100%;position:relative;overflow:hidden;touch-action:none;cursor:grab;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#tree-vp.grabbing{cursor:grabbing}
-#tree-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:none}
-#tree-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.node{position:absolute;width:154px;min-height:66px;background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1.5px solid var(--line2);border-radius:13px;padding:7px 8px;display:flex;align-items:center;gap:8px;
-  cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .15s}
-.node:active,.node.sel{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(224,168,60,.35)}
-.node.side-justin{border-left:3.5px solid var(--justin)}
-.node.side-kristy{border-left:3.5px solid var(--kristy)}
-.node.side-kids{border-left:3.5px solid var(--kids)}
-.node.focal{border-color:var(--gold);box-shadow:0 0 0 1px rgba(224,168,60,.45),0 8px 24px rgba(0,0,0,.5)}
-.node.wall{border-style:dashed;border-color:var(--violet)}
-.av{width:40px;height:40px;border-radius:50%;flex:0 0 40px;display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:13px;overflow:hidden;border:1.5px solid var(--line2);background:#2c2317;color:var(--gold2)}
+#view-tree{overflow-y:auto;position:relative;overscroll-behavior:contain;
+  background:radial-gradient(900px 420px at 50% 0%,#241c12 0%,var(--bg) 72%)}
+.focus-wrap{max-width:680px;margin:0 auto;padding:10px 14px 30px}
+.focus-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.focus-home{display:flex;gap:6px;flex:0 0 auto}
+.focus-home button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
+.focus-home button.on{background:var(--gold);border-color:var(--gold);color:#1b1305}
+.crumbs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.crumbs::-webkit-scrollbar{display:none}
+.crumb{flex:0 0 auto;min-height:38px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(28,23,16,.85);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.crumb.on{border-color:var(--gold);color:var(--gold2)}
+.crumb-sep{align-self:center;color:var(--line2);flex:0 0 auto}
+.focus-sec-lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
+  text-align:center;margin:13px 0 7px;font-weight:700}
+.parents-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;width:100%;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1.5px solid var(--line2);
+  border-radius:16px;padding:12px 10px;cursor:pointer;min-height:118px;color:var(--text)}
+.rel-card:active{border-color:var(--gold2)}
+.rel-card.unknown{border-style:dashed;cursor:default;opacity:.65;justify-content:center}
+.rel-role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rel-name{font-family:Georgia,serif;font-size:17px;font-weight:700;line-height:1.2}
+.rel-years{font-size:13px;color:var(--muted)}
+.rel-anc{font-size:12px;color:var(--gold2);font-weight:700}
+.connector{width:2px;height:22px;background:var(--line2);margin:0 auto}
+.center-card{position:relative;text-align:center;background:linear-gradient(180deg,#2c2113,var(--panel));
+  border:2px solid var(--gold);border-radius:22px;padding:17px 18px 15px;touch-action:pan-y;
+  box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.center-card .av{width:74px;height:74px;flex-basis:74px;font-size:25px;margin:0 auto 8px;border-width:2.5px}
+.center-name{font-family:Georgia,serif;font-size:30px;line-height:1.12;font-weight:700}
+.center-sub{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.center-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.center-actions button{min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer}
+.btn-story{background:var(--gold);border:0;color:#1b1305}
+.btn-ghost{background:transparent;border:1.5px solid var(--line2);color:var(--gold2)}
+.sib-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.sib-arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line2);background:var(--panel2);
+  color:var(--gold2);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sib-arrow:disabled{opacity:.3}
+.sib-dots{display:flex;gap:6px;align-items:center}
+.sib-dot{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.sib-dot.on{background:var(--gold)}
+.sib-lbl{font-size:12.5px;color:var(--muted)}
+.kids-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.kids-row::-webkit-scrollbar{display:none}
+.kids-row .rel-card{flex:0 0 150px;scroll-snap-align:start}
+.spouse-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.focus-note{text-align:center;color:var(--muted);font-size:13.5px;padding:6px 10px}
+.av{width:52px;height:52px;border-radius:50%;flex:0 0 52px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px;overflow:hidden;border:1.5px solid var(--line2);background:#2c2317;color:var(--gold2)}
 .av img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .av.side-justin{background:#1b303c;color:#bce8fa;border-color:#4489a8}
 .av.side-kristy{background:#3c2419;color:#fcd3bc;border-color:#a86a46}
 .av.side-kids{background:#1d3524;color:#c3f0cc;border-color:#4f9960}
-.ninfo{min-width:0;flex:1}
-.nname{font-family:Georgia,serif;font-size:12.5px;font-weight:700;line-height:1.18;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nyears{font-size:10.5px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:4px;white-space:nowrap}
-.tdot{width:7px;height:7px;border-radius:50%;flex:0 0 7px;display:inline-block}
+.tdot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;display:inline-block;vertical-align:middle}
 .tdot.verified{background:var(--green)}.tdot.claim{border:1.5px solid var(--gold);background:transparent}
 .tdot.candidate{background:var(--amber)}.tdot.open{background:var(--violet)}.tdot.ruled-down{background:var(--red)}
-.exp-btn{position:absolute;top:-13px;left:50%;transform:translateX(-50%);min-width:30px;height:22px;padding:0 7px;
-  border-radius:999px;border:1px solid var(--gold);background:#241c11;color:var(--gold2);font-size:11px;font-weight:700;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
-.exp-btn.open{background:#1a150e;border-color:var(--line2);color:var(--muted)}
-.tree-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;
-  pointer-events:none;z-index:10;gap:8px}
-.tree-banner{pointer-events:auto;background:rgba(28,23,16,.9);border:1px solid var(--line2);border-radius:999px;
-  padding:5px 11px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:8px;max-width:66%}
-.tree-banner b{color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tree-banner button{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;font-size:11.5px;white-space:nowrap}
-.tree-ctrls{pointer-events:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-.tree-ctrls button{min-width:36px;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);
-  background:rgba(28,23,16,.92);color:var(--text);font-weight:700;font-size:13px;cursor:pointer}
-.tree-ctrls button:active{background:var(--gold);color:#1a1306}
-.tree-legend{position:absolute;left:10px;bottom:10px;background:rgba(18,15,10,.84);border:1px solid var(--line);
-  border-radius:10px;padding:5px 9px;font-size:10.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;z-index:8}
-.tree-legend span{display:inline-flex;align-items:center;gap:4px}
-.sw{width:9px;height:9px;border-radius:50%;display:inline-block}
+@keyframes focusIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes focusInL{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes focusInR{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.focus-anim{animation:focusIn .28s ease-out}
+.focus-anim-l{animation:focusInL .28s ease-out}
+.focus-anim-r{animation:focusInR .28s ease-out}
+@media (prefers-reduced-motion:reduce){.focus-anim,.focus-anim-l,.focus-anim-r{animation:none}}
+@media (max-width:380px){.center-name{font-size:26px}.rel-name{font-size:15.5px}}
 
 /* Shared page container for non-tree tabs */
 .page{max-width:860px;margin:0 auto;padding:12px 12px 26px}
@@ -200,29 +220,23 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 </header>
 
 <main>
-  <!-- TREE -->
-  <section id="view-tree" class="view active" aria-label="Interactive Family Tree">
-    <div class="tree-hud">
-      <div class="tree-banner">
-        <b id="tree-focus-lbl">Justin &amp; Kristy</b>
-        <button id="btn-home-banner" style="display:none">Home</button>
+  <!-- TREE: Focus Mode (no pan/zoom) -->
+  <section id="view-tree" class="view active" aria-label="Family Tree Focus Mode">
+    <div class="focus-wrap">
+      <div class="focus-top">
+        <div class="focus-home">
+          <button id="fh-justin">Justin</button>
+          <button id="fh-kristy">Kristy</button>
+        </div>
+        <div style="flex:1"></div>
+        <button id="fh-back" class="crumb" style="display:none">&#8592; Back</button>
       </div>
-      <div class="tree-ctrls">
-        <button id="btn-zin" aria-label="Zoom in">+</button>
-        <button id="btn-zout" aria-label="Zoom out">&minus;</button>
-        <button id="btn-fit" aria-label="Fit tree">Fit</button>
-        <button id="btn-home" aria-label="Center on Justin and Kristy">Home</button>
-      </div>
-    </div>
-    <div id="tree-vp"><div id="tree-stage"><svg id="tree-svg" width="1" height="1"></svg><div id="tree-nodes"></div></div></div>
-    <div class="tree-legend">
-      <span><i class="sw" style="background:var(--justin)"></i>Justin's side</span>
-      <span><i class="sw" style="background:var(--kristy)"></i>Kristy's side</span>
-      <span><i class="sw" style="background:var(--kids)"></i>Kids</span>
-      <span><i class="tdot verified"></i>Verified</span>
-      <span><i class="tdot claim"></i>Tree claim</span>
+      <nav class="crumbs" id="crumbs" aria-label="Path"></nav>
+      <div id="focus-body"></div>
+      <p class="focus-note">Tap a parent, partner, or child to move through the family. Swipe the big card sideways for brothers &amp; sisters.</p>
     </div>
   </section>
+
 
   <!-- STORIES -->
   <section id="view-stories" class="view" aria-label="Family Stories">
@@ -424,358 +438,176 @@ function avatarHtml(p, side) {
 }
 
 // =========================================================================
-// 1. PEDIGREE TREE ENGINE (Centered Couple, Kids Below, Ancestors Above)
+// 1. FOCUS MODE TREE (one person center; no pan / zoom / bounce)
 // =========================================================================
-const CARD_W = 154, CARD_H = 68, H_GAP = 18, ROW_H = 114, COUPLE_GAP = 34, CENTER_SPLIT = 38;
-let focalLeft = D.meta.root_left;
-let focalRight = D.meta.root_right;
-let expanded = new Set();
-let treeNodesPos = new Map();
-let tx = 0, ty = 0, scale = 0.85;
+let focusId = D.meta.root_left;
+let focusTrail = [focusId];
 
-function resetDefaultExpanded() {
-  expanded = new Set();
-  const seed = (pid, depth) => {
-    if (!pid || depth <= 0) return;
-    expanded.add(pid);
-    const p = byId.get(pid);
-    if (!p) return;
-    const f = fatherOf(p), m = motherOf(p);
-    if (f) seed(f, depth - 1);
-    if (m) seed(m, depth - 1);
-  };
-  seed(focalLeft, 1);
-  seed(focalRight, 1);
-}
-
-function getFocalKids() {
-  const l = byId.get(focalLeft), r = byId.get(focalRight);
-  if (l && r) {
-    const fam = D.families.find(f =>
-      (f.partner1_id === focalLeft && f.partner2_id === focalRight) ||
-      (f.partner1_id === focalRight && f.partner2_id === focalLeft)
-    );
-    if (fam && fam.children_ids.length) return fam.children_ids.filter(id => byId.has(id));
-  }
-  const src = l || r;
-  return src ? (src.children || []).filter(id => byId.has(id)) : [];
-}
-
-function buildAncTree(pid, gen, visited) {
-  if (!pid || visited.has(pid) || !byId.has(pid)) return null;
-  const p = byId.get(pid);
-  visited.add(pid);
-  const fId = fatherOf(p), mId = motherOf(p);
-  const hasParents = Boolean(fId || mId);
-  const isOpen = expanded.has(pid) && hasParents;
-  const kids = [];
-  if (isOpen) {
-    const fn = fId ? buildAncTree(fId, gen + 1, visited) : null;
-    const mn = mId ? buildAncTree(mId, gen + 1, visited) : null;
-    if (fn) kids.push(fn);
-    if (mn) kids.push(mn);
-  }
-  const unit = CARD_W + H_GAP;
-  const width = kids.length ? Math.max(unit, kids.reduce((a, b) => a + b.width, 0)) : unit;
-  return { id: pid, gen, kids, width, hasParents, isOpen, hiddenCount: hasParents && !isOpen ? countHiddenAncestors(pid) : 0 };
-}
-
-function placeAncTree(node, leftEdge, side, outNodes, outEdges) {
-  const cx = leftEdge + node.width / 2;
-  const y = -node.gen * ROW_H;
-  outNodes.push({ id: node.id, x: cx - CARD_W / 2, y: y - CARD_H / 2, cx, cy: y, side, hasParents: node.hasParents, isOpen: node.isOpen, hiddenCount: node.hiddenCount, focal: node.gen === 0 });
-  if (node.kids.length) {
-    const totalW = node.kids.reduce((a, b) => a + b.width, 0);
-    let cursor = cx - totalW / 2;
-    for (const k of node.kids) {
-      const kcx = placeAncTree(k, cursor, side, outNodes, outEdges);
-      outEdges.push({ x1: cx, y1: y - CARD_H / 2, x2: kcx, y2: -(node.gen + 1) * ROW_H + CARD_H / 2, side, dashed: byId.get(k.id)?.is_brick_wall });
-      cursor += k.width;
-    }
-  }
-  return cx;
-}
-
-function renderTree(anchorId = null) {
-  const prevAnchor = anchorId && treeNodesPos.get(anchorId) ? { ...treeNodesPos.get(anchorId) } : null;
-  const nodes = [];
-  const edges = [];
-  const visited = new Set();
-
-  const leftTree = focalLeft ? buildAncTree(focalLeft, 0, visited) : null;
-  const rightTree = focalRight ? buildAncTree(focalRight, 0, visited) : null;
-
-  let leftCx = 0, rightCx = 0;
-  if (leftTree && rightTree) {
-    // Keep gen>=1 ancestors strictly on their own side of x=0 so deep expansions never collide,
-    // while placing focal couple cards snugly side-by-side at x=0 with orthogonal elbows to gen 1.
-    placeAncTree(leftTree, -CENTER_SPLIT / 2 - leftTree.width, "justin", nodes, edges);
-    placeAncTree(rightTree, CENTER_SPLIT / 2, "kristy", nodes, edges);
-    const lNode = nodes.find(n => n.id === focalLeft);
-    const rNode = nodes.find(n => n.id === focalRight);
-    const oldL = lNode.cx, oldR = rNode.cx;
-    const targetL = -(CARD_W + COUPLE_GAP) / 2;
-    const targetR = (CARD_W + COUPLE_GAP) / 2;
-    lNode.cx = targetL; lNode.x = targetL - CARD_W / 2;
-    rNode.cx = targetR; rNode.x = targetR - CARD_W / 2;
-    edges.forEach(e => {
-      if (e.side === "justin" && e.y1 === -CARD_H / 2 && Math.abs(e.x1 - oldL) < 0.5) e.x1 = targetL;
-      if (e.side === "kristy" && e.y1 === -CARD_H / 2 && Math.abs(e.x1 - oldR) < 0.5) e.x1 = targetR;
-    });
-    // Marriage bar
-    edges.push({ marriage: true, x1: targetL + CARD_W / 2, y1: 0, x2: targetR - CARD_W / 2, y2: 0 });
-  } else if (leftTree) {
-    leftCx = placeAncTree(leftTree, -leftTree.width / 2, sideOf(byId.get(focalLeft)), nodes, edges);
-    const dx = -leftCx;
-    nodes.forEach(n => { n.x += dx; n.cx += dx; });
-    edges.forEach(e => { e.x1 += dx; e.x2 += dx; });
-  }
-
-  // Children row below focal couple/person
-  const kids = getFocalKids();
-  if (kids.length) {
-    const step = CARD_W + H_GAP;
-    const startX = -((kids.length - 1) * step) / 2;
-    const midY = ROW_H / 2;
-    kids.forEach((kidId, idx) => {
-      const kcx = startX + idx * step;
-      const ky = ROW_H;
-      nodes.push({ id: kidId, x: kcx - CARD_W / 2, y: ky - CARD_H / 2, cx: kcx, cy: ky, side: "kids", hasParents: false, isOpen: false, hiddenCount: 0, focal: false });
-      edges.push({ kid: true, x1: 0, y1: focalRight ? 0 : CARD_H / 2, x2: kcx, y2: ky - CARD_H / 2, midY });
-    });
-  }
-
-  // Render SVG paths
-  const svg = $("tree-svg");
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  nodes.forEach(n => {
-    minX = Math.min(minX, n.x - 40); maxX = Math.max(maxX, n.x + CARD_W + 40);
-    minY = Math.min(minY, n.y - 40); maxY = Math.max(maxY, n.y + CARD_H + 40);
+const parentsOf = p => (p.parents || []).filter(x => byId.has(x.person_id));
+const spousesOf = p => (p.spouses || []).map(x => x.person_id).filter(id => byId.has(id));
+const kidsOf = p => [...new Set(p.children || [])].filter(id => byId.has(id));
+function siblingsOf(p) {
+  const parIds = new Set(parentsOf(p).map(x => x.person_id));
+  if (!parIds.size) return [p.id];
+  const sibs = D.persons.filter(q =>
+    (q.parents || []).some(x => parIds.has(x.person_id))).map(q => q.id);
+  const yr = id => { const y = yearOf(byId.get(id).birth); return y ? +y : 9999; };
+  const famOrder = new Map();
+  for (const parId of parIds) (byId.get(parId).children || []).forEach((cid, i) => {
+    if (!famOrder.has(cid)) famOrder.set(cid, i);
   });
-  let svgHtml = "";
-  for (const e of edges) {
-    if (e.marriage) {
-      svgHtml += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="#e0a83c" stroke-width="3.2" stroke-linecap="round"/>`
-        + `<circle cx="0" cy="0" r="5" fill="#e0a83c"/>`;
-    } else if (e.kid) {
-      svgHtml += `<path d="M ${e.x1} ${e.y1} V ${e.midY} H ${e.x2} V ${e.y2}" fill="none" stroke="#8bd99b" stroke-width="2.4" stroke-opacity="0.9"/>`;
-    } else {
-      const col = e.side === "justin" ? "#6ec6e8" : "#e89b6e";
-      const midY = (e.y1 + e.y2) / 2;
-      const dash = e.dashed ? ' stroke-dasharray="6 4"' : "";
-      svgHtml += `<path d="M ${e.x1} ${e.y1} V ${midY} H ${e.x2} V ${e.y2}" fill="none" stroke="${col}" stroke-width="2.4" stroke-opacity="0.82"${dash}/>`;
-    }
-  }
-  svg.innerHTML = svgHtml;
-
-  // Render cards
-  const box = $("tree-nodes");
-  box.innerHTML = "";
-  treeNodesPos = new Map();
-  for (const n of nodes) {
-    const p = byId.get(n.id);
-    if (!p) continue;
-    treeNodesPos.set(n.id, n);
-    const el = document.createElement("div");
-    el.className = `node side-${n.side}${n.focal ? " focal" : ""}${p.is_brick_wall ? " wall" : ""}`;
-    el.style.left = n.x + "px";
-    el.style.top = n.y + "px";
-    el.dataset.id = n.id;
-    let btnHtml = "";
-    if (n.hasParents) {
-      btnHtml = n.isOpen
-        ? `<button class="exp-btn open" data-exp="${esc(n.id)}" aria-label="Collapse ancestors">&minus;</button>`
-        : `<button class="exp-btn" data-exp="${esc(n.id)}" aria-label="Expand ${n.hiddenCount} ancestors">+${n.hiddenCount}</button>`;
-    }
-    el.innerHTML = `${btnHtml}${avatarHtml(p, n.side)}<div class="ninfo"><div class="nname">${esc(p.names.display)}</div>`
-      + `<div class="nyears"><i class="tdot ${esc(p.evidence_tier)}"></i><span>${esc(lifespan(p))}</span></div></div>`;
-    box.appendChild(el);
-  }
-
-  // Update banner
-  const isHome = focalLeft === D.meta.root_left && focalRight === D.meta.root_right;
-  const lf = byId.get(focalLeft), rf = byId.get(focalRight);
-  $("tree-focus-lbl").textContent = isHome ? "Justin & Kristy" : (rf ? `${lf.names.given} & ${rf.names.given}` : lf.names.display);
-  $("btn-home-banner").style.display = isHome ? "none" : "inline";
-
-  if (prevAnchor && treeNodesPos.has(anchorId)) {
-    const cur = treeNodesPos.get(anchorId);
-    tx -= (cur.cx - prevAnchor.cx) * scale;
-    ty -= (cur.cy - prevAnchor.cy) * scale;
-    applyTransform();
-  }
-  return { minX, maxX, minY, maxY };
+  return [...new Set(sibs)].sort((a, b) =>
+    (famOrder.get(a) ?? 999) - (famOrder.get(b) ?? 999) || yr(a) - yr(b) ||
+    byId.get(a).names.display.localeCompare(byId.get(b).names.display));
 }
+const roleLbl = r => ({ father: "Father", mother: "Mother", parent: "Parent" }[r] || "Parent");
+const tierLbl = t => ({ verified: "Verified record", claim: "Tree claim", candidate: "Candidate",
+  open: "Open question", "ruled-down": "Ruled down" }[t] || t || "");
 
-function applyTransform() {
-  $("tree-stage").style.transform = `translate3d(${tx}px,${ty}px,0) scale(${scale})`;
-}
-
-function fitTree(focusCore = false) {
-  const vp = $("tree-vp").getBoundingClientRect();
-  if (!vp.width || !vp.height) return;
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const n of treeNodesPos.values()) {
-    if (focusCore && n.cy < -ROW_H * 1.6) continue;
-    minX = Math.min(minX, n.x - 16); maxX = Math.max(maxX, n.x + CARD_W + 16);
-    minY = Math.min(minY, n.y - 24); maxY = Math.max(maxY, n.y + CARD_H + 16);
-  }
-  if (!isFinite(minX)) return;
-  const bw = maxX - minX, bh = maxY - minY;
-  scale = Math.max(0.28, Math.min(1.05, Math.min((vp.width - 20) / bw, (vp.height - 96) / bh)));
-  tx = vp.width / 2 - ((minX + maxX) / 2) * scale;
-  ty = vp.height / 2 - ((minY + maxY) / 2) * scale + 12;
-  applyTransform();
-}
-
-function centerOnPerson(pid) {
+function relCard(pid, role) {
   const p = byId.get(pid);
+  const anc = countHiddenAncestors(pid);
+  return `<button class="rel-card" data-focus="${esc(pid)}" aria-label="Focus on ${esc(p.names.display)}">
+    <span class="rel-role">${esc(role)}</span>${avatarHtml(p)}
+    <span class="rel-name">${esc(p.names.display)}</span>
+    <span class="rel-years"><i class="tdot ${esc(p.evidence_tier)}"></i> ${esc(lifespan(p))}</span>
+    ${anc ? `<span class="rel-anc">+${anc} ancestors above</span>` : ""}
+  </button>`;
+}
+const unknownCard = role => `<div class="rel-card unknown"><span class="rel-role">${esc(role)}</span>
+  <span class="rel-name">Not yet found</span><span class="rel-years">brick wall</span></div>`;
+
+function renderFocus(anim) {
+  const p = byId.get(focusId);
   if (!p) return;
-  const sp = (p.spouses || []).find(s => byId.has(s.person_id));
-  if (pid === D.meta.root_right) {
-    focalLeft = D.meta.root_left; focalRight = D.meta.root_right;
-  } else if (sp) {
-    focalLeft = pid; focalRight = sp.person_id;
+  $("fh-justin").classList.toggle("on", focusId === D.meta.root_left);
+  $("fh-kristy").classList.toggle("on", focusId === D.meta.root_right);
+  $("fh-back").style.display = focusTrail.length > 1 ? "" : "none";
+  $("crumbs").innerHTML = focusTrail.map((id, i) =>
+    (i ? `<span class="crumb-sep">&#8250;</span>` : "") +
+    `<button class="crumb ${i === focusTrail.length - 1 ? "on" : ""}" data-crumb="${i}">${esc(byId.get(id).names.given || byId.get(id).names.display)}</button>`
+  ).join("");
+  $("crumbs").querySelectorAll("[data-crumb]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.crumb;
+    focusTrail = focusTrail.slice(0, i + 1);
+    focusId = focusTrail[i];
+    renderFocus("focus-anim");
+  });
+  const cr = $("crumbs"); cr.scrollLeft = cr.scrollWidth;
+
+  const pars = parentsOf(p);
+  const father = pars.find(x => x.role === "father");
+  const mother = pars.find(x => x.role === "mother");
+  const others = pars.filter(x => x !== father && x !== mother);
+  let parentsHtml;
+  if (pars.length) {
+    parentsHtml = `<div class="focus-sec-lbl">Parents</div><div class="parents-grid">` +
+      (father ? relCard(father.person_id, "Father") : unknownCard("Father")) +
+      (mother ? relCard(mother.person_id, "Mother") : unknownCard("Mother")) +
+      others.map(x => relCard(x.person_id, roleLbl(x.role) + (x.relationship !== "biological" ? " (" + x.relationship + ")" : ""))).join("") +
+      `</div><div class="connector"></div>`;
   } else {
-    focalLeft = pid; focalRight = null;
+    parentsHtml = `<p class="focus-note">Parents not yet found${p.is_brick_wall ? " — this is a brick wall" : ""}.</p><div class="connector"></div>`;
   }
-  resetDefaultExpanded();
-  renderTree();
-  switchTab("tree");
-  fitTree(true);
-}
 
-// Pan / Zoom / Pinch — stable gesture state machine.
-// Rules: 1:1 drag after an 8px tap slop (zero movement before it, no jump
-// when it engages), pinch anchored at the finger midpoint, 1->2->1 finger
-// transitions rebase from the CURRENT transform (never stale state), no
-// inertia/spring/overshoot, click suppressed after any real drag/pinch.
-const vp = $("tree-vp");
-const ptrs = new Map();
-const TAP_SLOP = 8, MIN_SCALE = 0.25, MAX_SCALE = 2.2;
-let gesture = null;
-let suppressClickUntil = 0;
-const clampScale = v => Math.max(MIN_SCALE, Math.min(MAX_SCALE, v));
-function vpPt(e) {
-  const r = vp.getBoundingClientRect();
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
-}
-function startPinch() {
-  const [a, b] = [...ptrs.values()];
-  gesture = {
-    mode: "pinch", moved: true,
-    dist: Math.max(10, Math.hypot(b.x - a.x, b.y - a.y)),
-    mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2,
-    scale, tx, ty,
-  };
-}
-vp.addEventListener("pointerdown", e => {
-  if (e.pointerType === "mouse" && e.button !== 0) return;
-  if (e.target.closest(".exp-btn")) return;
-  e.preventDefault();
-  try { vp.setPointerCapture(e.pointerId); } catch (_) {}
-  ptrs.set(e.pointerId, vpPt(e));
-  if (ptrs.size === 1) {
-    const pt = vpPt(e);
-    gesture = { mode: "pending", moved: false, startX: pt.x, startY: pt.y, startTx: tx, startTy: ty, slopX: 0, slopY: 0 };
-    vp.classList.add("grabbing");
-  } else if (ptrs.size === 2) {
-    startPinch();
-  }
-  // 3+ fingers: ignore extras; transitions below rebase when back to 2/1.
-});
-vp.addEventListener("pointermove", e => {
-  if (!ptrs.has(e.pointerId) || !gesture) return;
-  e.preventDefault();
-  ptrs.set(e.pointerId, vpPt(e));
-  if (ptrs.size >= 2) {
-    if (gesture.mode !== "pinch") { startPinch(); return; }
-    const [a, b] = [...ptrs.values()];
-    const dist = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const ns = clampScale(gesture.scale * (dist / gesture.dist));
-    const ratio = ns / gesture.scale;
-    tx = mx - (gesture.mx - gesture.tx) * ratio;
-    ty = my - (gesture.my - gesture.ty) * ratio;
-    scale = ns;
-    applyTransform();
-  } else if (ptrs.size === 1 && gesture.mode !== "pinch") {
-    const pt = ptrs.get(e.pointerId);
-    const dx = pt.x - gesture.startX, dy = pt.y - gesture.startY;
-    if (!gesture.moved) {
-      const d = Math.hypot(dx, dy);
-      if (d <= TAP_SLOP) return; // tap territory: tree does not move at all
-      gesture.moved = true;
-      gesture.mode = "pan";
-      gesture.slopX = TAP_SLOP * dx / d;
-      gesture.slopY = TAP_SLOP * dy / d;
+  const sibs = siblingsOf(p);
+  const sibIdx = sibs.indexOf(p.id);
+  const sibHtml = sibs.length > 1 ? `<div class="sib-nav">
+      <button class="sib-arrow" id="sib-prev" ${sibIdx <= 0 ? "disabled" : ""} aria-label="Previous sibling">&#8249;</button>
+      <div><div class="sib-dots">${sibs.map((id, i) => `<span class="sib-dot ${i === sibIdx ? "on" : ""}"></span>`).join("")}</div>
+      <div class="sib-lbl">${sibIdx + 1} of ${sibs.length} siblings — swipe</div></div>
+      <button class="sib-arrow" id="sib-next" ${sibIdx >= sibs.length - 1 ? "disabled" : ""} aria-label="Next sibling">&#8250;</button>
+    </div>` : "";
+
+  const place = (p.birth && p.birth.place) || (p.death && p.death.place) || "";
+  const centerHtml = `<div class="center-card" id="center-card">
+      ${avatarHtml(p)}
+      <div class="center-name">${esc(p.names.display)}</div>
+      <div class="center-sub">${esc([lifespan(p), place].filter(Boolean).join(" · "))}<br>
+      <i class="tdot ${esc(p.evidence_tier)}"></i> ${esc(tierLbl(p.evidence_tier))}</div>
+      <div class="center-actions">
+        <button class="btn-story" id="btn-focus-story">Story &amp; photos</button>
+        <button class="btn-ghost" id="btn-focus-places">Places &amp; timeline</button>
+      </div>${sibHtml}
+    </div>`;
+
+  const spouses = spousesOf(p);
+  const spouseHtml = spouses.length ?
+    `<div class="connector"></div><div class="focus-sec-lbl">${spouses.length > 1 ? "Partners" : "Partner"}</div>
+     <div class="spouse-row">${spouses.map(id => relCard(id, "Partner")).join("")}</div>` : "";
+
+  const kids = kidsOf(p);
+  const kidsHtml = kids.length ?
+    `<div class="connector"></div><div class="focus-sec-lbl">Children (${kids.length})</div>
+     <div class="kids-row">${kids.map(id => relCard(id, "Child")).join("")}</div>` :
+    `<p class="focus-note">No children recorded.</p>`;
+
+  const body = $("focus-body");
+  body.className = anim || "";
+  body.innerHTML = parentsHtml + centerHtml + spouseHtml + kidsHtml;
+  body.querySelectorAll("[data-focus]").forEach(el => el.onclick = () => setFocus(el.dataset.focus));
+  $("btn-focus-story").onclick = () => openPersonSheet(p.id, "story");
+  $("btn-focus-places").onclick = () => openPersonSheet(p.id, "places");
+  const prev = $("sib-prev"), next = $("sib-next");
+  if (prev) prev.onclick = () => sibIdx > 0 && setFocus(sibs[sibIdx - 1], "focus-anim-r");
+  if (next) next.onclick = () => sibIdx < sibs.length - 1 && setFocus(sibs[sibIdx + 1], "focus-anim-l");
+
+  // Horizontal swipe on center card = siblings. Vertical scroll stays native (touch-action:pan-y).
+  const card = $("center-card");
+  let sx = null, sy = null;
+  card.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) { sx = null; return; }
+    sx = e.clientX; sy = e.clientY;
+  });
+  card.addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 56 && Math.abs(dy) < Math.abs(dx) * 0.6) {
+      if (dx < 0 && sibIdx < sibs.length - 1) setFocus(sibs[sibIdx + 1], "focus-anim-l");
+      else if (dx > 0 && sibIdx > 0) setFocus(sibs[sibIdx - 1], "focus-anim-r");
     }
-    tx = gesture.startTx + dx - gesture.slopX;
-    ty = gesture.startTy + dy - gesture.slopY;
-    applyTransform();
-  }
-});
-const endPtr = e => {
-  if (!ptrs.has(e.pointerId)) return;
-  const wasMoved = !!(gesture && gesture.moved);
-  ptrs.delete(e.pointerId);
-  if (ptrs.size === 1) {
-    // Pinch -> one finger: rebase pan on the remaining finger + current
-    // transform so lifting a finger never makes the tree jump.
-    const pt = [...ptrs.values()][0];
-    gesture = { mode: "pan", moved: true, startX: pt.x, startY: pt.y, startTx: tx, startTy: ty, slopX: 0, slopY: 0 };
-  } else if (ptrs.size === 2) {
-    startPinch();
-  } else if (ptrs.size === 0) {
-    if (wasMoved) suppressClickUntil = Date.now() + 400;
-    gesture = null;
-    vp.classList.remove("grabbing");
-  }
-};
-vp.addEventListener("pointerup", endPtr);
-vp.addEventListener("pointercancel", endPtr);
-// iOS Safari page-zoom gestures must not fight the tree pinch.
-vp.addEventListener("gesturestart", e => e.preventDefault());
-vp.addEventListener("gesturechange", e => e.preventDefault());
-vp.addEventListener("wheel", e => {
-  e.preventDefault();
-  const pt = vpPt(e);
-  const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
-  const ns = clampScale(scale * Math.exp(-delta * 0.0016));
-  tx = pt.x - (pt.x - tx) * (ns / scale);
-  ty = pt.y - (pt.y - ty) * (ns / scale);
-  scale = ns;
-  applyTransform();
-}, { passive: false });
+  });
+  card.addEventListener("pointercancel", () => { sx = null; });
+}
 
-$("tree-nodes").addEventListener("click", e => {
-  if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
-  const exp = e.target.closest(".exp-btn");
-  if (exp) {
-    e.stopPropagation();
-    const pid = exp.dataset.exp;
-    if (expanded.has(pid)) expanded.delete(pid); else expanded.add(pid);
-    renderTree(pid);
-    return;
-  }
-  const card = e.target.closest(".node");
-  if (card) openPersonSheet(card.dataset.id);
-});
-
-const zoomCenter = factor => {
-  const rect = vp.getBoundingClientRect();
-  const mx = rect.width / 2, my = rect.height / 2;
-  const ns = clampScale(scale * factor);
-  tx = mx - (mx - tx) * (ns / scale);
-  ty = my - (my - ty) * (ns / scale);
-  scale = ns; applyTransform();
+function setFocus(pid, anim) {
+  if (!byId.has(pid) || pid === focusId) return;
+  const at = focusTrail.indexOf(pid);
+  if (at >= 0 && at === focusTrail.length - 2) focusTrail.pop();
+  else if (at < 0) focusTrail.push(pid);
+  else focusTrail = focusTrail.slice(0, at + 1);
+  focusId = pid;
+  renderFocus(anim || "focus-anim");
+  $("view-tree").scrollTop = 0;
+}
+function centerOnPerson(pid) {
+  if (!byId.has(pid)) return;
+  switchTab("tree");
+  if (pid === focusId) { renderFocus("focus-anim"); return; }
+  focusTrail.push(pid);
+  focusId = pid;
+  renderFocus("focus-anim");
+  $("view-tree").scrollTop = 0;
+}
+const goHome = () => { focusId = D.meta.root_left; focusTrail = [focusId]; renderFocus("focus-anim"); $("view-tree").scrollTop = 0; };
+$("fh-justin").onclick = goHome;
+$("fh-kristy").onclick = () => { focusId = D.meta.root_right; focusTrail = [focusId]; renderFocus("focus-anim"); $("view-tree").scrollTop = 0; };
+$("fh-back").onclick = () => {
+  if (focusTrail.length < 2) return;
+  focusTrail.pop();
+  focusId = focusTrail[focusTrail.length - 1];
+  renderFocus("focus-anim-r");
+  $("view-tree").scrollTop = 0;
 };
-$("btn-zin").onclick = () => zoomCenter(1.25);
-$("btn-zout").onclick = () => zoomCenter(0.8);
-$("btn-fit").onclick = () => fitTree(false);
-const goHome = () => { focalLeft = D.meta.root_left; focalRight = D.meta.root_right; resetDefaultExpanded(); renderTree(); fitTree(true); };
-$("btn-home").onclick = goHome;
-$("btn-home-banner").onclick = goHome;
+document.addEventListener("keydown", e => {
+  if (!$("view-tree").classList.contains("active")) return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const sibs = siblingsOf(byId.get(focusId));
+  const i = sibs.indexOf(focusId);
+  if (e.key === "ArrowRight" && i < sibs.length - 1) setFocus(sibs[i + 1], "focus-anim-l");
+  if (e.key === "ArrowLeft" && i > 0) setFocus(sibs[i - 1], "focus-anim-r");
+});
 
 // =========================================================================
 // 2. PERSON SHEET & STORY MODAL
@@ -800,7 +632,7 @@ function openPersonSheet(pid, tab = "story") {
 
   $("sh-actions").innerHTML = `<span class="badge ${esc(p.evidence_tier)}">${esc(p.evidence_tier)}</span>`
     + `<span class="badge">${esc(p.line)} line</span>`
-    + `<button class="btn-gold" id="btn-recenter">Center Tree Here</button>`;
+    + `<button class="btn-gold" id="btn-recenter">Focus Here</button>`;
   $("btn-recenter").onclick = () => { closeSheet(); centerOnPerson(p.id); };
 
   const tabs = [["story", "Story"], ["photos", "Photos"], ["places", "Places"], ["timeline", "Timeline"], ["family", "Family"]];
@@ -1164,17 +996,8 @@ document.addEventListener("keydown", e => {
 });
 
 initFilters();
-resetDefaultExpanded();
-renderTree();
+renderFocus();
 tabRendered.tree = true;
-requestAnimationFrame(() => fitTree(true));
-let lastVpWidth = window.innerWidth;
-window.addEventListener("resize", () => {
-  const w = window.innerWidth;
-  const widthChanged = Math.abs(w - lastVpWidth) > 40;
-  lastVpWidth = w;
-  if (widthChanged && ptrs.size === 0 && $("view-tree").classList.contains("active")) fitTree(true);
-});
 </script>
 </body>
 </html>
