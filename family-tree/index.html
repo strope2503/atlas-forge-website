@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#030914">
 <title>Hindmand &amp; Seitz Family Tree</title>
 <style>
 :root{
@@ -441,6 +442,187 @@ body.kids-mode .tabs button{font-size:11.5px}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%) translateY(20px);background:#16242f;color:#fff;border-radius:999px;padding:12px 19px;font-weight:700;font-size:14px;z-index:80;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media print{.topbar,.tabs,.subnav,.mini-btn,.movie-ctrl{display:none!important}main{position:static}.view{display:none!important}.view.active{display:block!important}}
+
+/* ===== DARK TECH THEME: deep navy + neon-blue glowing frames ===== */
+:root{
+  color-scheme:dark;
+  --bg:#030914;--panel:#081426;--panel2:#0d1d36;
+  --line:rgba(56,189,248,.30);--line2:rgba(56,189,248,.58);
+  --text:#eaf6ff;--muted:#aec9de;--gold:#0ea5e9;--gold2:#8be9ff;
+  --justin:#38bdf8;--kristy:#fb923c;--kids:#34d399;
+  --green:#34d399;--amber:#fbbf24;--red:#fb7185;--violet:#c4b5fd;
+  --neon:#22d3ee;--neon-soft:rgba(34,211,238,.55);
+  --frame-glow:0 0 0 1px rgba(56,189,248,.16),0 0 18px rgba(14,165,233,.20),0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(186,230,253,.10);
+  --frame-glow-strong:0 0 0 1px rgba(103,232,249,.35),0 0 28px rgba(34,211,238,.34),0 14px 36px rgba(0,0,0,.46),inset 0 1px 0 rgba(224,242,254,.16);
+}
+html{background:#030914}
+body{background:
+  radial-gradient(900px 480px at 50% -140px,rgba(14,165,233,.24),transparent 68%),
+  radial-gradient(700px 420px at 110% 22%,rgba(37,99,235,.16),transparent 70%),
+  linear-gradient(180deg,#04101f 0%,#030914 46%,#020610 100%);
+  color:var(--text)}
+.view{background:
+  radial-gradient(760px 360px at 50% 0%,rgba(14,165,233,.13),transparent 72%),
+  linear-gradient(rgba(56,189,248,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,189,248,.025) 1px,transparent 1px);
+  background-size:auto,34px 34px,34px 34px}
+#view-tree{background:
+  radial-gradient(900px 460px at 50% 0%,rgba(14,165,233,.20),transparent 72%),
+  linear-gradient(rgba(56,189,248,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,189,248,.03) 1px,transparent 1px);
+  background-size:auto,34px 34px,34px 34px}
+::selection{background:rgba(34,211,238,.38);color:#fff}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px;box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#04101f}
+::-webkit-scrollbar-thumb{background:#155e86;border:2px solid #04101f;border-radius:99px}
+.topbar{background:rgba(3,13,28,.92);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);
+  border-bottom:1px solid var(--line2);box-shadow:0 1px 0 rgba(103,232,249,.18),0 0 24px rgba(14,165,233,.28)}
+.brand b{color:#c9f3ff;text-shadow:0 0 14px rgba(34,211,238,.55)}
+.brand span{color:var(--muted)}
+.top-link{background:rgba(8,30,54,.72);border-color:var(--line2);color:#bae6fd;box-shadow:inset 0 0 12px rgba(14,165,233,.12)}
+.top-link:active,.top-link:hover{border-color:var(--neon);color:#ecfeff;box-shadow:0 0 16px rgba(34,211,238,.35)}
+.tabs{background:rgba(3,13,28,.94);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35);
+  border-top:1px solid var(--line2);box-shadow:0 -1px 0 rgba(103,232,249,.16),0 0 26px rgba(14,165,233,.30)}
+.tabs button{color:#91b4cc}
+.tabs button.on{color:#a5f3fc;text-shadow:0 0 12px rgba(34,211,238,.75);
+  background:linear-gradient(180deg,rgba(34,211,238,.18),rgba(14,165,233,.05));
+  box-shadow:inset 0 2px 0 var(--neon),inset 0 0 18px rgba(34,211,238,.16)}
+.tabs button.on svg{filter:drop-shadow(0 0 6px rgba(34,211,238,.85))}
+/* Glowing frames on every card-like surface */
+.card,.rel-card,.center-card,.explore-card,.daily-card,.row-item,.tour-card,.tour-step,
+.river-card,.ph-card,.iam-row,.rel-head,.face-stats,#preview,.sheet,.qr-box,.path-node,
+.map-place-row,.rel-chip,.hero,.movie-stage,#mapbox,.radial-stage,.share-canvas{
+  background:linear-gradient(160deg,rgba(13,35,66,.97),rgba(5,16,34,.98));
+  border:1.5px solid var(--line2);color:var(--text);box-shadow:var(--frame-glow)}
+.center-card,.tour-step,#preview,.sheet,.hero,.movie-stage,#mapbox,.radial-stage{
+  border-color:rgba(103,232,249,.78);box-shadow:var(--frame-glow-strong)}
+.card.tap:active,.rel-card:active,.explore-card:active,.row-item:active,.river-card:hover,
+.ph-card:active,.iam-row:active,.iam-row.on,.rel-chip:active,.path-node.lit{
+  border-color:var(--neon);box-shadow:var(--frame-glow-strong)}
+.rel-card.unknown{border-color:rgba(56,189,248,.38);box-shadow:none}
+.hero{background:
+  radial-gradient(520px 260px at 88% -30%,rgba(34,211,238,.38),transparent 68%),
+  linear-gradient(135deg,#062544 0%,#073763 52%,#0b2f68 100%)}
+.hero-faces .av{border-color:#67e8f9;box-shadow:0 0 16px rgba(34,211,238,.48)}
+.hero-stats span{background:rgba(3,17,36,.58);border-color:rgba(103,232,249,.58);color:#e0f2fe;
+  box-shadow:inset 0 0 14px rgba(14,165,233,.16)}
+body.kids-mode .hero{background:
+  radial-gradient(520px 260px at 88% -30%,rgba(251,191,36,.30),transparent 68%),
+  linear-gradient(135deg,#2e1065 0%,#7c2d52 58%,#8a4b12 100%)}
+.av{background:#0b2a4a;color:#bae6fd;border-color:rgba(103,232,249,.72);
+  box-shadow:0 0 0 1px rgba(14,165,233,.20),0 0 14px rgba(14,165,233,.34)}
+.av.side-justin{background:#082f49;color:#7dd3fc;border-color:#38bdf8}
+.av.side-kristy{background:#431407;color:#fdba74;border-color:#fb923c}
+.av.side-kids{background:#052e22;color:#6ee7b7;border-color:#34d399}
+.center-card .av{box-shadow:0 0 0 2px rgba(103,232,249,.28),0 0 28px rgba(34,211,238,.52)}
+.face-cell .av{box-shadow:0 0 18px rgba(14,165,233,.38)}
+.st-thumb,.daily-card img.thumb,.row-item img,.extra-hit img{border:1.5px solid var(--line2)!important;
+  box-shadow:0 0 16px rgba(14,165,233,.28)}
+.ph-card img{background:#07182e}
+.qr-box img{background:#fff;color:#334155;padding:7px;border:1.5px solid var(--neon);
+  box-shadow:0 0 22px rgba(34,211,238,.42)}
+/* Controls */
+button,input,select,textarea{color:var(--text)}
+input,select,textarea,.field,.filters-grid select,.river-tools select,.river-tools input,
+.art-controls select,.map-play select{
+  background:rgba(5,20,40,.94);border:1.5px solid var(--line2);color:var(--text);
+  box-shadow:inset 0 0 14px rgba(14,165,233,.10)}
+input::placeholder,textarea::placeholder{color:#7fa3bd}
+input:focus,select:focus,textarea:focus,.field:focus{border-color:var(--neon);outline:none;
+  box-shadow:0 0 0 3px rgba(34,211,238,.18),0 0 20px rgba(14,165,233,.34)}
+.crumb,.focus-home button,.chip,.art-controls button,.map-play button,.subnav button,.mini-btn.ghost{
+  background:rgba(8,30,54,.88);border:1.5px solid var(--line2);color:#bae6fd;
+  box-shadow:0 0 12px rgba(14,165,233,.14),inset 0 0 12px rgba(14,165,233,.08)}
+.crumb.on,.chip.on,.subnav button.on,.art-controls button.on,.map-play button.on,.focus-home button.on{
+  background:rgba(14,116,174,.42);border-color:var(--neon);color:#ecfeff;
+  box-shadow:0 0 18px rgba(34,211,238,.38),inset 0 0 16px rgba(34,211,238,.20)}
+.view-switch,.zoom-seg,.mode-toggle{background:rgba(5,20,40,.92);border:1.5px solid var(--line2);
+  box-shadow:var(--frame-glow)}
+.view-switch button,.zoom-seg button,.mode-toggle button{color:#91b4cc}
+.view-switch button.on,.zoom-seg button.on,.mode-toggle button.on{
+  background:rgba(14,116,174,.46);color:#ecfeff;
+  box-shadow:0 0 18px rgba(34,211,238,.42),inset 0 0 14px rgba(34,211,238,.20)}
+.btn-story,.btn-gold,.mini-btn,.iam-btn{
+  background:linear-gradient(180deg,#0284c7,#0369a1);border:1.5px solid #67e8f9;color:#fff;
+  box-shadow:0 0 20px rgba(14,165,233,.44),inset 0 1px 0 rgba(224,242,254,.35)}
+.btn-ghost{border-color:var(--line2);color:#bae6fd;background:rgba(8,30,54,.55);
+  box-shadow:0 0 14px rgba(14,165,233,.18)}
+.sib-arrow{background:rgba(8,30,54,.9);border-color:var(--line2);color:#bae6fd;
+  box-shadow:0 0 16px rgba(14,165,233,.28)}
+.sib-dot{background:#1e4a68}.sib-dot.on{background:var(--neon);box-shadow:0 0 12px rgba(34,211,238,.9)}
+.connector{background:linear-gradient(180deg,transparent,var(--neon),transparent);
+  box-shadow:0 0 10px rgba(34,211,238,.65)}
+.crumb-sep,.path-arrow{color:#38bdf8;text-shadow:0 0 10px rgba(56,189,248,.7)}
+.rel-pill{background:rgba(8,47,73,.88);border-color:rgba(103,232,249,.62);color:#a5f3fc;
+  box-shadow:0 0 16px rgba(14,165,233,.28)}
+.badge{background:rgba(8,30,54,.66);border-color:var(--line2);color:#bae6fd}
+.marker,.river-card .badges i{background:rgba(6,42,38,.82);border-color:rgba(52,211,153,.48);color:#a7f3d0}
+.marker.mig,.river-card .badges i.mig{background:rgba(69,39,5,.86);border-color:rgba(251,191,36,.52);color:#fde68a}
+.river-card .excerpt,#preview .pv-ex{color:#c7ddef}
+.progress,.stat-bar .track{background:#0a213c;border:1px solid rgba(56,189,248,.28)}
+.progress i,.stat-bar .fill{background:linear-gradient(90deg,#0284c7,var(--neon));
+  box-shadow:0 0 14px rgba(34,211,238,.62)}
+.big-slider,.map-play input[type=range]{accent-color:var(--neon)}
+audio{color-scheme:dark;filter:drop-shadow(0 0 8px rgba(14,165,233,.28))}
+details summary{color:#bae6fd}
+/* Radial artwork / everyone */
+.radial-stage{background:
+  radial-gradient(circle at 50% 42%,#0d2d52 0%,#07182e 52%,#020610 100%)}
+.radial-hint{background:rgba(3,17,36,.88);border-color:var(--line2);color:#bae6fd;
+  box-shadow:0 0 16px rgba(14,165,233,.30)}
+.radial-node circle.face-ring{stroke:#67e8f9;stroke-width:2.2}
+.radial-node:hover circle.face-ring{stroke:#ecfeff;stroke-width:3.4}
+.radial-lbl{fill:#eaf6ff;stroke:#020610}
+.radial-yrs{fill:#aec9de;stroke:#020610}
+.radial-init{fill:#f0f9ff}
+.art-legend i{box-shadow:0 0 9px currentColor}
+/* Map */
+#mapbox{background:#04101f}
+.face-pin{border-color:#67e8f9;background:#075985;
+  box-shadow:0 0 0 2px rgba(14,165,233,.28),0 0 18px rgba(34,211,238,.55)}
+.face-pin .pin-count{background:#0284c7;border-color:#a5f3fc;box-shadow:0 0 12px rgba(34,211,238,.7)}
+.face-pin.sel{border-color:#ecfeff;box-shadow:0 0 26px rgba(34,211,238,.9)}
+.journey-stop{border-color:#a5f3fc;background:#0369a1;box-shadow:0 0 18px rgba(34,211,238,.65)}
+.maplibregl-ctrl-group,.maplibregl-ctrl-attrib{background:rgba(3,17,36,.88)!important;color:#bae6fd!important;
+  border:1px solid var(--line2);box-shadow:0 0 16px rgba(14,165,233,.30)!important}
+.maplibregl-ctrl-attrib a{color:#7dd3fc!important}
+.maplibregl-ctrl button{filter:invert(1) hue-rotate(180deg)}
+#map-fallback img{filter:invert(.92) hue-rotate(180deg) saturate(.72) brightness(.92)}
+/* Timeline */
+.tl-list{border-left-color:rgba(56,189,248,.48);box-shadow:-8px 0 18px -14px rgba(34,211,238,.8)}
+.tl-item::before{background:var(--neon);border-color:#04101f;box-shadow:0 0 12px rgba(34,211,238,.9)}
+/* Sheets, preview, lightbox, toast */
+.backdrop{background:rgba(1,6,16,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.sheet{border-top:2px solid var(--neon)}
+@media(min-width:860px){.sheet{border-left:2px solid var(--neon)}}
+.sh-head{background:linear-gradient(180deg,rgba(14,65,110,.38),rgba(5,16,34,.10));border-bottom-color:var(--line)}
+.sh-actions,.sh-tabs{border-bottom-color:var(--line);background:rgba(5,18,38,.72)}
+.sh-close{background:rgba(8,30,54,.9);border-color:var(--line2);color:#e0f2fe;
+  box-shadow:0 0 14px rgba(14,165,233,.28)}
+.sh-tabs button{color:#91b4cc}
+.sh-tabs button.on{color:#a5f3fc;border-bottom-color:var(--neon);
+  text-shadow:0 0 12px rgba(34,211,238,.7);box-shadow:inset 0 -12px 18px -16px rgba(34,211,238,.9)}
+.sh-body code{background:#0a213c;color:#a5f3fc;border:1px solid rgba(56,189,248,.30)}
+.sh-body blockquote{border-left-color:var(--neon);color:#c7ddef;
+  box-shadow:-10px 0 18px -14px rgba(34,211,238,.9)}
+#preview .pv-close{background:rgba(8,30,54,.92);border-color:var(--line2);color:#e0f2fe;
+  box-shadow:0 0 14px rgba(14,165,233,.3)}
+#lightbox{background:#010610}
+.lb-img-wrap img{border:2px solid rgba(103,232,249,.78);
+  box-shadow:0 0 34px rgba(34,211,238,.42),0 18px 48px rgba(0,0,0,.55)}
+.toast{background:rgba(3,17,36,.96);border:1.5px solid var(--neon);color:#ecfeff;
+  box-shadow:0 0 26px rgba(34,211,238,.42)}
+.movie-stage{background:#020b18}
+.movie-ctrl button.main{background:#0369a1;color:#fff;border-color:#67e8f9;
+  box-shadow:0 0 20px rgba(34,211,238,.48)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{
+  body,.view,#view-tree{background:#fff!important;color:#16242f!important}
+  .radial-stage{background:#fff!important;border:0!important;box-shadow:none!important}
+  .radial-stage text{fill:#16242f!important;stroke:#fff!important}
+  .radial-node circle.face-ring{stroke:#fff!important}
+}
 </style>
 <link rel="stylesheet" href="assets/hatch-maps.css">
 </head>
@@ -553,7 +735,7 @@ body.kids-mode .tabs button{font-size:11.5px}
     </div></div>
     <div id="river-pane" style="display:none"><div class="river-wrap" id="river-wrap" data-zoom="1">
       <div class="river-head"><h2 style="color:var(--gold2);font-family:Georgia,serif">River of Generations</h2>
-      <p class="subtxt">All <b>1,488 people</b> flowing generation by generation — branch ribbons carry each family line downstream. Faces first; tap anyone for a story preview.</p>
+      <p class="subtxt">All <b>1994 people</b> flowing generation by generation — branch ribbons carry each family line downstream. Faces first; tap anyone for a story preview.</p>
       <div class="chips" id="river-chips">
         <button class="chip on" data-river="">Everyone</button>
         <button class="chip" data-river="justin">Justin's side</button>
@@ -578,7 +760,7 @@ body.kids-mode .tabs button{font-size:11.5px}
     </div></div>
     <div id="everyone-pane" style="display:none"><div class="art-wrap">
       <h2 style="color:var(--gold2);font-family:Georgia,serif">The Everyone Tree</h2>
-      <p class="subtxt">All <b>1,488 people</b> in one tree around Justin &amp; Kristy — rings are steps of kinship, ribbons are family links. Pinch to zoom; names and faces surface as you go. The outer dashed ring is not yet linked in.</p>
+      <p class="subtxt">All <b>1994 people</b> in one tree around Justin &amp; Kristy — rings are steps of kinship, ribbons are family links. Pinch to zoom; names and faces surface as you go. The outer dashed ring is not yet linked in.</p>
       <div class="art-controls">
         <span class="chips" id="everyone-chips" style="margin:0">
           <button class="chip on" data-ev="">Everyone</button>
@@ -1456,9 +1638,9 @@ $("st-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
 //    century playback, person journeys. (Meta map runtime; see assets/)
 // =========================================================================
 const LINE_COL = {
-  "Hindmand & Haas": "#315f7d", "Stoural / Bohemian": "#3e7d5b", "McDonald / Danish": "#b07d2b",
-  "Campbell / Clark": "#71549e", "Koefoot / Dutch": "#a5502f", "McComas & Wagner": "#c96a2c",
-  "Greene & Harrison": "#1f7a76", "Seitz & Emery": "#8a7a1e", "Other": "#8a9aa5"
+  "Hindmand & Haas": "#38bdf8", "Stoural / Bohemian": "#34d399", "McDonald / Danish": "#fbbf24",
+  "Campbell / Clark": "#c4b5fd", "Koefoot / Dutch": "#fb923c", "McComas & Wagner": "#fda4af",
+  "Greene & Harrison": "#2dd4bf", "Seitz & Emery": "#a3e635", "Other": "#94a3b8"
 };
 const MAP_PRESETS = {
   world:    {center: {lat: 38, lng: -38}, zoom: 2.1, cluster: 3.2},
@@ -1597,24 +1779,24 @@ function renderMap() {
     layers: [
       {id: "arcs-glow", type: "line", source: "migration-arcs",
        layout: {"line-cap": "round", "line-join": "round"},
-       paint: {"line-color": "#b8862f", "line-width": 5, "line-opacity": 0.22}},
+       paint: {"line-color": "#22d3ee", "line-width": 5, "line-opacity": 0.22}},
       {id: "arcs-line", type: "line", source: "migration-arcs",
        layout: {"line-cap": "round", "line-join": "round"},
        paint: {"line-color": ["match", ["get", "line"],
-                  ...Object.entries(LINE_COL).flat(), "#8a9aa5"],
+                  ...Object.entries(LINE_COL).flat(), "#94a3b8"],
                "line-width": 2.4, "line-opacity": 0.85, "line-dasharray": [2.2, 1.4]}},
       {id: "arcs-arrow", type: "symbol", source: "migration-arcs",
        layout: {"symbol-placement": "line", "symbol-spacing": 180,
                 "text-field": "›", "text-size": 20,
                 "text-font": ["Optimistic-SemiBold", "NotoSans-Kurrent-Regular"],
                 "text-allow-overlap": true, "text-optional": true},
-       paint: {"text-color": "#7d5a16", "text-halo-color": "#ffffff", "text-halo-width": 1.4}}
+       paint: {"text-color": "#a5f3fc", "text-halo-color": "#020610", "text-halo-width": 1.4}}
     ]
   };
   try {
     mapHandle = MapHelpers.mountMap($("real-map"), {
       places: mapClusters,
-      baseStyle: "light",
+      baseStyle: "dark",
       center, zoom,
       overlays: arcs.length ? [arcOverlay] : [],
       marker: (place, index, selected) => {
@@ -1940,15 +2122,15 @@ function initViewer() {
 // =========================================================================
 let vmode = "focus", artRootMode = "justin", riverFilter = "", evFilter = "", riverZoom = 1;
 const LINE_STYLE = {
-  hindmand: {base:"#315f7d", tint:"#d7e6ef", name:"Hindmand"},
-  helen:    {base:"#3e7d5b", tint:"#d9ecdf", name:"Stoural / Wirth"},
-  mila:     {base:"#b07d2b", tint:"#f4e3c2", name:"McDonald / Miller"},
-  diane:    {base:"#71549e", tint:"#e6dcf2", name:"Campbell / Clark"},
-  campbell: {base:"#71549e", tint:"#e6dcf2", name:"Campbell / Clark"},
-  koefoot:  {base:"#a5502f", tint:"#f3dccf", name:"Koefoot / McComas / Greene"},
-  seitz:    {base:"#1f7a76", tint:"#d2eae7", name:"Seitz / Emery"}
+  hindmand: {base:"#38bdf8", tint:"#082f49", name:"Hindmand"},
+  helen:    {base:"#34d399", tint:"#052e22", name:"Stoural / Wirth"},
+  mila:     {base:"#fbbf24", tint:"#451a03", name:"McDonald / Miller"},
+  diane:    {base:"#c4b5fd", tint:"#2e1065", name:"Campbell / Clark"},
+  campbell: {base:"#c4b5fd", tint:"#2e1065", name:"Campbell / Clark"},
+  koefoot:  {base:"#fb923c", tint:"#431407", name:"Koefoot / McComas / Greene"},
+  seitz:    {base:"#2dd4bf", tint:"#042f2e", name:"Seitz / Emery"}
 };
-const lineStyle = p => LINE_STYLE[p.line] || {base:"#5a7182", tint:"#e3edf3", name:p.line || "Family"};
+const lineStyle = p => LINE_STYLE[p.line] || {base:"#94a3b8", tint:"#1e293b", name:p.line || "Family"};
 const shortName = p => {
   const g = (p.names.given || "").trim().split(/\s+/)[0] || "";
   const s = (p.names.surname || "").trim().split(/\s+/).slice(-1)[0] || "";
@@ -2078,8 +2260,8 @@ function radialState(key, svgId) {
   return radialStates[key];
 }
 function nodeFill(p, mode) {
-  if (mode === "tier") return {verified:"#3e7d5b", claim:"#b07d2b", candidate:"#c96a2c", open:"#71549e", "ruled-down":"#a63d3d"}[p.evidence_tier] || "#5a7182";
-  if (mode === "media") return p.portrait ? "#1f7a76" : (p.photo_ids && p.photo_ids.length) ? "#4d9a94" : (p.story_ids && p.story_ids.length) ? "#b07d2b" : "#9db3a4";
+  if (mode === "tier") return {verified:"#34d399", claim:"#fbbf24", candidate:"#fb923c", open:"#c4b5fd", "ruled-down":"#fb7185"}[p.evidence_tier] || "#94a3b8";
+  if (mode === "media") return p.portrait ? "#22d3ee" : (p.photo_ids && p.photo_ids.length) ? "#38bdf8" : (p.story_ids && p.story_ids.length) ? "#fbbf24" : "#64748b";
   return lineStyle(p).base;
 }
 function buildFanLayout(rootId) {
@@ -2341,7 +2523,7 @@ function renderRadial(state, layout, colorMode, dimFilter) {
     `<clipPath id="${state.key}-clip-${i}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(n.r - 1.5).toFixed(1)}"/></clipPath>`).join("");
   let clipIdx = -1;
   const rings = layout.ringRadii.map((r, i) =>
-    `<circle cx="500" cy="500" r="${r.toFixed(1)}" fill="none" stroke="${i % 2 ? "#dfe7da" : "#e7e2cf"}" stroke-width="1.2"/>`).join("");
+    `<circle cx="500" cy="500" r="${r.toFixed(1)}" fill="none" stroke="${i % 2 ? "rgba(56,189,248,.13)" : "rgba(103,232,249,.22)"}" stroke-width="1.2"/>`).join("");
   const links = layout.links.map(l => {
     const mx = (l.from.x + l.to.x) / 2, my = (l.from.y + l.to.y) / 2;
     const cxp = 500 + (mx - 500) * 0.82, cyp = 500 + (my - 500) * 0.82;
@@ -2365,12 +2547,12 @@ function renderRadial(state, layout, colorMode, dimFilter) {
   }).join("");
   const root = layout.root;
   const rootLabel = layout.kind === "fan"
-    ? `<text x="500" y="${500 + layout.nodes[0].r + 26}" text-anchor="middle" font-size="23" font-weight="700" fill="#21332b" font-family="Georgia,serif" paint-order="stroke" stroke="#fffdf6" stroke-width="6">${esc(shortName(root))}</text>
-       <text x="500" y="${500 + layout.nodes[0].r + 50}" text-anchor="middle" font-size="16" fill="#66796c" font-family="system-ui" paint-order="stroke" stroke="#fffdf6" stroke-width="5">${esc(lifespan(root))}${viewerId && viewerId !== root.id ? " · " + esc(relLabel(root.id)) : ""}</text>`
-    : `<text x="500" y="500" text-anchor="middle" font-size="19" font-weight="700" fill="#21332b" font-family="Georgia,serif" paint-order="stroke" stroke="#fffdf6" stroke-width="5">Justin &amp; Kristy</text>`;
+    ? `<text x="500" y="${500 + layout.nodes[0].r + 26}" text-anchor="middle" font-size="23" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif" paint-order="stroke" stroke="#020610" stroke-width="6">${esc(shortName(root))}</text>
+       <text x="500" y="${500 + layout.nodes[0].r + 50}" text-anchor="middle" font-size="16" fill="#aec9de" font-family="system-ui" paint-order="stroke" stroke="#020610" stroke-width="5">${esc(lifespan(root))}${viewerId && viewerId !== root.id ? " · " + esc(relLabel(root.id)) : ""}</text>`
+    : `<text x="500" y="500" text-anchor="middle" font-size="19" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif" paint-order="stroke" stroke="#020610" stroke-width="5">Justin &amp; Kristy</text>`;
   svg.innerHTML = `<defs>${defs}</defs>
-    <circle cx="500" cy="500" r="492" fill="none" stroke="#c9b578" stroke-width="2.4"/>
-    <circle cx="500" cy="500" r="482" fill="none" stroke="#e2d9bd" stroke-width="1.2"/>
+    <circle cx="500" cy="500" r="492" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
+    <circle cx="500" cy="500" r="482" fill="none" stroke="rgba(103,232,249,.42)" stroke-width="1.2"/>
     <g class="radial-viewport">
       ${rings}${links}${nodes}
       <g class="radial-labels"></g>
@@ -2391,8 +2573,8 @@ function renderRadial(state, layout, colorMode, dimFilter) {
   renderRadialLabels(state);
 }
 function legendHtml(mode) {
-  if (mode === "tier") return `<span><i style="background:#3e7d5b"></i>Verified</span><span><i style="background:#b07d2b"></i>Tree claim</span><span><i style="background:#c96a2c"></i>Candidate</span><span><i style="background:#71549e"></i>Open</span>`;
-  if (mode === "media") return `<span><i style="background:#1f7a76"></i>Portrait face</span><span><i style="background:#4d9a94"></i>Photo / record</span><span><i style="background:#b07d2b"></i>Story</span><span><i style="background:#9db3a4"></i>Waiting</span>`;
+  if (mode === "tier") return `<span><i style="background:#34d399"></i>Verified</span><span><i style="background:#fbbf24"></i>Tree claim</span><span><i style="background:#fb923c"></i>Candidate</span><span><i style="background:#c4b5fd"></i>Open</span>`;
+  if (mode === "media") return `<span><i style="background:#22d3ee"></i>Portrait face</span><span><i style="background:#38bdf8"></i>Photo / record</span><span><i style="background:#fbbf24"></i>Story</span><span><i style="background:#64748b"></i>Waiting</span>`;
   return Object.values(LINE_STYLE).filter((v, i, a) => a.findIndex(x => x.name === v.name) === i)
     .map(v => `<span><i style="background:${v.base}"></i>${v.name}</span>`).join("");
 }
@@ -2437,7 +2619,7 @@ async function buildPosterSvg() {
   const defs = layout.nodes.filter(n => n.p.portrait && faceData.has(n.p.portrait)).map(n =>
     `<clipPath id="pclip-${++clipIdx}"><circle cx="${X(n)}" cy="${Y(n)}" r="${(n.r - 1.5) * S}"/></clipPath>`).join("");
   const rings = layout.ringRadii.map(r =>
-    `<circle cx="${500 * S}" cy="${HEAD + 500 * S}" r="${r * S}" fill="none" stroke="#e3ddc8" stroke-width="3"/>`).join("");
+    `<circle cx="${500 * S}" cy="${HEAD + 500 * S}" r="${r * S}" fill="none" stroke="rgba(56,189,248,.24)" stroke-width="3"/>`).join("");
   const links = layout.links.map(l => {
     const mx = (l.from.x + l.to.x) / 2, my = (l.from.y + l.to.y) / 2;
     const cxp = 500 + (mx - 500) * 0.82, cyp = 500 + (my - 500) * 0.82;
@@ -2450,9 +2632,9 @@ async function buildPosterSvg() {
       clipIdx++;
       inner = `<image href="${faceData.get(n.p.portrait)}" x="${X(n) - n.r * S}" y="${Y(n) - n.r * S}" width="${n.r * 2 * S}" height="${n.r * 2 * S}" preserveAspectRatio="xMidYMid slice" clip-path="url(#pclip-${clipIdx})"/>`;
     } else if (n.r >= 11) {
-      inner = `<text x="${X(n)}" y="${Y(n) + n.r * S * 0.36}" text-anchor="middle" font-size="${n.r * S * 0.92}" font-weight="800" fill="#fffdf6" font-family="system-ui">${esc(initials(n.p))}</text>`;
+      inner = `<text x="${X(n)}" y="${Y(n) + n.r * S * 0.36}" text-anchor="middle" font-size="${n.r * S * 0.92}" font-weight="800" fill="#f0f9ff" font-family="system-ui">${esc(initials(n.p))}</text>`;
     }
-    return `<circle cx="${X(n)}" cy="${Y(n)}" r="${n.r * S}" fill="${nodeFill(n.p, mode)}" stroke="#fffdf6" stroke-width="7"/>${inner}`;
+    return `<circle cx="${X(n)}" cy="${Y(n)}" r="${n.r * S}" fill="${nodeFill(n.p, mode)}" stroke="#67e8f9" stroke-width="7"/>${inner}`;
   }).join("");
   // all labels with collision shifting
   const placed = [];
@@ -2472,19 +2654,19 @@ async function buildPosterSvg() {
         if (tries === 39) placed.push(box);
       }
       const anchor = right ? "start" : "end";
-      return `<text x="${x}" y="${y - 4}" font-size="${font}" font-weight="700" fill="#21332b" font-family="Georgia,serif" text-anchor="${anchor}" paint-order="stroke" stroke="#fffdf6" stroke-width="9">${esc(name)}</text>` +
-        (lifespan(n.p) ? `<text x="${x}" y="${y + font * 0.92}" font-size="${font * 0.72}" fill="#66796c" font-family="system-ui" text-anchor="${anchor}" paint-order="stroke" stroke="#fffdf6" stroke-width="8">${esc(lifespan(n.p))}</text>` : "");
+      return `<text x="${x}" y="${y - 4}" font-size="${font}" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif" text-anchor="${anchor}" paint-order="stroke" stroke="#030914" stroke-width="9">${esc(name)}</text>` +
+        (lifespan(n.p) ? `<text x="${x}" y="${y + font * 0.92}" font-size="${font * 0.72}" fill="#aec9de" font-family="system-ui" text-anchor="${anchor}" paint-order="stroke" stroke="#030914" stroke-width="8">${esc(lifespan(n.p))}</text>` : "");
     }).join("");
   const legend = Object.values(LINE_STYLE).filter((v, i, a) => a.findIndex(x => x.name === v.name) === i)
-    .map((v, i) => `<circle cx="${260 + i * 620}" cy="${HEAD + 1000 * S + 90}" r="26" fill="${v.base}"/><text x="${306 + i * 620}" y="${HEAD + 1000 * S + 104}" font-size="40" fill="#41564a" font-family="system-ui">${esc(v.name)}</text>`).join("");
+    .map((v, i) => `<circle cx="${260 + i * 620}" cy="${HEAD + 1000 * S + 90}" r="26" fill="${v.base}"/><text x="${306 + i * 620}" y="${HEAD + 1000 * S + 104}" font-size="40" fill="#c7ddef" font-family="system-ui">${esc(v.name)}</text>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HEAD + W + 190}" viewBox="0 0 ${W} ${HEAD + W + 190}">
-    <rect width="100%" height="100%" fill="#fbf7ec"/>
-    <text x="${W / 2}" y="150" text-anchor="middle" font-size="104" font-weight="700" fill="#21332b" font-family="Georgia,serif">The Ancestors of ${esc(layout.root.names.display)}</text>
-    <text x="${W / 2}" y="232" text-anchor="middle" font-size="46" fill="#66796c" font-family="system-ui">${layout.nodes.length - 1} traced ancestors · ${layout.maxGen} generations · Hindmand &amp; Seitz Family Tree</text>
+    <rect width="100%" height="100%" fill="#030914"/><rect x="28" y="28" width="${W - 56}" height="${HEAD + W + 134}" fill="none" stroke="#22d3ee" stroke-width="5"/>
+    <text x="${W / 2}" y="150" text-anchor="middle" font-size="104" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif">The Ancestors of ${esc(layout.root.names.display)}</text>
+    <text x="${W / 2}" y="232" text-anchor="middle" font-size="46" fill="#aec9de" font-family="system-ui">${layout.nodes.length - 1} traced ancestors · ${layout.maxGen} generations · Hindmand &amp; Seitz Family Tree</text>
     <defs>${defs}</defs>
-    <circle cx="${500 * S}" cy="${HEAD + 500 * S}" r="${492 * S}" fill="#fffdf6" stroke="#c9b578" stroke-width="8"/>
+    <circle cx="${500 * S}" cy="${HEAD + 500 * S}" r="${492 * S}" fill="#07182e" stroke="#22d3ee" stroke-width="8"/>
     ${rings}${links}${nodes}${labels}
-    <text x="${500 * S}" y="${HEAD + (500 + layout.nodes[0].r + 34) * S}" text-anchor="middle" font-size="76" font-weight="700" fill="#21332b" font-family="Georgia,serif" paint-order="stroke" stroke="#fffdf6" stroke-width="12">${esc(shortName(layout.root))}</text>
+    <text x="${500 * S}" y="${HEAD + (500 + layout.nodes[0].r + 34) * S}" text-anchor="middle" font-size="76" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif" paint-order="stroke" stroke="#030914" stroke-width="12">${esc(shortName(layout.root))}</text>
     ${legend}
   </svg>`;
 }
@@ -3225,8 +3407,10 @@ function makeShareCard(name) {
   const cv = document.createElement("canvas"); cv.width = 900; cv.height = 1200;
   const x = cv.getContext("2d");
   const grad = x.createLinearGradient(0, 0, 900, 1200);
-  grad.addColorStop(0, "#0a5f68"); grad.addColorStop(1, "#2b7bbb");
+  grad.addColorStop(0, "#04101f"); grad.addColorStop(0.58, "#073763"); grad.addColorStop(1, "#0b2f68");
   x.fillStyle = grad; x.fillRect(0, 0, 900, 1200);
+  x.strokeStyle = "#22d3ee"; x.lineWidth = 6; x.shadowColor = "rgba(34,211,238,.8)"; x.shadowBlur = 24;
+  x.strokeRect(18, 18, 864, 1164); x.shadowBlur = 0;
   x.fillStyle = "#fff"; x.textAlign = "center";
   const finish = () => {
     x.font = "800 54px system-ui,sans-serif";
@@ -3238,7 +3422,7 @@ function makeShareCard(name) {
     x.globalAlpha = 1; x.font = "700 30px system-ui,sans-serif";
     x.fillText("Hindmand & Seitz Family Tree", 450, 1040);
     const qr = new Image();
-    qr.onload = () => { x.drawImage(qr, 740, 1010, 130, 130); emit(); };
+    qr.onload = () => { x.fillStyle = "#fff"; x.fillRect(730, 1000, 150, 150); x.drawImage(qr, 740, 1010, 130, 130); emit(); };
     qr.onerror = emit;
     qr.src = "assets/family-qr.svg";
     function emit() {
@@ -3257,7 +3441,7 @@ function makeShareCard(name) {
       const s = Math.max(500 / img.width, 500 / img.height);
       x.drawImage(img, 450 - img.width * s / 2, 360 - img.height * s / 2, img.width * s, img.height * s);
       x.restore();
-      x.lineWidth = 10; x.strokeStyle = "#fff"; x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 10; x.strokeStyle = "#67e8f9"; x.shadowColor = "rgba(34,211,238,.85)"; x.shadowBlur = 34; x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.stroke(); x.shadowBlur = 0;
       finish();
     };
     img.onerror = () => { drawInitials(x, p); finish(); };
@@ -3265,7 +3449,8 @@ function makeShareCard(name) {
   } else { drawInitials(x, p); finish(); }
 }
 function drawInitials(x, p) {
-  x.fillStyle = "rgba(255,255,255,.18)"; x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "rgba(14,116,174,.42)"; x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 10; x.strokeStyle = "#67e8f9"; x.shadowColor = "rgba(34,211,238,.85)"; x.shadowBlur = 34; x.stroke(); x.shadowBlur = 0;
   x.fillStyle = "#fff"; x.font = "800 190px system-ui,sans-serif"; x.textAlign = "center";
   x.fillText(initials(p), 450, 425);
 }
