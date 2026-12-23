@@ -104,7 +104,29 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .focus-anim-l{animation:focusInL .28s ease-out}
 .focus-anim-r{animation:focusInR .28s ease-out}
 @media (prefers-reduced-motion:reduce){.focus-anim,.focus-anim-l,.focus-anim-r{animation:none}}
+@media (max-width:430px){.top-link{display:none}.brand b{font-size:15px}}
 @media (max-width:380px){.center-name{font-size:26px}.rel-name{font-size:15.5px}}
+
+/* I-am picker + dynamic relationships */
+.iam-btn{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);border:0;
+  padding:7px 12px;border-radius:999px;white-space:nowrap;min-height:36px;cursor:pointer;max-width:38vw;
+  overflow:hidden;text-overflow:ellipsis}
+.rel-pill{display:inline-block;margin-top:9px;background:#e2f2f4;color:var(--gold2);border:1px solid #bfe0e4;
+  font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px}
+.rel-to-you{font-size:12px;color:var(--gold2);font-weight:700}
+.iam-cta{margin-top:10px;background:none;border:0;color:var(--gold2);font-size:13.5px;font-weight:700;
+  text-decoration:underline;cursor:pointer;min-height:36px}
+.rel-head{background:linear-gradient(180deg,#eef7f8,#fff);border:1.5px solid #bfe0e4}
+.rel-head .rel-big{font-size:17px;font-weight:800;color:var(--gold2)}
+.rel-path{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.6}
+.rel-path b{color:var(--text)}
+.iam-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.iam-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:7px;cursor:pointer;min-height:52px}
+.iam-row:active,.iam-row.on{border-color:var(--gold)}
+.iam-row .av{width:38px;height:38px;flex:0 0 38px}
+.iam-clear{width:100%;min-height:46px;border-radius:12px;border:1.5px dashed var(--line2);
+  background:transparent;color:var(--muted);font-weight:700;cursor:pointer;margin-bottom:10px}
 
 /* Shared page container for non-tree tabs */
 .page{max-width:860px;margin:0 auto;padding:12px 12px 26px}
@@ -217,6 +239,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
     <b>Hindmand &amp; Seitz Family Tree</b>
     <span id="top-sub">Justin + Kristy &middot; Mason, Cole &amp; Logan</span>
   </div>
+  <button id="iam-btn" class="iam-btn" aria-label="Choose who you are">I am&hellip;</button>
   <a class="top-link" href="research/index.html">Research</a>
 </header>
 
@@ -361,6 +384,28 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   </div>
 </div>
 
+<!-- I-AM PICKER -->
+<div id="iam-bg" class="backdrop" role="dialog" aria-modal="true" aria-label="Who are you">
+  <div class="sheet">
+    <div class="sh-head">
+      <div class="sh-title">
+        <h2>Who are you?</h2>
+        <div class="sh-sub">Pick yourself and every person, card, and story will show how they connect to you.</div>
+      </div>
+      <button id="iam-close" class="sh-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="sh-body">
+      <div class="iam-quick" id="iam-quick"></div>
+      <input id="iam-q" class="field" type="search" placeholder="Search living family by name or town&hellip;">
+      <div id="iam-list"></div>
+      <button id="iam-clear" class="iam-clear">Just browsing &mdash; no viewer</button>
+      <button id="iam-share" class="iam-clear" style="display:none">Copy my personal link</button>
+      <p class="subtxt" id="iam-note"></p>
+      <p class="subtxt"><a href="research/index.html">Research &amp; evidence page</a></p>
+    </div>
+  </div>
+</div>
+
 <!-- PHOTO LIGHTBOX -->
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top">
@@ -438,6 +483,215 @@ function avatarHtml(p, side) {
   return `<div class="${cls}">${esc(initials(p))}</div>`;
 }
 
+
+// =========================================================================
+// RELATIONSHIP ENGINE (I-am viewer): pure graph math over byId.
+// Blood path = biological parents only. Spouse-mediated paths become
+// in-law terms. Candidate/ruled-down/unknown links never create a term.
+// === RELATIONSHIP ENGINE START ===
+const bloodParentsOf = p => (p.parents || []).filter(x => x.relationship === "biological" && byId.has(x.person_id));
+const spouseIdsOf = p => (p.spouses || []).map(x => x.person_id).filter(id => byId.has(id));
+const sexWord = (p, m, f, n) => p && p.sex === "M" ? m : p && p.sex === "F" ? f : n;
+const greats = n => "great-".repeat(Math.max(0, n));
+const ordinal = n => n + (["th","st","nd","rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : Math.min(n % 10, 4)] || "th");
+
+const _ancCache = new Map();
+function ancestorsMap(startId) {
+  if (_ancCache.has(startId)) return _ancCache.get(startId);
+  const map = new Map([[startId, { dist: 0, prev: null }]]);
+  const queue = [startId];
+  while (queue.length) {
+    const id = queue.shift();
+    const p = byId.get(id);
+    if (!p) continue;
+    for (const par of bloodParentsOf(p)) {
+      if (!map.has(par.person_id)) {
+        map.set(par.person_id, { dist: map.get(id).dist + 1, prev: id });
+        queue.push(par.person_id);
+      }
+    }
+  }
+  _ancCache.set(startId, map);
+  return map;
+}
+// Path start -> ... -> ancestorId using ancestorsMap prev links.
+function pathUp(map, ancestorId) {
+  const path = [];
+  let cur = ancestorId;
+  while (cur) { path.unshift(cur); cur = map.get(cur) ? map.get(cur).prev : null; }
+  return path;
+}
+function classifyBlood(viewerId, targetId, u, d, upPath) {
+  const t = byId.get(targetId);
+  let term;
+  if (u === 0 && d === 0) term = "you";
+  else if (d === 0) term = u === 1 ? sexWord(t, "father", "mother", "parent")
+    : greats(u - 2) + sexWord(t, "grandfather", "grandmother", "grandparent");
+  else if (u === 0) term = d === 1 ? sexWord(t, "son", "daughter", "child")
+    : greats(d - 2) + sexWord(t, "grandson", "granddaughter", "grandchild");
+  else if (u === 1 && d === 1) {
+    const vp = new Set(bloodParentsOf(byId.get(viewerId)).map(x => x.person_id));
+    const tp = bloodParentsOf(t).map(x => x.person_id);
+    const shared = tp.filter(id => vp.has(id)).length;
+    const half = shared === 1 && vp.size >= 2 && tp.length >= 2;
+    term = (half ? "half-" : "") + sexWord(t, "brother", "sister", "sibling");
+  }
+  else if (d === 1) term = greats(u - 2) + sexWord(t, "uncle", "aunt", "aunt/uncle");
+  else if (u === 1) term = greats(d - 2) + sexWord(t, "nephew", "niece", "niece/nephew");
+  else {
+    const deg = Math.min(u, d) - 1, rem = Math.abs(u - d);
+    term = ordinal(deg) + " cousin" + (rem ? " " + (rem === 1 ? "once" : rem === 2 ? "twice" : rem + " times") + " removed" : "");
+  }
+  // Maternal / paternal side for ancestors and aunts/uncles.
+  if (u >= 2 && d <= 1 && upPath.length > 1) {
+    const parentLink = (byId.get(viewerId).parents || []).find(x => x.person_id === upPath[1]);
+    if (parentLink && parentLink.role === "mother") term = "maternal " + term;
+    else if (parentLink && parentLink.role === "father") term = "paternal " + term;
+  }
+  return term;
+}
+function bloodRelationship(viewerId, targetId) {
+  if (!byId.has(viewerId) || !byId.has(targetId)) return null;
+  if (viewerId === targetId) return { term: "you", path: [viewerId] };
+  const A = ancestorsMap(viewerId), B = ancestorsMap(targetId);
+  let best = null;
+  for (const [id, a] of A) {
+    const b = B.get(id);
+    if (!b) continue;
+    const score = [a.dist + b.dist, Math.abs(a.dist - b.dist), Math.max(a.dist, b.dist)];
+    if (!best || score[0] < best.score[0] ||
+        (score[0] === best.score[0] && (score[1] < best.score[1] ||
+        (score[1] === best.score[1] && score[2] < best.score[2])))) {
+      best = { id, u: a.dist, d: b.dist, score };
+    }
+  }
+  if (!best) return null;
+  const up = pathUp(A, best.id);                    // viewer -> ... -> common ancestor
+  const down = pathUp(B, best.id).reverse();          // common ancestor -> ... -> target
+  const path = up.concat(down.slice(1));
+  return { term: classifyBlood(viewerId, targetId, best.u, best.d, up), path, u: best.u, d: best.d };
+}
+const INLAW_SWAP = { father:"mother", mother:"father", grandfather:"grandmother", grandmother:"grandfather",
+  brother:"sister", sister:"brother", uncle:"aunt", aunt:"uncle", nephew:"niece", niece:"nephew",
+  son:"daughter", daughter:"son", grandson:"granddaughter", granddaughter:"grandson" };
+function inLawTerm(term, target) {
+  // Spouse of a blood relative: swap the gendered noun to the target's sex, add -in-law.
+  let swapped = term;
+  for (const [m, f] of Object.entries(INLAW_SWAP)) {
+    if (new RegExp("\\b" + m + "\\b").test(term)) {
+      const want = sexWord(target, m === "father"||m==="grandfather"||m==="brother"||m==="uncle"||m==="nephew"||m==="son"||m==="grandson" ? m : f,
+                               m === "father"||m==="grandfather"||m==="brother"||m==="uncle"||m==="nephew"||m==="son"||m==="grandson" ? f : m, m);
+      swapped = term.replace(new RegExp("\\b" + m + "\\b"), want);
+      break;
+    }
+  }
+  return swapped.includes("-in-law") ? swapped : swapped + "-in-law";
+}
+function stepLabel(fromId, toId) {
+  const from = byId.get(fromId), to = byId.get(toId);
+  if (!from || !to) return "";
+  const par = (from.parents || []).find(x => x.person_id === toId);
+  if (par) return (par.relationship === "step" ? "step" : "") + sexWord(to, "father", "mother", "parent");
+  const kid = (to.parents || []).find(x => x.person_id === fromId);
+  if (kid) return (kid.relationship === "step" ? "step" : "") + sexWord(to, "son", "daughter", "child");
+  if (spouseIdsOf(from).includes(toId)) return sexWord(to, "husband", "wife", "partner");
+  return "relative";
+}
+let _bloodKids = null;
+function bloodKidsMap() {
+  if (_bloodKids) return _bloodKids;
+  _bloodKids = new Map();
+  for (const q of D.persons) for (const par of bloodParentsOf(q)) {
+    if (!_bloodKids.has(par.person_id)) _bloodKids.set(par.person_id, []);
+    _bloodKids.get(par.person_id).push(q.id);
+  }
+  return _bloodKids;
+}
+const _relCache = new Map();
+function relationshipInfo(viewerId, targetId) {
+  const key = viewerId + "|" + targetId;
+  if (_relCache.has(key)) return _relCache.get(key);
+  const r = relationshipInfoUncached(viewerId, targetId);
+  _relCache.set(key, r);
+  return r;
+}
+function relationshipInfoUncached(viewerId, targetId) {
+  if (!viewerId || !targetId || !byId.has(viewerId) || !byId.has(targetId)) return null;
+  const viewer = byId.get(viewerId), target = byId.get(targetId);
+  const done = (term, path) => ({ term, label: term === "you" ? "This is you" : "Your " + term, path });
+  if (viewerId === targetId) return done("you", [viewerId]);
+  // Direct step-parent / step-child.
+  const stepPar = (viewer.parents || []).find(x => x.person_id === targetId && x.relationship === "step");
+  if (stepPar) return done(sexWord(target, "stepfather", "stepmother", "step-parent"), [viewerId, targetId]);
+  const stepKid = (target.parents || []).find(x => x.person_id === viewerId && x.relationship === "step");
+  if (stepKid) return done(sexWord(target, "stepson", "stepdaughter", "stepchild"), [viewerId, targetId]);
+  // Direct spouse.
+  if (spouseIdsOf(viewer).includes(targetId))
+    return done(sexWord(target, "husband", "wife", "spouse"), [viewerId, targetId]);
+  // Blood.
+  const blood = bloodRelationship(viewerId, targetId);
+  if (blood) return done(blood.term, blood.path);
+  // Through the viewer's spouse: spouse's parent = father-in-law, spouse's aunt = aunt-in-law,
+  // spouse's child (not the viewer's) = stepchild.
+  for (const sid of spouseIdsOf(viewer)) {
+    const r = bloodRelationship(sid, targetId);
+    if (!r || r.term === "you") continue;
+    if (r.u === 0 && r.d === 1) return done(sexWord(target, "stepson", "stepdaughter", "stepchild"), [viewerId].concat(r.path));
+    if (r.u === 0 && r.d >= 2) return done("spouse's " + r.term, [viewerId].concat(r.path));
+    return done(r.term + "-in-law", [viewerId].concat(r.path));
+  }
+  // Through the target's spouse: brother's wife = sister-in-law, aunt's husband = uncle-in-law.
+  for (const sid of spouseIdsOf(target)) {
+    const r = bloodRelationship(viewerId, sid);
+    if (!r || r.term === "you") continue;
+    if (r.u === 0 && r.d === 1) return done(sexWord(target, "son-in-law", "daughter-in-law", "child-in-law"), r.path.concat([targetId]));
+    return done(inLawTerm(r.term, target), r.path.concat([targetId]));
+  }
+  // Spouse of spouse's relative and other marriage links: BFS over family graph for a path.
+  const adj = id => {
+    const p = byId.get(id), out = [];
+    (p.parents || []).forEach(x => { if (x.relationship !== "ruled_down" && byId.has(x.person_id)) out.push(x.person_id); });
+    spouseIdsOf(p).forEach(x => out.push(x));
+    (bloodKidsMap().get(id) || []).forEach(x => out.push(x));
+    return out;
+  };
+  const prev = new Map([[viewerId, null]]), queue = [viewerId];
+  while (queue.length && !prev.has(targetId)) {
+    const cur = queue.shift();
+    for (const nxt of adj(cur)) if (!prev.has(nxt)) { prev.set(nxt, cur); queue.push(nxt); }
+  }
+  if (prev.has(targetId)) {
+    const path = []; let cur = targetId;
+    while (cur) { path.unshift(cur); cur = prev.get(cur); }
+    return done("family connection by marriage", path);
+  }
+  return { term: "no documented connection", label: "No documented connection found", path: [] };
+}
+// === RELATIONSHIP ENGINE END ===
+
+let viewerId = null;
+const relInfo = pid => viewerId ? relationshipInfo(viewerId, pid) : null;
+const relLabel = pid => { const r = relInfo(pid); return r ? r.label : ""; };
+function relPathHtml(info) {
+  if (!info || !info.path || info.path.length < 2) return "";
+  return info.path.map((id, i) => {
+    const p = byId.get(id);
+    const name = esc(p ? (p.names.given || p.names.display) : id);
+    return i === 0 ? `<b>${name}</b>` : ` &rsaquo; <b>${name}</b> <span>(${esc(stepLabel(info.path[i - 1], id))})</span>`;
+  }).join("");
+}
+function relHeadHtml(pid) {
+  const info = relInfo(pid);
+  if (!info || !viewerId) return "";
+  const viewer = byId.get(viewerId), target = byId.get(pid);
+  if (pid === viewerId)
+    return `<div class="card rel-head"><div class="rel-big">This is you</div></div>`;
+  return `<div class="card rel-head"><div class="st-meta">How ${esc(target.names.given || target.names.display)} connects to ${esc(viewer.names.given || viewer.names.display)}</div>`
+    + `<div class="rel-big">${esc(info.label)}</div>`
+    + (info.path.length > 1 ? `<div class="rel-path">${relPathHtml(info)}</div>` : "")
+    + `</div>`;
+}
+
 // =========================================================================
 // 1. FOCUS MODE TREE (one person center; no pan / zoom / bounce)
 // =========================================================================
@@ -483,6 +737,7 @@ function relCard(pid, role) {
     <span class="rel-role">${esc(role)}</span>${avatarHtml(p)}
     <span class="rel-name">${esc(p.names.display)}</span>
     <span class="rel-years"><i class="tdot ${esc(p.evidence_tier)}"></i> ${esc(lifespan(p))}</span>
+    ${viewerId && pid !== viewerId ? `<span class="rel-to-you">${esc(relLabel(pid))}</span>` : ""}
     ${anc ? `<span class="rel-anc">+${anc} ancestors above</span>` : ""}
   </button>`;
 }
@@ -537,10 +792,12 @@ function renderFocus(anim) {
       <div class="center-name">${esc(p.names.display)}</div>
       <div class="center-sub">${esc([lifespan(p), place].filter(Boolean).join(" · "))}<br>
       <i class="tdot ${esc(p.evidence_tier)}"></i> ${esc(tierLbl(p.evidence_tier))}</div>
+      ${viewerId ? `<div><span class="rel-pill">${esc(relLabel(p.id))}</span></div>` : ""}
       <div class="center-actions">
         <button class="btn-story" id="btn-focus-story">Story &amp; photos</button>
         <button class="btn-ghost" id="btn-focus-places">Places &amp; timeline</button>
-      </div>${sibHtml}
+      </div>
+      ${viewerId ? "" : `<button class="iam-cta" id="btn-iam-cta">I am&hellip; see how everyone connects to you</button>`}${sibHtml}
     </div>`;
 
   const spouses = spousesOf(p);
@@ -559,6 +816,8 @@ function renderFocus(anim) {
   body.innerHTML = parentsHtml + centerHtml + spouseHtml + kidsHtml;
   body.querySelectorAll("[data-focus]").forEach(el => el.onclick = () => setFocus(el.dataset.focus));
   $("btn-focus-story").onclick = () => openPersonSheet(p.id, "story");
+  const iamCta = $("btn-iam-cta");
+  if (iamCta) iamCta.onclick = openIamPicker;
   $("btn-focus-places").onclick = () => openPersonSheet(p.id, "places");
   const prev = $("sib-prev"), next = $("sib-next");
   if (prev) prev.onclick = () => sibIdx > 0 && setFocus(sibs[sibIdx - 1], "focus-anim-r");
@@ -640,7 +899,8 @@ function openPersonSheet(pid, tab = "story") {
   const parts = [lifespan(p)];
   if (p.birth && p.birth.place) parts.push(p.birth.place);
   else if (p.death && p.death.place) parts.push(p.death.place);
-  $("sh-sub").textContent = parts.filter(Boolean).join(" · ");
+  $("sh-sub").textContent = parts.filter(Boolean).join(" · ")
+    + (viewerId && p.id !== viewerId ? " · " + relLabel(p.id) : viewerId ? " · This is you" : "");
 
   $("sh-actions").innerHTML = `<span class="badge ${esc(p.evidence_tier)}">${esc(p.evidence_tier)}</span>`
     + `<span class="badge">${esc(p.line)} line</span>`
@@ -662,7 +922,7 @@ function renderSheetBody() {
   const p = activeSheetPerson, body = $("sh-body");
   if (!p) return;
   if (activeSheetTab === "story") {
-    let out = "";
+    let out = relHeadHtml(p.id);
     if (p.living) {
       out += `<div class="card"><b>Living family member</b><div class="st-meta">Privacy rule: name, birth year, and town/state only.</div></div>`;
     } else {
@@ -733,7 +993,7 @@ function renderSheetBody() {
     const chip = (id, tag) => {
       const r = byId.get(id);
       if (!r) return "";
-      return `<button class="rel-chip" data-pid="${esc(r.id)}">${avatarHtml(r)}<div style="min-width:0;flex:1"><b>${esc(r.names.display)}</b><div class="st-meta">${esc(tag)} · ${esc(lifespan(r))}</div></div></button>`;
+      return `<button class="rel-chip" data-pid="${esc(r.id)}">${avatarHtml(r)}<div style="min-width:0;flex:1"><b>${esc(r.names.display)}</b><div class="st-meta">${esc(tag)} · ${esc(lifespan(r))}${viewerId && r.id !== viewerId ? " · " + esc(relLabel(r.id)) : ""}</div></div></button>`;
     };
     let out = "";
     if (p.parents?.length) {
@@ -777,7 +1037,8 @@ function openStoryModal(sid) {
       return `<div class="ph-card" data-ph="${esc(ph ? ph.id : "")}"><img src="media/${esc(f)}" alt="" loading="lazy"><div class="ph-cap"><b>${esc(ph ? ph.title : f)}</b></div></div>`;
     }).join("")}</div>`;
   }
-  $("sh-body").innerHTML = st.html + extra;
+  const relHeads = viewerId ? (st.person_ids || []).map(pid => relHeadHtml(pid)).join("") : "";
+  $("sh-body").innerHTML = relHeads + st.html + extra;
   $("sh-body").querySelectorAll("[data-ph]").forEach(el => el.onclick = () => { if (el.dataset.ph) openLightboxById(el.dataset.ph); });
   $("sheet-bg").classList.add("open");
 }
@@ -801,7 +1062,9 @@ function renderStories() {
     for (const s of items) {
       const img = s.jpgs[0] ? `<img class="st-thumb" src="media/${esc(s.jpgs[0])}" alt="" loading="lazy">` : "";
       html += `<div class="card tap" data-sid="${esc(s.id)}"><div class="st-row">${img}<div style="min-width:0;flex:1">`
-        + `<b class="serif" style="font-size:15px">${esc(s.title)}</b><div class="st-meta">${esc(s.years)} · ${esc(s.tier)}</div></div></div></div>`;
+        + `<b class="serif" style="font-size:15px">${esc(s.title)}</b><div class="st-meta">${esc(s.years)} · ${esc(s.tier)}`
+        + (viewerId && s.person_ids && s.person_ids[0] ? ` · <span class="rel-to-you">${esc(relLabel(s.person_ids[0]))}</span>` : "")
+        + `</div></div></div></div>`;
     }
   }
   $("stories-list").innerHTML = html || `<p class="subtxt">No stories match that filter.</p>`;
@@ -972,7 +1235,9 @@ function renderSearch() {
   let out = slice.map(({ p }) =>
     `<div class="card tap" data-spid="${esc(p.id)}"><div class="res-row">${avatarHtml(p)}`
     + `<div style="min-width:0;flex:1"><b class="serif">${esc(p.names.display)}</b>`
-    + `<div class="st-meta">${esc(lifespan(p))}${p.birth?.place ? " · " + esc(p.birth.place) : ""} · ${esc(p.line)}</div></div></div></div>`
+    + `<div class="st-meta">${esc(lifespan(p))}${p.birth?.place ? " · " + esc(p.birth.place) : ""} · ${esc(p.line)}`
+    + (viewerId && p.id !== viewerId ? ` · <span class="rel-to-you">${esc(relLabel(p.id))}</span>` : "")
+    + `</div></div></div></div>`
   ).join("");
   if (hits.length > srLimit) out += `<button class="chip on" id="sr-more" style="width:100%">Show all ${hits.length} results</button>`;
   $("sr-list").innerHTML = out || `<p class="subtxt">No matching people found.</p>`;
@@ -1008,7 +1273,96 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeSheet(); $("lightbox").classList.remove("open"); }
 });
 
+
+// =========================================================================
+// 8b. I-AM PICKER (viewer identity; relationships reframe around them)
+// =========================================================================
+const IAM_QUICK = ["P_JUSTIN_HINDMAND", "P_KRISTINE_SEITZ", "P_MASON_HINDMAND", "P_COLE_HINDMAND", "P_LOGAN_HINDMAND"];
+function updateIamButton() {
+  const btn = $("iam-btn");
+  if (viewerId && byId.has(viewerId)) {
+    const v = byId.get(viewerId);
+    btn.textContent = "I am " + (v.names.given || v.names.display).split(/\s+/)[0];
+    btn.setAttribute("aria-label", "You are viewing as " + v.names.display + ". Tap to change.");
+  } else {
+    btn.textContent = "I am…";
+    btn.setAttribute("aria-label", "Choose who you are");
+  }
+}
+function setViewer(pid, opts = {}) {
+  viewerId = pid && byId.has(pid) ? pid : null;
+  try {
+    if (viewerId) localStorage.setItem("ft-viewer-id", viewerId);
+    else localStorage.removeItem("ft-viewer-id");
+  } catch (e) { /* private mode */ }
+  updateIamButton();
+  renderFocus();
+  if (tabRendered.stories) renderStories();
+  if (tabRendered.search) renderSearch();
+  if (activeSheetPerson && $("sheet-bg").classList.contains("open"))
+    openPersonSheet(activeSheetPerson.id, activeSheetTab);
+  if (!opts.keepOpen) closeIamPicker();
+}
+function iamRow(p) {
+  const place = (p.birth && p.birth.place) || "";
+  return `<button class="iam-row ${p.id === viewerId ? "on" : ""}" data-iam="${esc(p.id)}">${avatarHtml(p)}`
+    + `<span style="min-width:0;flex:1"><b>${esc(p.names.display)}</b>`
+    + `<span class="st-meta" style="display:block">${esc([lifespan(p), place].filter(Boolean).join(" · "))}</span></span>`
+    + (p.id === viewerId ? `<span class="rel-to-you">You</span>` : "") + `</button>`;
+}
+function renderIamList() {
+  const q = $("iam-q").value.trim().toLowerCase();
+  const living = D.persons.filter(p => p.living);
+  let rows;
+  if (!q) {
+    rows = IAM_QUICK.map(id => byId.get(id)).filter(Boolean);
+    $("iam-note").textContent = "Start typing to search all " + living.length + " living family members.";
+  } else {
+    const toks = q.split(/\s+/);
+    rows = living.filter(p => {
+      const hay = [p.names.display, p.names.given, p.names.surname, p.birth?.place || "", yearOf(p.birth),
+        ...(p.names.married_names || []).map(m => m.given + " " + m.surname)].join(" ").toLowerCase();
+      return toks.every(t => hay.includes(t));
+    }).slice(0, 50);
+    $("iam-note").textContent = rows.length ? "" : "No living family member matches that search.";
+  }
+  $("iam-list").innerHTML = rows.map(iamRow).join("");
+  $("iam-list").querySelectorAll("[data-iam]").forEach(el => el.onclick = () => setViewer(el.dataset.iam));
+  $("iam-share").style.display = viewerId ? "" : "none";
+}
+function openIamPicker() {
+  $("iam-quick").innerHTML = IAM_QUICK.map(id => byId.get(id)).filter(Boolean)
+    .map(p => `<button class="chip ${p.id === viewerId ? "on" : ""}" data-iamq="${esc(p.id)}">${esc((p.names.given || p.names.display).split(/\s+/)[0])}</button>`).join("");
+  $("iam-quick").querySelectorAll("[data-iamq]").forEach(el => el.onclick = () => setViewer(el.dataset.iamq));
+  $("iam-q").value = "";
+  renderIamList();
+  $("iam-bg").classList.add("open");
+  setTimeout(() => $("iam-q").focus(), 60);
+}
+const closeIamPicker = () => $("iam-bg").classList.remove("open");
+$("iam-btn").onclick = openIamPicker;
+$("iam-close").onclick = closeIamPicker;
+$("iam-bg").addEventListener("click", e => { if (e.target === $("iam-bg")) closeIamPicker(); });
+$("iam-q").addEventListener("input", renderIamList);
+$("iam-clear").onclick = () => setViewer(null);
+$("iam-share").onclick = async () => {
+  if (!viewerId) return;
+  const url = location.origin + location.pathname + "?iam=" + encodeURIComponent(viewerId);
+  try { await navigator.clipboard.writeText(url); $("iam-note").textContent = "Link copied: " + url; }
+  catch (e) { $("iam-note").textContent = url; }
+};
+function initViewer() {
+  let pid = null;
+  try { pid = new URLSearchParams(location.search).get("iam"); } catch (e) { /* ignore */ }
+  if (!pid || !byId.has(pid)) {
+    try { pid = localStorage.getItem("ft-viewer-id"); } catch (e) { pid = null; }
+  }
+  viewerId = pid && byId.has(pid) ? pid : null;
+  updateIamButton();
+}
+
 initFilters();
+initViewer();
 renderFocus();
 tabRendered.tree = true;
 </script>
