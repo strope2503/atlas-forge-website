@@ -378,7 +378,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   </div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=f12df6127ceb"></script>
 <script>
 "use strict";
 const D = window.FAMILY_DATA;
@@ -445,7 +445,18 @@ let focusTrail = [focusId];
 
 const parentsOf = p => (p.parents || []).filter(x => byId.has(x.person_id));
 const spousesOf = p => (p.spouses || []).map(x => x.person_id).filter(id => byId.has(id));
-const kidsOf = p => [...new Set(p.children || [])].filter(id => byId.has(id));
+// Children = union of the person's children array AND anyone whose parents
+// list names them (biological/adopted/step). Merge batches sometimes update
+// only one direction; the union keeps Focus Mode from hiding known kids.
+// Candidate/ruled-down/unknown-relation grandchild links stay excluded.
+const CHILD_REL = new Set(["biological", "adopted", "step"]);
+const kidsOf = p => {
+  const ids = new Set(p.children || []);
+  for (const q of D.persons) {
+    if ((q.parents || []).some(x => x.person_id === p.id && CHILD_REL.has(x.relationship))) ids.add(q.id);
+  }
+  return [...ids].filter(id => byId.has(id));
+};
 function siblingsOf(p) {
   const parIds = new Set(parentsOf(p).map(x => x.person_id));
   if (!parIds.size) return [p.id];
@@ -736,8 +747,9 @@ function renderSheetBody() {
     if (sibIds.size) {
       out += `<h3>Siblings</h3>` + [...sibIds].map(id => chip(id, "Sibling")).join("");
     }
-    if (p.children?.length) {
-      out += `<h3>Children</h3>` + p.children.map(cid => chip(cid, "Child")).join("");
+    const sheetKids = kidsOf(p);
+    if (sheetKids.length) {
+      out += `<h3>Children</h3>` + sheetKids.map(cid => chip(cid, "Child")).join("");
     }
     body.innerHTML = out || `<p class="subtxt">No linked relatives recorded.</p>`;
     body.querySelectorAll("[data-pid]").forEach(el => el.onclick = () => openPersonSheet(el.dataset.pid, "family"));
