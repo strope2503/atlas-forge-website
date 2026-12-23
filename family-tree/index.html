@@ -316,10 +316,10 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   <section id="view-search" class="view" aria-label="Search All People">
     <div class="page">
       <h2>Search Tree</h2>
-      <div class="subtxt" id="sr-sub">Search all 976 people by name, surname, town, or year.</div>
+      <div class="subtxt" id="sr-sub">Search all 1483 people by name, surname, town, or year.</div>
       <input id="sr-q" class="field" type="search" placeholder="e.g. Hindmand, Koefoot, Verdigre, 1902…">
       <div class="chips" id="sr-chips">
-        <button class="chip on" data-line="">All (976)</button>
+        <button class="chip on" data-line="">All (1483)</button>
         <button class="chip" data-line="hindmand">Hindmand</button>
         <button class="chip" data-line="helen">Stoural</button>
         <button class="chip" data-line="mila">McDonald</button>
@@ -937,7 +937,7 @@ $("ph-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
 });
 
 // =========================================================================
-// 7. SEARCH TAB (All 976 persons)
+// 7. SEARCH TAB (All persons)
 // =========================================================================
 let srLine = "", srLimit = 80;
 const searchIndex = D.persons.map(p => ({
