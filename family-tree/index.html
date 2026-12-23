@@ -107,6 +107,32 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 @media (max-width:430px){.top-link{display:none}.brand b{font-size:15px}}
 @media (max-width:380px){.center-name{font-size:26px}.rel-name{font-size:15.5px}}
 
+
+/* Views: Artwork fan + River */
+.view-switch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#e3edf3;padding:5px;border-radius:999px;margin:2px 0 12px}
+.view-switch button{min-height:44px;border:0;border-radius:999px;background:transparent;font-weight:800;color:var(--muted);cursor:pointer;font-size:14px}
+.view-switch button.on{background:#fff;color:var(--gold2);box-shadow:0 2px 8px rgba(23,50,70,.14)}
+.art-wrap{max-width:980px;margin:0 auto;padding:10px 12px 30px}
+.art-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.art-controls select,.art-controls button{min-height:42px;border-radius:999px;border:1px solid var(--line2);background:#fff;padding:8px 13px;font-weight:700;color:var(--gold2);cursor:pointer}
+.art-controls button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+#art-svg{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 45%,#fff 0,#f2f7f4 58%,#e7f0ec 100%);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 38px rgba(23,50,70,.13)}
+.art-seg{cursor:pointer;stroke:#fff;stroke-width:1.4}.art-seg:hover{stroke:#0a5f68;stroke-width:2.5}
+.art-lbl{pointer-events:none;fill:#17313d;font-family:system-ui,sans-serif;font-weight:650}
+.art-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 2px}
+.art-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:4px}
+.river-wrap{max-width:1180px;margin:0 auto;padding:10px 0 30px}
+.river-head{padding:0 14px}.river-band{margin:16px 0}
+.river-band h3{position:sticky;left:0;padding:0 14px;font-size:15px;color:var(--gold2)}
+.river-band .subtxt{padding:0 14px}
+.river-row{display:flex;gap:9px;overflow-x:auto;padding:6px 14px 12px;scrollbar-width:thin}
+.river-card{flex:0 0 132px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:15px;padding:10px 8px;text-align:center;cursor:pointer;box-shadow:0 2px 9px rgba(23,50,70,.07)}
+.river-card .av{margin:0 auto 6px}.river-card b{display:block;font-size:13px;line-height:1.25;min-height:32px}
+.river-card span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.face-stats{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 13px;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.face-stats b{color:var(--gold2)}
+@media print{body>*{display:none!important}main{display:block!important;position:static}.topbar,.tabs,.view-switch,.art-controls,.focus-note{display:none!important}#view-tree{display:block!important;overflow:visible}#art-pane{display:block!important}#focus-pane,#river-pane{display:none!important}#art-svg{border:0;box-shadow:none;width:100%}}
+
 /* I-am picker + dynamic relationships */
 .iam-btn{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);border:0;
   padding:7px 12px;border-radius:999px;white-space:nowrap;min-height:36px;cursor:pointer;max-width:38vw;
@@ -247,6 +273,13 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   <!-- TREE: Focus Mode (no pan/zoom) -->
   <section id="view-tree" class="view active" aria-label="Family Tree Focus Mode">
     <div class="focus-wrap">
+
+      <div class="view-switch" role="tablist" aria-label="Tree views">
+        <button class="on" data-vmode="focus">Focus</button>
+        <button data-vmode="art">Artwork Tree</button>
+        <button data-vmode="river">River</button>
+      </div>
+      <div id="focus-pane">
       <div class="focus-top">
         <div class="focus-home">
           <button id="fh-justin">Justin</button>
@@ -258,7 +291,38 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
       <nav class="crumbs" id="crumbs" aria-label="Path"></nav>
       <div id="focus-body"></div>
       <p class="focus-note">Tap a parent, partner, or child to move through the family. Swipe the big card sideways for brothers &amp; sisters.</p>
+      </div>
     </div>
+    <div id="art-pane" style="display:none"><div class="art-wrap">
+      <h2 style="color:var(--gold2)">The Artwork Tree</h2>
+      <p class="subtxt">Every direct ancestor in generation rings around one person. Tap any ring segment for their story. Download or print it as a poster.</p>
+      <div class="face-stats" id="face-stats"></div>
+      <div class="art-controls">
+        <button data-artroot="justin" class="on">Justin</button>
+        <button data-artroot="kristy">Kristy</button>
+        <button data-artroot="focus">Focused person</button>
+        <select id="art-gens" aria-label="Generations"><option value="5">5 generations</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="9">9</option></select>
+        <select id="art-color" aria-label="Colour by"><option value="line">Colour: family line</option><option value="tier">Colour: evidence</option><option value="media">Colour: photo / story</option></select>
+        <button id="art-download">Download SVG poster</button>
+        <button id="art-print">Print poster</button>
+      </div>
+      <div id="art-title" class="subtxt"></div>
+      <svg id="art-svg" viewBox="0 0 1000 1000" role="img" aria-label="Circular artwork family tree"></svg>
+      <div class="art-legend" id="art-legend"></div>
+      <p class="focus-note">Missing ring segments are honest gaps — lines not yet traced or claims not yet linked. Colour never upgrades evidence; tap to see the tier.</p>
+    </div></div>
+    <div id="river-pane" style="display:none"><div class="river-wrap">
+      <div class="river-head"><h2 style="color:var(--gold2)">River of Generations</h2>
+      <p class="subtxt">The whole tree open at once — every person in generation bands, oldest at top. Scroll sideways in a band; tap a face for their story.</p>
+      <div class="chips" id="river-chips">
+        <button class="chip on" data-river="">Everyone</button>
+        <button class="chip" data-river="justin">Justin's side</button>
+        <button class="chip" data-river="kristy">Kristy's side</button>
+        <button class="chip" data-river="photo">With photos</button>
+        <button class="chip" data-river="living">Living</button>
+      </div><div id="river-count" class="subtxt"></div></div>
+      <div id="river-body"></div>
+    </div></div>
   </section>
 
 
@@ -340,10 +404,10 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   <section id="view-search" class="view" aria-label="Search All People">
     <div class="page">
       <h2>Search Tree</h2>
-      <div class="subtxt" id="sr-sub">Search all 1483 people by name, surname, town, or year.</div>
+      <div class="subtxt" id="sr-sub">Search all 1488 people by name, surname, town, or year.</div>
       <input id="sr-q" class="field" type="search" placeholder="e.g. Hindmand, Koefoot, Verdigre, 1902…">
       <div class="chips" id="sr-chips">
-        <button class="chip on" data-line="">All (1483)</button>
+        <button class="chip on" data-line="">All (1488)</button>
         <button class="chip" data-line="hindmand">Hindmand</button>
         <button class="chip" data-line="helen">Stoural</button>
         <button class="chip" data-line="mila">McDonald</button>
@@ -424,7 +488,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   </div>
 </div>
 
-<script src="data.js?v=fcc8b53a43e9"></script>
+<script src="data.js?v=40233e6c7df1"></script>
 <script>
 "use strict";
 const D = window.FAMILY_DATA;
@@ -1297,6 +1361,8 @@ function setViewer(pid, opts = {}) {
   } catch (e) { /* private mode */ }
   updateIamButton();
   renderFocus();
+  if (vmode==="art") renderArt();
+  if (vmode==="river") renderRiver();
   if (tabRendered.stories) renderStories();
   if (tabRendered.search) renderSearch();
   if (activeSheetPerson && $("sheet-bg").classList.contains("open"))
@@ -1360,6 +1426,143 @@ function initViewer() {
   viewerId = pid && byId.has(pid) ? pid : null;
   updateIamButton();
 }
+
+// =========================================================================
+// 8c. VIEWS: Artwork fan rings + River generations + face system
+// =========================================================================
+let vmode="focus", artRootMode="justin", riverFilter="", riverBuilt=false;
+const LINE_COLORS={hindmand:"#7db8dd",helen:"#8fd0b2",mila:"#f2c879",diane:"#c9a7e8",koefoot:"#f0a58a",seitz:"#7fc7c4"};
+const LINE_NAMES={hindmand:"Hindmand",helen:"Stoural / Wirth",mila:"McDonald / Miller",diane:"Campbell / Clark",koefoot:"Koefoot / McComas / Greene",seitz:"Seitz / Emery"};
+function faceStats(){
+  const faces=D.persons.filter(p=>p.portrait).length, linked=D.persons.filter(p=>p.photo_ids&&p.photo_ids.length).length;
+  $("face-stats").innerHTML=`<b>Faces:</b> ${faces} profile portraits · ${linked} people linked to photos/records · ${D.persons.length-faces} monograms waiting for a family photo. Send originals and each monogram becomes a face.`;
+}
+function setVmode(m){
+  vmode=m;
+  document.querySelectorAll("[data-vmode]").forEach(b=>b.classList.toggle("on",b.dataset.vmode===m));
+  $("focus-pane").style.display=m==="focus"?"":"none";
+  $("art-pane").style.display=m==="art"?"":"none";
+  $("river-pane").style.display=m==="river"?"":"none";
+  if(m==="art") renderArt();
+  if(m==="river") renderRiver();
+  $("view-tree").scrollTop=0;
+}
+document.querySelectorAll("[data-vmode]").forEach(b=>b.onclick=()=>setVmode(b.dataset.vmode));
+function artRootId(){return artRootMode==="kristy"?D.meta.root_right:artRootMode==="focus"?focusId:D.meta.root_left;}
+function ancWeight(pid,depth,seen){
+  if(!pid||depth<=0||seen.has(pid))return 1;
+  const p=byId.get(pid); if(!p)return 1;
+  const f=fatherOf(p),mo=motherOf(p);
+  if(!f&&!mo)return 1;
+  const s2=new Set(seen);s2.add(pid);
+  return (f?ancWeight(f,depth-1,s2):0.35)+(mo?ancWeight(mo,depth-1,s2):0.35);
+}
+function polar(cx,cy,r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function segPath(cx,cy,r0,r1,a0,a1){
+  const [x0,y0]=polar(cx,cy,r1,a0),[x1,y1]=polar(cx,cy,r1,a1),[x2,y2]=polar(cx,cy,r0,a1),[x3,y3]=polar(cx,cy,r0,a0);
+  const large=(a1-a0)>Math.PI?1:0;
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r1} ${r1} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${r0} ${r0} 0 ${large} 0 ${x3.toFixed(1)} ${y3.toFixed(1)} Z`;
+}
+function artFill(p){
+  const mode=$("art-color").value;
+  if(mode==="tier")return {verified:"#8fd0a8",claim:"#f2d492",candidate:"#f0b27a",open:"#c9a7e8","ruled-down":"#e89a9a"}[p.evidence_tier]||"#dbe6ec";
+  if(mode==="media")return p.portrait?"#0e7c86":(p.photo_ids&&p.photo_ids.length)?"#7fc7c4":(p.story_ids&&p.story_ids.length)?"#f2c879":"#e3edf3";
+  return LINE_COLORS[p.line]||"#cbd9e2";
+}
+function renderArt(){
+  faceStats();
+  const root=byId.get(artRootId()); if(!root)return;
+  const gens=parseInt($("art-gens").value,10);
+  const cx=500,cy=500,R=478,centerR=78,ring=(R-centerR)/gens;
+  let segs="",labels="",count=0;
+  function walk(pid,gen,a0,a1,seen){
+    if(!pid||gen>gens||seen.has(pid))return;
+    const p=byId.get(pid); if(!p)return;
+    count++;
+    const r0=centerR+(gen-1)*ring,r1=r0+ring-2;
+    segs+=`<path class="art-seg" data-artpid="${esc(pid)}" d="${segPath(cx,cy,r0,r1,a0+0.004,a1-0.004)}" fill="${artFill(p)}"><title>${esc(p.names.display)} ${esc(lifespan(p))}</title></path>`;
+    const mid=(a0+a1)/2,arc=(a1-a0)*((r0+r1)/2);
+    if(arc>34&&ring>30){
+      const [x,y]=polar(cx,cy,(r0+r1)/2,mid);
+      let deg=mid*180/Math.PI; if(deg>90&&deg<270)deg+=180;
+      const name=p.names.display.length>24?p.names.display.slice(0,23)+"…":p.names.display;
+      const fs=gen<=2?19:gen<=4?15:gen<=6?12:10;
+      labels+=`<text class="art-lbl" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})">${esc(name)}</text>`;
+    }
+    if(gen===gens)return;
+    const f=fatherOf(p),mo=motherOf(p); if(!f&&!mo)return;
+    const wf=f?ancWeight(f,gens-gen,new Set(seen)):0.35, wm=mo?ancWeight(mo,gens-gen,new Set(seen)):0.35;
+    const split=a0+(a1-a0)*(wf/(wf+wm)), s2=new Set(seen);s2.add(pid);
+    if(f)walk(f,gen+1,a0,split,s2);
+    if(mo)walk(mo,gen+1,split,a1,s2);
+  }
+  const f=fatherOf(root),mo=motherOf(root);
+  const wf=f?ancWeight(f,gens-1,new Set([root.id])):1, wm=mo?ancWeight(mo,gens-1,new Set([root.id])):1;
+  const start=-Math.PI/2, split=start+Math.PI*2*(wf/(wf+wm));
+  if(f)walk(f,1,start,split,new Set([root.id]));
+  if(mo)walk(mo,1,split,start+Math.PI*2,new Set([root.id]));
+  const rel=viewerId&&viewerId!==root.id?relLabel(root.id):"";
+  $("art-svg").innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R+8}" fill="none" stroke="#b8cddd" stroke-width="2"/>${segs}${labels}
+    <circle cx="${cx}" cy="${cy}" r="${centerR}" fill="#ffffff" stroke="#0e7c86" stroke-width="3" data-artpid="${esc(root.id)}" style="cursor:pointer"/>
+    <text x="${cx}" y="${cy-18}" text-anchor="middle" font-size="24" font-weight="800" fill="#0a5f68" font-family="system-ui">${esc(initials(root))}</text>
+    <text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="16" font-weight="750" fill="#16242f" font-family="system-ui">${esc(root.names.display)}</text>
+    <text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="12.5" fill="#5a7182" font-family="system-ui">${esc(lifespan(root))}${rel?" · "+esc(rel):""}</text>`;
+  $("art-svg").querySelectorAll("[data-artpid]").forEach(el=>el.onclick=()=>openPersonSheet(el.dataset.artpid));
+  $("art-title").textContent=`${root.names.display} · ${count} ancestors shown in ${gens} generation rings · tap a segment`;
+  const mode=$("art-color").value;
+  $("art-legend").innerHTML=mode==="line"?Object.keys(LINE_COLORS).map(k=>`<span><i style="background:${LINE_COLORS[k]}"></i>${LINE_NAMES[k]}</span>`).join("")
+    :mode==="tier"?`<span><i style="background:#8fd0a8"></i>Verified</span><span><i style="background:#f2d492"></i>Tree claim</span><span><i style="background:#f0b27a"></i>Candidate</span><span><i style="background:#c9a7e8"></i>Open</span>`
+    :`<span><i style="background:#0e7c86"></i>Portrait face</span><span><i style="background:#7fc7c4"></i>Photo/record</span><span><i style="background:#f2c879"></i>Story</span><span><i style="background:#e3edf3"></i>Waiting</span>`;
+}
+document.querySelectorAll("[data-artroot]").forEach(b=>b.onclick=()=>{artRootMode=b.dataset.artroot;document.querySelectorAll("[data-artroot]").forEach(x=>x.classList.toggle("on",x===b));renderArt();});
+$("art-gens").onchange=renderArt; $("art-color").onchange=renderArt;
+$("art-download").onclick=()=>{
+  const blob=new Blob([new XMLSerializer().serializeToString($("art-svg"))],{type:"image/svg+xml"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hindmand-seitz-artwork-tree.svg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$("art-print").onclick=()=>window.print();
+function generationMap(){
+  const gen=new Map([[D.meta.root_left,0],[D.meta.root_right,0]]);
+  for(let pass=0;pass<40;pass++){
+    let changed=false;
+    for(const p of D.persons){
+      const g=gen.get(p.id);
+      for(const par of bioParents(p)) if(g!==undefined&&!gen.has(par.person_id)){gen.set(par.person_id,g-1);changed=true;}
+      if(g!==undefined)for(const cid of (p.children||[])) if(byId.has(cid)&&!gen.has(cid)){gen.set(cid,g+1);changed=true;}
+      if(g!==undefined)for(const sid of spouseIdsOf(p)) if(!gen.has(sid)){gen.set(sid,g);changed=true;}
+      if(g===undefined){
+        const pg=bioParents(p).map(x=>gen.get(x.person_id)).filter(x=>x!==undefined);
+        if(pg.length){gen.set(p.id,Math.max(...pg)+1);changed=true;}
+      }
+    }
+    if(!changed)break;
+  }
+  return gen;
+}
+let _genMap=null;
+function renderRiver(){
+  if(!_genMap)_genMap=generationMap();
+  let people=D.persons.filter(p=>{
+    if(riverFilter==="justin")return sideOf(p)==="justin"||sideOf(p)==="kids";
+    if(riverFilter==="kristy")return sideOf(p)==="kristy"||sideOf(p)==="kids";
+    if(riverFilter==="photo")return !!p.portrait;
+    if(riverFilter==="living")return p.living;
+    return true;
+  });
+  const bands=new Map();
+  for(const p of people){const g=_genMap.has(p.id)?_genMap.get(p.id):999;if(!bands.has(g))bands.set(g,[]);bands.get(g).push(p);}
+  const label=g=>g===999?"Not yet linked":g===0?"Justin & Kristy's generation":g<0?`${-g} generation${g===-1?"":"s"} before Justin & Kristy`:`${g} generation${g===1?"":"s"} after`;
+  $("river-count").textContent=`${people.length} people · ${bands.size} generation bands`;
+  $("river-body").innerHTML=[...bands.keys()].sort((a,b)=>a-b).map(g=>{
+    const rows=bands.get(g).sort((a,b)=>(yearOf(a.birth)||"9999").localeCompare(yearOf(b.birth)||"9999")||a.names.display.localeCompare(b.names.display));
+    return `<section class="river-band"><h3>${label(g)} · ${rows.length}</h3><div class="river-row">`+
+      rows.map(p=>`<button class="river-card" style="border-top-color:${LINE_COLORS[p.line]||"#0e7c86"}" data-riverpid="${esc(p.id)}">${avatarHtml(p)}<b>${esc(p.names.display)}</b><span>${esc(lifespan(p))}</span><span>${esc(LINE_NAMES[p.line]||p.line)}</span>${viewerId&&p.id!==viewerId?`<span class="rel-to-you">${esc(relLabel(p.id))}</span>`:""}</button>`).join("")+
+      `</div></section>`;
+  }).join("");
+  $("river-body").querySelectorAll("[data-riverpid]").forEach(el=>el.onclick=()=>openPersonSheet(el.dataset.riverpid));
+}
+$("river-chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{riverFilter=b.dataset.river;$("river-chips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));renderRiver();});
+
 
 initFilters();
 initViewer();
