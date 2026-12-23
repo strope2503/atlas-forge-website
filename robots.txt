@@ -8,4 +8,5 @@ Disallow: /speaker.html
 Disallow: /speaker-passive.html
 Disallow: /speaker_passive.html
 Disallow: /coach-summary.html
+Disallow: /family-tree/
 Allow: /
