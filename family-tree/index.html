@@ -40,13 +40,13 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   background:radial-gradient(900px 420px at 50% 65%,#241c12 0%,var(--bg) 72%)}
 
 /* Tree canvas & cards */
-#tree-vp{width:100%;height:100%;position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#tree-vp{width:100%;height:100%;position:relative;overflow:hidden;touch-action:none;cursor:grab;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tree-vp.grabbing{cursor:grabbing}
-#tree-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#tree-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;transition:none}
 #tree-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .node{position:absolute;width:154px;min-height:66px;background:linear-gradient(180deg,var(--panel2),var(--panel));
   border:1.5px solid var(--line2);border-radius:13px;padding:7px 8px;display:flex;align-items:center;gap:8px;
-  cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);user-select:none;transition:border-color .15s}
+  cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .15s}
 .node:active,.node.sel{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(224,168,60,.35)}
 .node.side-justin{border-left:3.5px solid var(--justin)}
 .node.side-kristy{border-left:3.5px solid var(--kristy)}
@@ -55,7 +55,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .node.wall{border-style:dashed;border-color:var(--violet)}
 .av{width:40px;height:40px;border-radius:50%;flex:0 0 40px;display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:13px;overflow:hidden;border:1.5px solid var(--line2);background:#2c2317;color:var(--gold2)}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .av.side-justin{background:#1b303c;color:#bce8fa;border-color:#4489a8}
 .av.side-kristy{background:#3c2419;color:#fcd3bc;border-color:#a86a46}
 .av.side-kids{background:#1d3524;color:#c3f0cc;border-color:#4f9960}
@@ -608,7 +608,7 @@ function renderTree(anchorId = null) {
 }
 
 function applyTransform() {
-  $("tree-stage").style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+  $("tree-stage").style.transform = `translate3d(${tx}px,${ty}px,0) scale(${scale})`;
 }
 
 function fitTree(focusCore = false) {
@@ -645,66 +645,111 @@ function centerOnPerson(pid) {
   fitTree(true);
 }
 
-// Pan / Zoom / Pinch via Pointer Events
+// Pan / Zoom / Pinch — stable gesture state machine.
+// Rules: 1:1 drag after an 8px tap slop (zero movement before it, no jump
+// when it engages), pinch anchored at the finger midpoint, 1->2->1 finger
+// transitions rebase from the CURRENT transform (never stale state), no
+// inertia/spring/overshoot, click suppressed after any real drag/pinch.
 const vp = $("tree-vp");
 const ptrs = new Map();
-let dragStart = null, moved = false, pinchStart = null;
+const TAP_SLOP = 8, MIN_SCALE = 0.25, MAX_SCALE = 2.2;
+let gesture = null;
+let suppressClickUntil = 0;
+const clampScale = v => Math.max(MIN_SCALE, Math.min(MAX_SCALE, v));
+function vpPt(e) {
+  const r = vp.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function startPinch() {
+  const [a, b] = [...ptrs.values()];
+  gesture = {
+    mode: "pinch", moved: true,
+    dist: Math.max(10, Math.hypot(b.x - a.x, b.y - a.y)),
+    mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2,
+    scale, tx, ty,
+  };
+}
 vp.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
   if (e.target.closest(".exp-btn")) return;
-  vp.setPointerCapture(e.pointerId);
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  moved = false;
+  e.preventDefault();
+  try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+  ptrs.set(e.pointerId, vpPt(e));
   if (ptrs.size === 1) {
-    dragStart = { x: e.clientX, y: e.clientY, tx, ty };
+    const pt = vpPt(e);
+    gesture = { mode: "pending", moved: false, startX: pt.x, startY: pt.y, startTx: tx, startTy: ty, slopX: 0, slopY: 0 };
     vp.classList.add("grabbing");
   } else if (ptrs.size === 2) {
-    const [a, b] = [...ptrs.values()];
-    pinchStart = { dist: Math.hypot(b.x - a.x, b.y - a.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, scale, tx, ty };
+    startPinch();
   }
+  // 3+ fingers: ignore extras; transitions below rebase when back to 2/1.
 });
 vp.addEventListener("pointermove", e => {
-  if (!ptrs.has(e.pointerId)) return;
-  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (ptrs.size === 2 && pinchStart) {
+  if (!ptrs.has(e.pointerId) || !gesture) return;
+  e.preventDefault();
+  ptrs.set(e.pointerId, vpPt(e));
+  if (ptrs.size >= 2) {
+    if (gesture.mode !== "pinch") { startPinch(); return; }
     const [a, b] = [...ptrs.values()];
-    const dist = Math.hypot(b.x - a.x, b.y - a.y);
-    const rect = vp.getBoundingClientRect();
-    const mx = (a.x + b.x) / 2 - rect.left, my = (a.y + b.y) / 2 - rect.top;
-    const ns = Math.max(0.25, Math.min(2.2, pinchStart.scale * (dist / Math.max(10, pinchStart.dist))));
-    const ratio = ns / pinchStart.scale;
-    const pmx = pinchStart.mx - rect.left, pmy = pinchStart.my - rect.top;
-    tx = mx - (pmx - pinchStart.tx) * ratio;
-    ty = my - (pmy - pinchStart.ty) * ratio;
+    const dist = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const ns = clampScale(gesture.scale * (dist / gesture.dist));
+    const ratio = ns / gesture.scale;
+    tx = mx - (gesture.mx - gesture.tx) * ratio;
+    ty = my - (gesture.my - gesture.ty) * ratio;
     scale = ns;
-    moved = true;
     applyTransform();
-  } else if (ptrs.size === 1 && dragStart) {
-    const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
-    if (Math.hypot(dx, dy) > 6) moved = true;
-    tx = dragStart.tx + dx; ty = dragStart.ty + dy;
+  } else if (ptrs.size === 1 && gesture.mode !== "pinch") {
+    const pt = ptrs.get(e.pointerId);
+    const dx = pt.x - gesture.startX, dy = pt.y - gesture.startY;
+    if (!gesture.moved) {
+      const d = Math.hypot(dx, dy);
+      if (d <= TAP_SLOP) return; // tap territory: tree does not move at all
+      gesture.moved = true;
+      gesture.mode = "pan";
+      gesture.slopX = TAP_SLOP * dx / d;
+      gesture.slopY = TAP_SLOP * dy / d;
+    }
+    tx = gesture.startTx + dx - gesture.slopX;
+    ty = gesture.startTy + dy - gesture.slopY;
     applyTransform();
   }
 });
 const endPtr = e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const wasMoved = !!(gesture && gesture.moved);
   ptrs.delete(e.pointerId);
-  if (ptrs.size < 2) pinchStart = null;
-  if (ptrs.size === 0) { dragStart = null; vp.classList.remove("grabbing"); }
+  if (ptrs.size === 1) {
+    // Pinch -> one finger: rebase pan on the remaining finger + current
+    // transform so lifting a finger never makes the tree jump.
+    const pt = [...ptrs.values()][0];
+    gesture = { mode: "pan", moved: true, startX: pt.x, startY: pt.y, startTx: tx, startTy: ty, slopX: 0, slopY: 0 };
+  } else if (ptrs.size === 2) {
+    startPinch();
+  } else if (ptrs.size === 0) {
+    if (wasMoved) suppressClickUntil = Date.now() + 400;
+    gesture = null;
+    vp.classList.remove("grabbing");
+  }
 };
 vp.addEventListener("pointerup", endPtr);
 vp.addEventListener("pointercancel", endPtr);
+// iOS Safari page-zoom gestures must not fight the tree pinch.
+vp.addEventListener("gesturestart", e => e.preventDefault());
+vp.addEventListener("gesturechange", e => e.preventDefault());
 vp.addEventListener("wheel", e => {
   e.preventDefault();
-  const rect = vp.getBoundingClientRect();
-  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  const f = e.deltaY < 0 ? 1.14 : 0.88;
-  const ns = Math.max(0.25, Math.min(2.2, scale * f));
-  tx = mx - (mx - tx) * (ns / scale);
-  ty = my - (my - ty) * (ns / scale);
+  const pt = vpPt(e);
+  const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  const ns = clampScale(scale * Math.exp(-delta * 0.0016));
+  tx = pt.x - (pt.x - tx) * (ns / scale);
+  ty = pt.y - (pt.y - ty) * (ns / scale);
   scale = ns;
   applyTransform();
 }, { passive: false });
 
 $("tree-nodes").addEventListener("click", e => {
+  if (Date.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); return; }
   const exp = e.target.closest(".exp-btn");
   if (exp) {
     e.stopPropagation();
@@ -713,7 +758,6 @@ $("tree-nodes").addEventListener("click", e => {
     renderTree(pid);
     return;
   }
-  if (moved) return;
   const card = e.target.closest(".node");
   if (card) openPersonSheet(card.dataset.id);
 });
@@ -721,7 +765,7 @@ $("tree-nodes").addEventListener("click", e => {
 const zoomCenter = factor => {
   const rect = vp.getBoundingClientRect();
   const mx = rect.width / 2, my = rect.height / 2;
-  const ns = Math.max(0.25, Math.min(2.2, scale * factor));
+  const ns = clampScale(scale * factor);
   tx = mx - (mx - tx) * (ns / scale);
   ty = my - (my - ty) * (ns / scale);
   scale = ns; applyTransform();
@@ -1124,7 +1168,13 @@ resetDefaultExpanded();
 renderTree();
 tabRendered.tree = true;
 requestAnimationFrame(() => fitTree(true));
-window.addEventListener("resize", () => { if ($("view-tree").classList.contains("active")) fitTree(true); });
+let lastVpWidth = window.innerWidth;
+window.addEventListener("resize", () => {
+  const w = window.innerWidth;
+  const widthChanged = Math.abs(w - lastVpWidth) > 40;
+  lastVpWidth = w;
+  if (widthChanged && ptrs.size === 0 && $("view-tree").classList.contains("active")) fitTree(true);
+});
 </script>
 </body>
 </html>
