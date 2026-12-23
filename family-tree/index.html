@@ -488,7 +488,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   </div>
 </div>
 
-<script src="data.js?v=fa642f9db964"></script>
+<script src="data.js?v=d7f8f2b262e7"></script>
 <script>
 "use strict";
 const D = window.FAMILY_DATA;
@@ -1252,8 +1252,11 @@ function openLightbox(idx) {
   lbIdx = (idx + lbList.length) % lbList.length;
   const ph = lbList[lbIdx];
   $("lb-cnt").textContent = `${lbIdx + 1} / ${lbList.length} · ${ph.tier}`;
-  $("lb-img").src = "media/" + ph.file;
-  $("lb-img").alt = ph.title;
+  const lbImg = $("lb-img");
+  lbImg.src = "media/" + ph.file;
+  lbImg.alt = ph.title;
+  lbImg.style.maxWidth = ph.display_max ? ph.display_max + "px" : "100%";
+  lbImg.style.width = ph.display_max ? "100%" : "";
   $("lb-title").textContent = ph.title;
   $("lb-text").textContent = ph.caption;
   const bp = $("lb-open-person");
