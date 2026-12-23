@@ -352,6 +352,95 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .lb-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;border:1px solid var(--line2)}
 .lb-cap{flex:0 0 auto;max-height:38dvh;overflow-y:auto;padding-top:10px;max-width:680px;margin:0 auto;text-align:center;font-size:13px;line-height:1.45}
 .lb-nav{display:flex;justify-content:center;gap:10px;margin-top:8px}
+/* ===== UPGRADES: Home / Explore / fun ===== */
+.tabs{display:flex}.tabs button{flex:1 1 0;min-width:0;font-size:10.5px;padding:6px 1px}
+.hero{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0a5f68,#0e7c86 55%,#2b7bbb);color:#fff;padding:20px 18px 16px;box-shadow:0 14px 34px rgba(10,95,104,.28);margin-bottom:14px}
+.hero h2{font-size:27px;line-height:1.12;margin:0 0 6px;color:#fff}
+.hero p{font-size:14.5px;line-height:1.45;opacity:.94;max-width:520px}
+.hero-faces{display:flex;margin:14px 0 4px}
+.hero-faces .av{width:46px;height:46px;flex-basis:46px;border:2.5px solid #fff;margin-right:-12px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer;background:#dceef2}
+.hero-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.hero-stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 2px 9px}
+.sec-h h3{font-size:19px;color:var(--gold2)}
+.sec-h button{background:none;border:0;color:var(--gold);font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.explore-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.explore-card{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px 14px;cursor:pointer;box-shadow:0 3px 12px rgba(23,50,70,.07);min-height:104px}
+.explore-card:active{border-color:var(--gold);transform:scale(.99)}
+.explore-card .ic{font-size:27px;display:block;margin-bottom:7px}
+.explore-card b{display:block;font-size:16px;margin-bottom:3px}
+.explore-card span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block}
+.daily-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.daily-grid{grid-template-columns:1fr 1fr}.explore-grid{grid-template-columns:repeat(3,1fr)}}
+.daily-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 3px 12px rgba(23,50,70,.06);overflow:hidden}
+.daily-card .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:6px}
+.daily-card h4{font-size:17px;line-height:1.25;margin-bottom:5px}
+.daily-card p{font-size:13.5px;color:var(--muted);line-height:1.45}
+.daily-card img.thumb{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;margin-top:11px;background:var(--gold);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.mini-btn.ghost{background:#fff;color:var(--gold2);border:1.5px solid var(--line2)}
+.row-list{display:flex;flex-direction:column;gap:8px}
+.row-item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;box-shadow:0 2px 8px rgba(23,50,70,.05)}
+.row-item .av{width:44px;height:44px;flex-basis:44px}
+.row-item b{display:block;font-size:15px}
+.row-item span{font-size:12.5px;color:var(--muted);display:block;line-height:1.35}
+.mode-toggle{display:inline-flex;background:var(--panel2);border:1.5px solid var(--line2);border-radius:999px;padding:3px;gap:3px}
+.mode-toggle button{border:0;background:transparent;border-radius:999px;padding:8px 15px;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer;min-height:40px}
+.mode-toggle button.on{background:var(--gold);color:#fff}
+body.kids-mode{font-size:17px}
+body.kids-mode .hero{background:linear-gradient(135deg,#7357b8,#cf6a4a 60%,#e8a13a)}
+body.kids-mode .badge,body.kids-mode .tdot{display:none!important}
+body.kids-mode .explore-card{border-radius:24px;border-width:2.5px}
+body.kids-mode .tabs button{font-size:11.5px}
+.subnav{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:0 0 auto;min-height:44px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:var(--muted);font-weight:800;font-size:13.5px;cursor:pointer}
+.subnav button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.tour-card{background:linear-gradient(160deg,#fff,#eef6f8);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:11px;box-shadow:0 3px 12px rgba(23,50,70,.06)}
+.tour-card h4{font-size:18px;margin-bottom:5px}.tour-card p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.tour-step{background:#fff;border:2px solid var(--gold);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(14,124,134,.16)}
+.progress{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#2b7bbb);border-radius:99px;transition:width .35s}
+.face-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:9px}
+.face-cell{border:0;background:none;cursor:pointer;padding:0;text-align:center}
+.face-cell .av{width:72px;height:72px;flex-basis:72px;margin:0 auto;font-size:20px;border-width:2px}
+.face-cell span{display:block;font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.2;max-height:26px;overflow:hidden}
+.big-slider{width:100%;accent-color:var(--gold);height:44px}
+.year-big{font-size:52px;font-weight:800;color:var(--gold2);text-align:center;line-height:1}
+.stat-bars{display:flex;flex-direction:column;gap:9px}
+.stat-bar{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:9px;font-size:13px}
+.stat-bar .track{height:16px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.stat-bar .fill{height:100%;background:linear-gradient(90deg,var(--gold),#2b7bbb);border-radius:99px}
+.path-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px}
+.path-node{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:9px 10px;cursor:pointer;min-width:76px;opacity:.35;transition:opacity .3s,border-color .3s,transform .3s}
+.path-node.lit{opacity:1;border-color:var(--gold);transform:translateY(-2px)}
+.path-node .av{width:42px;height:42px;flex-basis:42px}
+.path-node b{font-size:12px;text-align:center;line-height:1.2}
+.path-node span{font-size:10.5px;color:var(--gold2);font-weight:700}
+.path-arrow{color:var(--line2);font-size:19px;font-weight:800}
+.movie-stage{position:relative;background:#10222e;border-radius:22px;overflow:hidden;color:#fff;min-height:430px;display:flex;flex-direction:column;box-shadow:0 16px 38px rgba(16,34,46,.32)}
+.movie-stage img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+.movie-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,34,.12),rgba(8,24,34,.88) 78%)}
+.movie-body{position:relative;margin-top:auto;padding:22px 19px 17px}
+.movie-body .k{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;opacity:.85}
+.movie-body h3{font-size:27px;line-height:1.15;margin:6px 0;color:#fff}
+.movie-body p{font-size:14.5px;line-height:1.5;opacity:.95}
+.movie-ctrl{position:relative;display:flex;gap:8px;align-items:center;padding:0 15px 16px;flex-wrap:wrap}
+.movie-ctrl button{min-height:46px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-weight:800;padding:9px 16px;cursor:pointer}
+.movie-ctrl button.main{background:#fff;color:#0a5f68;border-color:#fff}
+.movie-body audio{width:100%;margin-top:12px}
+.qr-box{display:flex;gap:16px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;flex-wrap:wrap}
+.qr-box img{width:132px;height:132px;border-radius:10px;border:1px solid var(--line)}
+.share-canvas{width:100%;max-width:420px;border-radius:16px;border:1.5px solid var(--line);display:block;margin-top:12px}
+.pick-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.pick-grid{grid-template-columns:1fr 1fr}}
+.pick-grid label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.rel-result{font-size:21px;font-weight:800;color:var(--gold2);line-height:1.3;margin-top:14px}
+.extra-hit{border-left:4px solid var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%) translateY(20px);background:#16242f;color:#fff;border-radius:999px;padding:12px 19px;font-weight:700;font-size:14px;z-index:80;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media print{.topbar,.tabs,.subnav,.mini-btn,.movie-ctrl{display:none!important}main{position:static}.view{display:none!important}.view.active{display:block!important}}
 </style>
 <link rel="stylesheet" href="assets/hatch-maps.css">
 </head>
@@ -366,8 +455,52 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 </header>
 
 <main>
+  <!-- HOME -->
+  <section id="view-home" class="view active" aria-label="Family Home">
+    <div class="page">
+      <div class="hero">
+        <h2 id="hero-title">Our family, all in one place.</h2>
+        <p id="hero-sub">Faces, voices, stories and journeys — from Bornholm and Bohemia to Nebraska, Omaha and Texas. Tap a face to start.</p>
+        <div class="hero-faces" id="hero-faces"></div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="mode-toggle" role="group" aria-label="Kids or adult mode">
+          <button id="mode-adult" class="on">Adult</button><button id="mode-kids">Kids</button>
+        </div>
+        <button class="mini-btn ghost" id="home-random" style="margin:0">🎲 Random ancestor</button>
+      </div>
+      <div class="sec-h"><h3>Explore</h3></div>
+      <div class="explore-grid" id="explore-grid"></div>
+      <div class="sec-h"><h3>Today in the family</h3><button data-go="explore:time">Time machine →</button></div>
+      <div class="daily-grid" id="daily-grid"></div>
+      <div class="sec-h"><h3>On this day</h3></div>
+      <div class="row-list" id="onthisday-list"></div>
+      <div class="sec-h"><h3>Coming up</h3></div>
+      <div class="row-list" id="upcoming-list"></div>
+      <div class="sec-h"><h3>Recently added</h3></div>
+      <div class="row-list" id="recent-list"></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="view-explore" class="view" aria-label="Explore the family">
+    <div class="page" style="max-width:860px">
+      <h2>Explore</h2>
+      <div class="subtxt">Tours, faces, voices, time travel and family math — pick a door.</div>
+      <nav class="subnav" id="explore-nav" aria-label="Explore sections"></nav>
+      <div id="panel-tours" class="panel"></div>
+      <div id="panel-time" class="panel"></div>
+      <div id="panel-faces" class="panel"></div>
+      <div id="panel-relate" class="panel"></div>
+      <div id="panel-stats" class="panel"></div>
+      <div id="panel-movie" class="panel"></div>
+      <div id="panel-share" class="panel"></div>
+    </div>
+  </section>
+
   <!-- TREE: Focus Mode (no pan/zoom) -->
-  <section id="view-tree" class="view active" aria-label="Family Tree Focus Mode">
+  <section id="view-tree" class="view" aria-label="Family Tree Focus Mode">
     <div class="focus-wrap">
 
       <div class="view-switch" role="tablist" aria-label="Tree views">
@@ -585,12 +718,13 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 
 <!-- BOTTOM NAV -->
 <nav class="tabs" aria-label="Main sections">
-  <button class="on" data-tab="tree"><svg viewBox="0 0 24 24"><path d="M12 18v-5m0 0H6V9m6 4h6V9M6 5h.01M18 5h.01M12 20h.01"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="19.5" r="2"/></svg>Tree</button>
+  <button class="on" data-tab="home"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-tab="tree"><svg viewBox="0 0 24 24"><path d="M12 18v-5m0 0H6V9m6 4h6V9M6 5h.01M18 5h.01M12 20h.01"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="19.5" r="2"/></svg>Tree</button>
   <button data-tab="stories"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Stories</button>
   <button data-tab="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13m6-10.5v13"/></svg>Map</button>
-  <button data-tab="timeline"><svg viewBox="0 0 24 24"><path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 12h7M11 17h9"/></svg>Timeline</button>
   <button data-tab="photos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 4"/></svg>Photos</button>
   <button data-tab="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
+  <button data-tab="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Explore</button>
 </nav>
 
 <!-- PERSON / STORY SHEET -->
@@ -650,7 +784,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   </div>
 </div>
 
-<script src="data.js?v=59748c336b7c"></script>
+<script src="data.js?v=41824666cdfc"></script>
 <script src="assets/hatch-maps.js"></script>
 <script src="assets/map_helpers.js"></script>
 <script>
@@ -1690,7 +1824,7 @@ $("sr-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
 // =========================================================================
 // 8. TAB ROUTING & BOOT
 // =========================================================================
-const tabRendered = { tree: false, stories: false, map: false, timeline: false, photos: false, search: false };
+const tabRendered = { home: false, tree: false, stories: false, map: false, timeline: false, photos: false, search: false, explore: false };
 function switchTab(name) {
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
@@ -1701,6 +1835,8 @@ function switchTab(name) {
     else if (name === "timeline") renderTimeline();
     else if (name === "photos") renderPhotos();
     else if (name === "search") renderSearch();
+    else if (name === "home") renderHome();
+    else if (name === "explore") goExplore("tours");
   }
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
@@ -2520,6 +2656,715 @@ $("river-zoom").querySelectorAll("button").forEach(b => b.onclick = () => {
   renderRiver();
 });
 
+
+
+// =========================================================================
+// 9. UPGRADES — Home dashboard, Explore hub, tours, time machine, face
+//    wall, relationship finder, stats, movie, share/print, kids mode,
+//    search-everything, deep links. All client-side over FAMILY_DATA.
+// =========================================================================
+const toast = msg => {
+  let t = $("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+};
+const stripHtml = h => { const d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+const seededPick = (arr, salt) => {
+  if (!arr.length) return null;
+  const now = new Date();
+  let h = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+  for (const c of salt) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return arr[h % arr.length];
+};
+const portraitPeople = D.persons.filter(p => p.portrait);
+const MONTHS = { january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,
+  jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12 };
+function monthDay(ev) {
+  if (!ev || !ev.date || !ev.date.raw) return null;
+  const m = String(ev.date.raw).toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/) ||
+            String(ev.date.raw).toLowerCase().match(/([a-z]+)\s+(\d{1,2}),?\s+(\d{4})/);
+  if (!m) return null;
+  let day, mon, yr;
+  if (/^\d/.test(m[1])) { day = +m[1]; mon = MONTHS[m[2]]; yr = +m[3]; }
+  else { mon = MONTHS[m[1]]; day = +m[2]; yr = +m[3]; }
+  return mon ? { mon, day, yr } : null;
+}
+function familyDates() {
+  const out = [];
+  for (const p of D.persons) {
+    if (p.living) continue; // living exact dates never shown
+    const b = monthDay(p.birth), d = monthDay(p.death);
+    if (b) out.push({ ...b, kind: "Born", pid: p.id, label: `${p.names.display} was born` });
+    if (d) out.push({ ...d, kind: "Died", pid: p.id, label: `${p.names.display} died` });
+  }
+  const seen = new Set();
+  for (const f of D.families) {
+    const md = monthDay(f.marriage_date ? { date: f.marriage_date } : null);
+    if (!md || seen.has(f.id)) continue;
+    seen.add(f.id);
+    const a = byId.get(f.partner1_id), b = byId.get(f.partner2_id);
+    if (!a || !b || a.living || b.living) continue;
+    out.push({ ...md, kind: "Married", pid: a.id, label: `${a.names.display} & ${b.names.display} married` });
+  }
+  return out;
+}
+const dateRow = (e, when) => {
+  const p = byId.get(e.pid);
+  return `<button class="row-item" data-open-person="${esc(e.pid)}">${p ? avatarHtml(p) : ""}<span style="flex:1"><b>${esc(e.label)}</b><span>${esc(when)} ${e.yr} · ${esc(e.kind)}${p && lifespan(p) ? " · " + esc(lifespan(p)) : ""}</span></span><span aria-hidden="true">›</span></button>`;
+};
+function renderHome() {
+  const heroIds = ["P_JUSTIN_HINDMAND","P_KRISTINE_SEITZ","P_MASON_HINDMAND","P_COLE_HINDMAND","P_LOGAN_HINDMAND",
+    "P_ANTONIA_DIVIS","P_ROBERT_KOEFOOT","P_ANN_KOEFOOT","P_HELEN_STOURAL","P_MILA_MCDONALD"];
+  const faces = heroIds.map(id => byId.get(id)).filter(p => p && p.portrait);
+  const extra = portraitPeople.filter(p => !heroIds.includes(p.id)).slice(0, Math.max(0, 9 - faces.length));
+  $("hero-faces").innerHTML = faces.concat(extra).slice(0, 9).map(p =>
+    `<span data-open-person="${esc(p.id)}" title="${esc(p.names.display)}" role="button" aria-label="${esc(p.names.display)}">${avatarHtml(p)}</span>`).join("");
+  const c = D.meta.counts;
+  $("hero-stats").innerHTML = [
+    `${c.persons.toLocaleString()} people`, `${c.stories} stories`, `${c.photos} photos`,
+    `${c.audios} voices`, `${c.places} places`, `${portraitPeople.length} faces`
+  ].map(s => `<span>${esc(s)}</span>`).join("");
+  const doors = [
+    ["🧭","Guided tours","Sitting Bull, immigration, women, wars…","tours"],
+    ["⏳","Time machine","Slide through the centuries","time"],
+    ["🖼️","Face wall","Every portrait we have","faces"],
+    ["🔗","How are we related?","Pick any two people","relate"],
+    ["📊","Family stats","Generations, lifespans, migrations","stats"],
+    ["🎬","Family movie","Photos, stories & real voices","movie"],
+    ["📤","Share & print","QR code, share cards, poster, book","share"],
+    ["🌳","Family tree","Focus, fan, river, everyone","tree"],
+    ["🗺️","Migration map","Arcs, journeys, centuries","map"],
+  ];
+  $("explore-grid").innerHTML = doors.map(([ic,t,s,k]) =>
+    `<button class="explore-card" data-door="${k}"><span class="ic">${ic}</span><b>${t}</b><span>${s}</span></button>`).join("");
+  $("explore-grid").querySelectorAll("[data-door]").forEach(b => b.onclick = () => {
+    if (b.dataset.door === "tree" || b.dataset.door === "map") switchTab(b.dataset.door);
+    else goExplore(b.dataset.door);
+  });
+  // Daily picks
+  const story = seededPick(D.stories, "story");
+  const audio = seededPick(D.audios || [], "audio");
+  const photo = seededPick(D.photos.filter(p => p.kind === "portrait"), "photo") || seededPick(D.photos, "photo");
+  const anc = seededPick(D.persons.filter(p => !p.living && p.portrait), "ancestor");
+  $("daily-grid").innerHTML = `
+    <div class="daily-card"><div class="k">📖 Story of the day</div><h4>${esc(story.title)}</h4>
+      <p>${esc(stripHtml(story.html).slice(0, 180))}…</p>
+      <button class="mini-btn" data-open-story="${esc(story.id)}">Read it</button></div>
+    <div class="daily-card"><div class="k">🎙 Voice of the day</div><h4>${esc(audio.title)}</h4>
+      <p>${esc(audio.narrator)} · ${esc(audio.duration)}</p>
+      <audio controls preload="metadata" style="width:100%;margin-top:10px" src="media/${esc(audio.file)}"></audio></div>
+    <div class="daily-card"><div class="k">🖼 Photo of the day</div>
+      <img class="thumb" src="media/${esc(photo.file)}" alt="${esc(photo.title)}" loading="lazy">
+      <h4>${esc(photo.title)}</h4><p>${esc(photo.caption || "")}</p>
+      <button class="mini-btn ghost" data-open-photo="${esc(photo.id)}">View photo</button></div>
+    <div class="daily-card"><div class="k">⭐ Ancestor of the day</div>
+      <div style="display:flex;gap:12px;align-items:center">${avatarHtml(anc)}<div><h4 style="margin:0">${esc(anc.names.display)}</h4>
+      <p>${esc(lifespan(anc))}${anc.birth?.place ? " · " + esc(anc.birth.place) : ""}</p></div></div>
+      <button class="mini-btn" data-open-person="${esc(anc.id)}">Meet them</button></div>`;
+  // On this day + upcoming (deceased only)
+  const now = new Date(), todayM = now.getMonth() + 1, todayD = now.getDate();
+  const dates = familyDates();
+  const today = dates.filter(e => e.mon === todayM && e.day === todayD);
+  $("onthisday-list").innerHTML = today.length
+    ? today.map(e => dateRow(e, "On this day in")).join("")
+    : `<div class="daily-card"><p>No recorded births, deaths or weddings on ${now.toLocaleDateString(undefined,{month:"long",day:"numeric"})} — check Coming up.</p></div>`;
+  const doy = (m, d) => m * 31 + d;
+  const upcoming = dates.map(e => ({ ...e, diff: (doy(e.mon, e.day) - doy(todayM, todayD) + 372) % 372 }))
+    .filter(e => e.diff > 0 && e.diff <= 45).sort((a, b) => a.diff - b.diff).slice(0, 8);
+  $("upcoming-list").innerHTML = upcoming.length
+    ? upcoming.map(e => dateRow(e, `In ${e.diff} day${e.diff === 1 ? "" : "s"} · ${e.mon}/${e.day} ·`)).join("")
+    : `<div class="daily-card"><p>Nothing in the next 45 days.</p></div>`;
+  const recent = (D.meta.recent || []).slice(0, 8);
+  $("recent-list").innerHTML = recent.length ? recent.map(r =>
+    `<button class="row-item" data-recent="${esc(r.kind)}:${esc(r.id)}"><span style="font-size:24px">${r.kind === "story" ? "📖" : r.kind === "audio" ? "🎙" : "🖼"}</span>
+     <span style="flex:1"><b>${esc(r.title)}</b><span>${esc(r.kind)} · added ${esc(r.date)}</span></span><span aria-hidden="true">›</span></button>`).join("")
+    : `<div class="daily-card"><p>New stories, photos and voices will land here.</p></div>`;
+  $("recent-list").querySelectorAll("[data-recent]").forEach(b => b.onclick = () => {
+    const [kind, id] = b.dataset.recent.split(":");
+    if (kind === "story") openStoryModal(id);
+    else if (kind === "photo") openLightboxById(id);
+    else goExplore("movie");
+  });
+  bindOpeners($("view-home"));
+}
+function bindOpeners(root) {
+  root.querySelectorAll("[data-open-person]").forEach(el => el.onclick = e => { e.stopPropagation(); openPersonSheet(el.dataset.openPerson); });
+  root.querySelectorAll("[data-open-story]").forEach(el => el.onclick = () => openStoryModal(el.dataset.openStory));
+  root.querySelectorAll("[data-open-photo]").forEach(el => el.onclick = () => openLightboxById(el.dataset.openPhoto));
+  root.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
+    const [tab, panel] = el.dataset.go.split(":");
+    if (panel) goExplore(panel); else switchTab(tab);
+  });
+}
+$("home-random").onclick = () => {
+  const pool = D.persons.filter(p => !p.living);
+  openPersonSheet(pool[Math.floor(Math.random() * pool.length)].id);
+};
+// Kids / adult mode
+function setMode(kids) {
+  document.body.classList.toggle("kids-mode", kids);
+  $("mode-kids").classList.toggle("on", kids);
+  $("mode-adult").classList.toggle("on", !kids);
+  $("hero-title").textContent = kids ? "Meet your family! 🎉" : "Our family, all in one place.";
+  $("hero-sub").textContent = kids
+    ? "Tap a face, hear real voices from long ago, and travel back in time."
+    : "Faces, voices, stories and journeys — from Bornholm and Bohemia to Nebraska, Omaha and Texas. Tap a face to start.";
+  try { localStorage.setItem("ft-mode", kids ? "kids" : "adult"); } catch (e) {}
+}
+$("mode-kids").onclick = () => setMode(true);
+$("mode-adult").onclick = () => setMode(false);
+try { if (localStorage.getItem("ft-mode") === "kids") setMode(true); } catch (e) {}
+
+// ---------- Explore hub ----------
+const EXPLORE = [["tours","🧭 Tours"],["time","⏳ Time machine"],["faces","🖼 Faces"],
+  ["relate","🔗 Related?"],["stats","📊 Stats"],["movie","🎬 Movie"],["share","📤 Share & print"]];
+const exploreRendered = {};
+function goExplore(panel) {
+  switchTab("explore");
+  document.querySelectorAll("#explore-nav button").forEach(b => b.classList.toggle("on", b.dataset.panel === panel));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "panel-" + panel));
+  if (!exploreRendered[panel]) {
+    exploreRendered[panel] = true;
+    ({ tours: renderTours, time: renderTime, faces: renderFaces, relate: renderRelate,
+       stats: renderStats, movie: renderMovie, share: renderShare })[panel]();
+  }
+  $("view-explore").scrollTop = 0;
+}
+$("explore-nav").innerHTML = EXPLORE.map(([k, l]) => `<button data-panel="${k}">${l}</button>`).join("");
+$("explore-nav").querySelectorAll("button").forEach(b => b.onclick = () => goExplore(b.dataset.panel));
+
+// ---------- Guided tours (curated with Grem, verified vs story list) ----------
+const TOURS = [
+  { icon:"🐴", title:"Antonia, Sitting Bull & the Verdigre Frontier", stories:["ST10","ST11","ST12","ST14","ST15","ST49"],
+    hook:"Bohemian pioneers, an 18-week Hamburg ship detention, Knox County homesteads — and Antonia Divis waiting on Sitting Bull's table for $2.50 a week, preserved in her son's own voice." },
+  { icon:"⛵", title:"Ocean Crossings: Old-World Trails to the Plains", stories:["ST03","ST11","ST14","ST20","ST28","ST36","ST41"],
+    hook:"Württemberg, Bohemia, Denmark, Rotterdam, England and Bavaria — the voyages that converged in Nebraska, Iowa, Wisconsin and Utah." },
+  { icon:"🏛️", title:"Governors, Legends & Ruled-Down Royalty", stories:["ST17","ST29","ST33","ST46","ST54","ST56"],
+    hook:"Nebraska's second governor, Amsterdam's Eetcafé Koevoet, a Texas school's namesake — and the medieval royal claims we debunked." },
+  { icon:"🎖️", title:"In Uniform: Mormon Battalion to Korea", stories:["ST06","ST32","ST38","ST52","ST53","ST54"],
+    hook:"1846 Mormon Battalion, a WWII Army nurse, a 1944 draft card stamped deceased, and an 8076th MASH surgeon in Korea." },
+  { icon:"💪", title:"The Women Who Built & Held the Line", stories:["ST06","ST12","ST38","ST45","ST46","ST48","ST52"],
+    hook:"A Cape Horn midwife, a frontier homesteader, a college dean of women, a wartime nurse, four Sandhills sisters — and Carol's voice, kept for the next generation." },
+  { icon:"🩺", title:"Healers of the Prairie", stories:["ST30","ST31","ST32","ST35","ST38","ST46","ST52"],
+    hook:"Broken Bow's pharmacy, generations of Koefoot physicians, a Utah pioneer midwife, and a Texas charity-clinic leader." },
+];
+let tourState = null;
+function renderTours() {
+  $("panel-tours").innerHTML = `<div id="tour-home">` + TOURS.map((t, i) =>
+    `<div class="tour-card"><h4>${t.icon} ${esc(t.title)}</h4><p>${esc(t.hook)}</p>
+     <p style="margin-top:6px"><b>${t.stories.length} stops</b> · ${t.stories.map(id => esc((storyById.get(id) || {}).title || id)).join(" → ")}</p>
+     <button class="mini-btn" data-tour="${i}">Start tour</button></div>`).join("") + `</div><div id="tour-run"></div>`;
+  $("panel-tours").querySelectorAll("[data-tour]").forEach(b => b.onclick = () => {
+    tourState = { tour: TOURS[+b.dataset.tour], step: 0 }; renderTourStep();
+  });
+}
+function renderTourStep() {
+  const { tour, step } = tourState;
+  const sid = tour.stories[step], st = storyById.get(sid);
+  $("tour-home").style.display = "none";
+  const people = (st.person_ids || []).map(id => byId.get(id)).filter(Boolean);
+  $("tour-run").innerHTML = `<div class="tour-step">
+    <div class="k" style="font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:800">${tour.icon} ${esc(tour.title)}</div>
+    <div class="progress"><i style="width:${Math.round((step + 1) / tour.stories.length * 100)}%"></i></div>
+    <div class="st-meta">Stop ${step + 1} of ${tour.stories.length} · ${esc(st.years || "")} · ${esc(st.tier || "")}</div>
+    <h3 style="font-size:24px;margin:8px 0">${esc(st.title)}</h3>
+    <p style="font-size:15px;line-height:1.55;color:var(--muted)">${esc(stripHtml(st.html).slice(0, 420))}…</p>
+    ${people.length ? `<div class="hero-faces" style="margin-top:14px">${people.slice(0,6).map(p =>
+      `<span data-open-person="${esc(p.id)}" title="${esc(p.names.display)}">${avatarHtml(p)}</span>`).join("")}</div>` : ""}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="mini-btn ghost" id="tour-prev" ${step === 0 ? "disabled style=opacity:.4" : ""}>← Back</button>
+      <button class="mini-btn" data-open-story="${esc(sid)}">Read full story</button>
+      ${step < tour.stories.length - 1
+        ? `<button class="mini-btn" id="tour-next">Next stop →</button>`
+        : `<button class="mini-btn" id="tour-done">Finish tour 🎉</button>`}
+      <button class="mini-btn ghost" id="tour-exit">All tours</button>
+    </div></div>`;
+  bindOpeners($("tour-run"));
+  const prev = $("tour-prev"), next = $("tour-next"), done = $("tour-done");
+  if (prev) prev.onclick = () => { tourState.step--; renderTourStep(); };
+  if (next) next.onclick = () => { tourState.step++; renderTourStep(); };
+  if (done) done.onclick = () => { toast("Tour complete 🎉"); exitTour(); };
+  $("tour-exit").onclick = exitTour;
+  $("view-explore").scrollTop = 0;
+}
+function exitTour() { tourState = null; $("tour-run").innerHTML = ""; $("tour-home").style.display = ""; }
+
+// ---------- Time machine ----------
+let timeYear = 2026, timeTimer = null;
+function renderTime() {
+  $("panel-time").innerHTML = `
+    <div class="daily-card" style="text-align:center">
+      <div class="k">⏳ Time machine</div>
+      <div class="year-big" id="tm-year">${timeYear}</div>
+      <input class="big-slider" id="tm-slider" type="range" min="1600" max="2026" step="1" value="${timeYear}" aria-label="Year">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="mini-btn" id="tm-play">▶ Play centuries</button>
+        <button class="mini-btn ghost" id="tm-map">See this year on the map</button>
+        <button class="mini-btn ghost" id="tm-timeline">Timeline</button>
+      </div>
+      <div id="tm-stats" style="margin-top:14px;text-align:left"></div>
+    </div>
+    <div class="sec-h"><h3 id="tm-alive-h">Alive then</h3></div>
+    <div class="face-wall" id="tm-alive"></div>`;
+  const upd = () => {
+    timeYear = +$("tm-slider").value;
+    $("tm-year").textContent = timeYear;
+    const alive = D.persons.filter(p => {
+      const b = +yearOf(p.birth), d = +yearOf(p.death);
+      return b && b <= timeYear && (p.living || !d || d >= timeYear);
+    });
+    const born = D.persons.filter(p => +yearOf(p.birth) === timeYear);
+    const died = D.persons.filter(p => !p.living && +yearOf(p.death) === timeYear);
+    const places = D.places.filter(pl => pl.year && pl.year <= timeYear);
+    const countries = new Set(places.map(pl => countryOf(pl.place)).filter(Boolean));
+    $("tm-stats").innerHTML = `<div class="hero-stats" style="margin:0">
+      <span style="background:var(--panel2);color:var(--gold2);border-color:var(--line)">${alive.length} family alive</span>
+      <span style="background:var(--panel2);color:var(--gold2);border-color:var(--line)">${born.length} born this year</span>
+      <span style="background:var(--panel2);color:var(--gold2);border-color:var(--line)">${died.length} died this year</span>
+      <span style="background:var(--panel2);color:var(--gold2);border-color:var(--line)">${places.length} recorded places</span>
+      <span style="background:var(--panel2);color:var(--gold2);border-color:var(--line)">${countries.size} countries reached</span></div>
+      ${born.length ? `<p style="margin-top:10px;font-size:13.5px"><b>Born in ${timeYear}:</b> ${born.slice(0,8).map(p => esc(p.names.display)).join(", ")}${born.length > 8 ? "…" : ""}</p>` : ""}`;
+    $("tm-alive-h").textContent = `Alive in ${timeYear} (${alive.length})`;
+    const shown = alive.filter(p => p.portrait).concat(alive.filter(p => !p.portrait)).slice(0, 60);
+    $("tm-alive").innerHTML = shown.map(p =>
+      `<button class="face-cell" data-open-person="${esc(p.id)}">${avatarHtml(p)}<span>${esc(p.names.display)}</span></button>`).join("")
+      || `<p class="subtxt">No recorded family alive this year yet — slide forward.</p>`;
+    bindOpeners($("panel-time"));
+  };
+  $("tm-slider").addEventListener("input", upd);
+  $("tm-play").onclick = () => {
+    if (timeTimer) { clearInterval(timeTimer); timeTimer = null; $("tm-play").textContent = "▶ Play centuries"; return; }
+    if (timeYear >= 2026) { $("tm-slider").value = 1600; }
+    $("tm-play").textContent = "⏸ Pause";
+    timeTimer = setInterval(() => {
+      const s = $("tm-slider"); if (!s) { clearInterval(timeTimer); return; }
+      s.value = Math.min(2026, +s.value + 4); upd();
+      if (+s.value >= 2026) { clearInterval(timeTimer); timeTimer = null; $("tm-play").textContent = "▶ Play centuries"; }
+    }, 90);
+  };
+  $("tm-map").onclick = () => {
+    switchTab("map");
+    const cent = Math.min(2000, Math.floor(timeYear / 100) * 100);
+    const slider = $("map-century"); if (slider) { slider.value = cent; slider.dispatchEvent(new Event("input")); }
+    toast(`Map set to the ${cent}s`);
+  };
+  $("tm-timeline").onclick = () => switchTab("timeline");
+  upd();
+}
+
+// ---------- Face wall ----------
+let faceSide = "all", faceQ = "";
+function renderFaces() {
+  $("panel-faces").innerHTML = `
+    <p class="subtxt">${portraitPeople.length} faces so far — every portrait in the tree. Tap one to meet them. Missing faces are the family-originals hunt.</p>
+    <input id="face-q" class="field" type="search" placeholder="Search faces…">
+    <div class="chips" id="face-chips">
+      <button class="chip on" data-fside="all">Everyone</button>
+      <button class="chip" data-fside="justin">Justin's side</button>
+      <button class="chip" data-fside="kristy">Kristy's side</button>
+      <button class="chip" data-fside="living">Living</button>
+      <button class="chip" data-fside="deceased">Ancestors</button>
+    </div>
+    <div class="face-wall" id="face-wall"></div>`;
+  const upd = () => {
+    const rows = portraitPeople.filter(p =>
+      (faceSide === "all" || (faceSide === "living" ? p.living : faceSide === "deceased" ? !p.living : sideOf(p) === faceSide)) &&
+      (!faceQ || p.names.display.toLowerCase().includes(faceQ)));
+    $("face-wall").innerHTML = rows.map(p =>
+      `<button class="face-cell" data-open-person="${esc(p.id)}" title="${esc(p.names.display)} · ${esc(lifespan(p))}">${avatarHtml(p)}<span>${esc(p.names.display)}</span></button>`).join("")
+      || `<p class="subtxt">No faces match.</p>`;
+    bindOpeners($("face-wall"));
+  };
+  $("face-q").addEventListener("input", e => { faceQ = e.target.value.trim().toLowerCase(); upd(); });
+  $("face-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    faceSide = b.dataset.fside;
+    $("face-chips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+    upd();
+  });
+  upd();
+}
+
+// ---------- Relationship finder ----------
+function personPicker(id, label, defId) {
+  return `<div><label for="${id}">${label}</label>
+    <input id="${id}" class="field" list="all-people" value="${esc((byId.get(defId) || {}).names?.display || "")}" autocomplete="off"></div>`;
+}
+const nameToId = new Map(D.persons.map(p => [p.names.display.toLowerCase(), p.id]));
+function renderRelate() {
+  $("panel-relate").innerHTML = `
+    <p class="subtxt">Pick any two people — blood, marriage, step, cousins once-removed and all.</p>
+    <datalist id="all-people">${D.persons.map(p => `<option value="${esc(p.names.display)}">`).join("")}</datalist>
+    <div class="pick-grid">
+      ${personPicker("rel-a", "Person one", viewerId || D.meta.root_left)}
+      ${personPicker("rel-b", "Person two", "P_ANTONIA_DIVIS")}
+    </div>
+    <button class="mini-btn" id="rel-go" style="width:100%;justify-content:center">Find the connection</button>
+    <div id="rel-out"></div>`;
+  $("rel-go").onclick = () => {
+    const a = nameToId.get($("rel-a").value.trim().toLowerCase());
+    const b = nameToId.get($("rel-b").value.trim().toLowerCase());
+    if (!a || !b) { $("rel-out").innerHTML = `<p class="subtxt" style="margin-top:12px">Pick names from the list so we match the right people.</p>`; return; }
+    const info = relationshipInfo(a, b);
+    const pa = byId.get(a), pb = byId.get(b);
+    const path = info.path && info.path.length ? info.path : [a, b];
+    $("rel-out").innerHTML = `
+      <div class="rel-result">${esc(pb.names.display)} is ${esc(pa.names.given || pa.names.display)}'s ${esc(info.term)}.</div>
+      <div class="path-flow">${path.map((id, i) => {
+        const p = byId.get(id);
+        return (i ? `<span class="path-arrow">→</span>` : "") +
+          `<button class="path-node" data-open-person="${esc(id)}">${avatarHtml(p)}<b>${esc(p.names.display)}</b>
+           <span>${i === 0 ? "start" : esc(stepLabel(path[i-1], id))}</span></button>`;
+      }).join("")}</div>
+      <button class="mini-btn ghost" id="rel-swap">⇄ Swap</button>
+      <button class="mini-btn ghost" id="rel-share">Copy link</button>`;
+    bindOpeners($("rel-out"));
+    requestAnimationFrame(() => {
+      $("rel-out").querySelectorAll(".path-node").forEach((n, i) =>
+        setTimeout(() => n.classList.add("lit"), 220 * i));
+    });
+    $("rel-swap").onclick = () => {
+      const t = $("rel-a").value; $("rel-a").value = $("rel-b").value; $("rel-b").value = t; $("rel-go").click();
+    };
+    $("rel-share").onclick = () => copyText(`${location.origin}${location.pathname}?relate=${a},${b}`, "Relationship link copied");
+  };
+  $("rel-go").click();
+}
+function copyText(text, msg) {
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => toast(msg)).catch(() => toast(text));
+  else toast(text);
+}
+
+// ---------- Stats: generations, lifespans, migrations ----------
+function renderStats() {
+  const gens = generationMap(); // Map pid -> generation band (existing engine)
+  const byGen = new Map();
+  for (const p of D.persons) {
+    const g = gens.get(p.id); if (g == null) continue;
+    if (!byGen.has(g)) byGen.set(g, []);
+    byGen.get(g).push(p);
+  }
+  const genRows = [...byGen.entries()].sort((a, b) => a[0] - b[0]);
+  const maxGen = Math.max(...genRows.map(([, v]) => v.length), 1);
+  const bars = (rows, max) => `<div class="stat-bars">${rows.map(([label, n, note]) =>
+    `<div class="stat-bar"><span>${esc(label)}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(2, Math.round(n / max * 100))}%"></span></span><b>${esc(note ?? n)}</b></div>`).join("")}</div>`;
+  // Lifespan by birth century
+  const cent = new Map();
+  for (const p of D.persons) {
+    if (p.living) continue;
+    const b = +yearOf(p.birth), d = +yearOf(p.death);
+    if (!b || !d || d < b || d - b > 115) continue;
+    const c = Math.floor(b / 100) * 100;
+    if (!cent.has(c)) cent.set(c, []);
+    cent.get(c).push(d - b);
+  }
+  const centRows = [...cent.entries()].filter(([, v]) => v.length >= 5).sort((a, b) => a[0] - b[0])
+    .map(([c, v]) => [`Born ${c}s`, Math.round(v.reduce((s, x) => s + x, 0) / v.length), `${Math.round(v.reduce((s, x) => s + x, 0) / v.length)} yrs · n=${v.length}`]);
+  const longest = D.persons.filter(p => !p.living && yearOf(p.birth) && yearOf(p.death))
+    .map(p => ({ p, age: +yearOf(p.death) - +yearOf(p.birth) })).filter(x => x.age > 0 && x.age <= 115)
+    .sort((a, b) => b.age - a.age).slice(0, 8);
+  // Migrations
+  const countries = new Map(), surnames = new Map(), towns = new Map();
+  for (const pl of D.places) {
+    const co = countryOf(pl.place); if (co) countries.set(co, (countries.get(co) || 0) + 1);
+    const town = String(pl.place || "").split(",")[0].trim(); if (town) towns.set(town, (towns.get(town) || 0) + 1);
+  }
+  for (const p of D.persons) {
+    const s = (p.names.surname || "").trim(); if (s) surnames.set(s, (surnames.get(s) || 0) + 1);
+  }
+  const top = (m, n) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+  const migrated = D.persons.filter(p => migrationOf(p)).length;
+  $("panel-stats").innerHTML = `
+    <div class="daily-card"><div class="k">🌳 Compare generations</div>
+      <p style="margin-bottom:10px">${genRows.length} generation bands across ${D.meta.counts.persons.toLocaleString()} people. Widest band: ${maxGen} people.</p>
+      ${bars(genRows.map(([g, v], i) => [`Generation ${i + 1}${g === 0 ? " (Justin/Kristy)" : ""}`, v.length, `${v.length}`]), maxGen)}</div>
+    <div class="daily-card" style="margin-top:11px"><div class="k">🎂 Average lifespan by birth century</div>
+      ${bars(centRows, Math.max(...centRows.map(r => r[1]), 1))}
+      <p style="margin-top:9px">Recorded deceased only — early centuries skew to people notable enough to be recorded.</p></div>
+    <div class="sec-h"><h3>Longest lives</h3></div>
+    <div class="row-list">${longest.map(({ p, age }) =>
+      `<button class="row-item" data-open-person="${esc(p.id)}">${avatarHtml(p)}<span style="flex:1"><b>${esc(p.names.display)}</b><span>${esc(lifespan(p))}</span></span><b>${age} yrs</b></button>`).join("")}</div>
+    <div class="daily-card" style="margin-top:14px"><div class="k">🧭 Migrations</div>
+      <p style="margin-bottom:10px"><b>${migrated}</b> people recorded in more than one country or far-apart place. Top countries in the record:</p>
+      ${bars(top(countries, 10).map(([k, v]) => [k, v, `${v}`]), Math.max(...top(countries, 10).map(r => r[1]), 1))}</div>
+    <div class="daily-card" style="margin-top:11px"><div class="k">🏘 Most-recorded towns</div>
+      ${bars(top(towns, 10).map(([k, v]) => [k, v, `${v}`]), Math.max(...top(towns, 10).map(r => r[1]), 1))}</div>
+    <div class="daily-card" style="margin-top:11px"><div class="k">👨‍👩‍👧 Biggest surnames</div>
+      ${bars(top(surnames, 12).map(([k, v]) => [k, v, `${v}`]), Math.max(...top(surnames, 12).map(r => r[1]), 1))}</div>`;
+  bindOpeners($("panel-stats"));
+}
+
+// ---------- Family movie / slideshow with voices ----------
+let movieSlides = [], movieIdx = 0, movieTimer = null, moviePlaying = false;
+function buildSlides() {
+  const slides = [{ kind:"title", title:"Hindmand & Seitz", text:"Faces, voices and journeys — our family story.", img:(byId.get("P_JUSTIN_HINDMAND")||{}).portrait }];
+  const storySlides = D.stories.map(st => {
+    const img = (st.jpgs || []).find(f => /\.jpe?g$/i.test(f));
+    return { kind:"story", id:st.id, title:st.title, text:stripHtml(st.html).slice(0, 300) + "…", img };
+  });
+  const audioSlides = (D.audios || []).map(a => {
+    const p = (a.person_ids || []).map(id => byId.get(id)).find(x => x && x.portrait);
+    return { kind:"audio", id:a.id, title:a.title, text:`${a.narrator} · ${a.duration} — “${a.transcript.slice(0, 220)}…”`, img:p && p.portrait, file:a.file };
+  });
+  const photoSlides = D.photos.filter(p => p.kind === "portrait").map(p =>
+    ({ kind:"photo", id:p.id, title:p.title, text:p.caption || "", img:p.file }));
+  // Interleave story / voice / photo so it feels like a film, not a list.
+  const pools = [storySlides, audioSlides, photoSlides];
+  let i = 0;
+  while (pools.some(p => p.length)) {
+    const pool = pools[i++ % pools.length];
+    if (pool.length) slides.push(pool.shift());
+  }
+  slides.push({ kind:"title", title:"The story continues", text:"Every face we find and voice we save gets added here. Send Jade your photos and recordings.", img:(byId.get("P_KRISTINE_SEITZ")||{}).portrait });
+  return slides;
+}
+function renderMovie() {
+  movieSlides = buildSlides(); movieIdx = 0;
+  $("panel-movie").innerHTML = `
+    <p class="subtxt">${movieSlides.length} slides — stories, portraits and real family voices interleaved. Press play and lean back.</p>
+    <div class="movie-stage" id="movie-stage"></div>`;
+  showSlide(0);
+}
+function showSlide(i) {
+  movieIdx = (i + movieSlides.length) % movieSlides.length;
+  const s = movieSlides[movieIdx];
+  $("movie-stage").innerHTML = `
+    ${s.img ? `<img class="bg" src="media/${esc(s.img)}" alt="">` : ""}
+    <div class="movie-shade"></div>
+    <div class="movie-body">
+      <div class="k">${s.kind === "audio" ? "🎙 Family voice" : s.kind === "story" ? "📖 Story" : s.kind === "photo" ? "🖼 Portrait" : "🎬 Family movie"} · ${movieIdx + 1} / ${movieSlides.length}</div>
+      <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+      ${s.kind === "audio" ? `<audio id="movie-audio" controls preload="metadata" src="media/${esc(s.file)}"></audio>` : ""}
+      <div class="progress"><i style="width:${Math.round((movieIdx + 1) / movieSlides.length * 100)}%"></i></div>
+    </div>
+    <div class="movie-ctrl">
+      <button id="mv-prev">← Prev</button>
+      <button class="main" id="mv-play">${moviePlaying ? "⏸ Pause" : "▶ Play movie"}</button>
+      <button id="mv-next">Next →</button>
+      ${s.kind === "story" ? `<button id="mv-open">Read story</button>` : ""}
+      <button id="mv-full">⛶ Full screen</button>
+    </div>`;
+  $("mv-prev").onclick = () => { stopMovie(); showSlide(movieIdx - 1); };
+  $("mv-next").onclick = () => { stopMovie(); showSlide(movieIdx + 1); };
+  $("mv-play").onclick = () => moviePlaying ? stopMovie(true) : startMovie();
+  const open = $("mv-open"); if (open) open.onclick = () => { stopMovie(); openStoryModal(s.id); };
+  $("mv-full").onclick = () => { const el = $("movie-stage"); if (el.requestFullscreen) el.requestFullscreen().catch(() => toast("Full screen not available here")); };
+  if (moviePlaying) scheduleSlide();
+}
+function scheduleSlide() {
+  clearTimeout(movieTimer);
+  const s = movieSlides[movieIdx];
+  const audio = $("movie-audio");
+  if (s.kind === "audio" && audio) {
+    audio.play().catch(() => {});
+    audio.onended = () => { if (moviePlaying) showSlide(movieIdx + 1); };
+    movieTimer = setTimeout(() => { if (moviePlaying) showSlide(movieIdx + 1); }, 45000);
+  } else {
+    movieTimer = setTimeout(() => { if (moviePlaying) showSlide(movieIdx + 1); }, 6500);
+  }
+}
+function startMovie() { moviePlaying = true; showSlide(movieIdx); }
+function stopMovie(rerender) {
+  moviePlaying = false; clearTimeout(movieTimer);
+  const a = $("movie-audio"); if (a) a.pause();
+  if (rerender && $("movie-stage")) showSlide(movieIdx);
+}
+
+// ---------- Share cards, QR, print poster/book ----------
+function renderShare() {
+  const url = "https://atlasforgetech.com/family-tree/";
+  $("panel-share").innerHTML = `
+    <div class="qr-box">
+      <img src="assets/family-qr.svg" alt="QR code linking to the family tree">
+      <div style="flex:1;min-width:200px"><h3 style="font-size:19px;margin-bottom:5px">Share the family tree</h3>
+      <p class="subtxt" style="margin:0 0 10px">Anyone with this link or QR can view the page — treat it like a house key, family only.</p>
+      <button class="mini-btn" id="share-copy">Copy link</button>
+      <button class="mini-btn ghost" id="share-native">Share…</button></div>
+    </div>
+    <div class="daily-card" style="margin-top:12px"><div class="k">🪪 Person share card</div>
+      <p>Pick someone and download a card with their face, dates and the family QR.</p>
+      <input id="card-person" class="field" list="all-people" value="${esc((byId.get("P_ANTONIA_DIVIS")||{}).names?.display || "")}" style="margin-top:10px">
+      <datalist id="all-people">${D.persons.map(p => `<option value="${esc(p.names.display)}">`).join("")}</datalist>
+      <button class="mini-btn" id="card-make">Make share card</button>
+      <button class="mini-btn ghost" id="card-link">Copy their link</button>
+      <div id="card-out"></div></div>
+    <div class="daily-card" style="margin-top:12px"><div class="k">🖨 Print</div>
+      <p>Ancestor fan poster (high-res PNG/SVG) lives in Tree → Fan. Or print a family book of stories:</p>
+      <button class="mini-btn" id="print-poster">Open fan poster</button>
+      <button class="mini-btn ghost" id="print-book">Print story book (${D.stories.length} stories)</button>
+      <button class="mini-btn ghost" id="print-faces">Print face wall</button></div>
+    <div class="daily-card" style="margin-top:12px"><div class="k">🧒 Kids / adult</div>
+      <p>Kids mode: bigger text, simpler home, no evidence labels. Adult: everything, tier-labeled.</p>
+      <div class="mode-toggle" style="margin-top:10px">
+        <button id="share-adult">Adult</button><button id="share-kids">Kids</button></div></div>`;
+  $("share-copy").onclick = () => copyText(url, "Family link copied");
+  $("share-native").onclick = () => {
+    if (navigator.share) navigator.share({ title:"Hindmand & Seitz Family Tree", url }).catch(() => {});
+    else copyText(url, "Family link copied");
+  };
+  const syncMode = () => {
+    const kids = document.body.classList.contains("kids-mode");
+    $("share-kids").classList.toggle("on", kids); $("share-adult").classList.toggle("on", !kids);
+  };
+  $("share-kids").onclick = () => { setMode(true); syncMode(); };
+  $("share-adult").onclick = () => { setMode(false); syncMode(); };
+  syncMode();
+  $("card-link").onclick = () => {
+    const id = nameToId.get($("card-person").value.trim().toLowerCase());
+    if (id) copyText(`${url}?person=${id}`, "Person link copied"); else toast("Pick a name from the list");
+  };
+  $("card-make").onclick = () => makeShareCard($("card-person").value);
+  $("print-poster").onclick = () => { switchTab("tree"); setVmode("art"); toast("Use Download poster PNG / SVG under the fan"); };
+  $("print-book").onclick = printBook;
+  $("print-faces").onclick = () => { goExplore("faces"); setTimeout(() => window.print(), 350); };
+}
+function makeShareCard(name) {
+  const id = nameToId.get(String(name || "").trim().toLowerCase());
+  const p = id && byId.get(id);
+  if (!p) { toast("Pick a name from the list"); return; }
+  const cv = document.createElement("canvas"); cv.width = 900; cv.height = 1200;
+  const x = cv.getContext("2d");
+  const grad = x.createLinearGradient(0, 0, 900, 1200);
+  grad.addColorStop(0, "#0a5f68"); grad.addColorStop(1, "#2b7bbb");
+  x.fillStyle = grad; x.fillRect(0, 0, 900, 1200);
+  x.fillStyle = "#fff"; x.textAlign = "center";
+  const finish = () => {
+    x.font = "800 54px system-ui,sans-serif";
+    wrapText(x, p.names.display, 450, 760, 780, 62, 2);
+    x.font = "400 36px system-ui,sans-serif"; x.globalAlpha = .92;
+    x.fillText(lifespan(p) || "", 450, 900);
+    const place = p.birth?.place || p.death?.place || "";
+    if (place) x.fillText(place.slice(0, 44), 450, 952);
+    x.globalAlpha = 1; x.font = "700 30px system-ui,sans-serif";
+    x.fillText("Hindmand & Seitz Family Tree", 450, 1040);
+    const qr = new Image();
+    qr.onload = () => { x.drawImage(qr, 740, 1010, 130, 130); emit(); };
+    qr.onerror = emit;
+    qr.src = "assets/family-qr.svg";
+    function emit() {
+      const a = document.createElement("a");
+      a.download = `share-${p.id.toLowerCase()}.png`;
+      a.href = cv.toDataURL("image/png");
+      $("card-out").innerHTML = `<img class="share-canvas" src="${a.href}" alt="Share card for ${esc(p.names.display)}">
+        <button class="mini-btn" id="card-dl">Download card PNG</button>`;
+      $("card-dl").onclick = () => a.click();
+    }
+  };
+  if (p.portrait) {
+    const img = new Image();
+    img.onload = () => {
+      x.save(); x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.clip();
+      const s = Math.max(500 / img.width, 500 / img.height);
+      x.drawImage(img, 450 - img.width * s / 2, 360 - img.height * s / 2, img.width * s, img.height * s);
+      x.restore();
+      x.lineWidth = 10; x.strokeStyle = "#fff"; x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.stroke();
+      finish();
+    };
+    img.onerror = () => { drawInitials(x, p); finish(); };
+    img.src = "media/" + p.portrait;
+  } else { drawInitials(x, p); finish(); }
+}
+function drawInitials(x, p) {
+  x.fillStyle = "rgba(255,255,255,.18)"; x.beginPath(); x.arc(450, 360, 250, 0, Math.PI * 2); x.fill();
+  x.fillStyle = "#fff"; x.font = "800 190px system-ui,sans-serif"; x.textAlign = "center";
+  x.fillText(initials(p), 450, 425);
+}
+function wrapText(x, text, cx, y, maxW, lh, maxLines) {
+  const words = String(text).split(/\s+/); const lines = []; let line = "";
+  for (const w of words) {
+    if (x.measureText(line + " " + w).width > maxW && line) { lines.push(line); line = w; }
+    else line = line ? line + " " + w : w;
+  }
+  if (line) lines.push(line);
+  lines.slice(0, maxLines).forEach((l, i) => x.fillText(l, cx, y + i * lh));
+}
+function printBook() {
+  const w = window.open("", "_blank");
+  if (!w) { toast("Allow pop-ups to print the book"); return; }
+  const body = D.stories.map(st =>
+    `<article><h2>${esc(st.title)}</h2><p class="meta">${esc(st.years || "")} · ${esc(st.tier || "")}</p>${st.html}</article>`).join("");
+  w.document.write(`<!doctype html><title>Hindmand & Seitz Family Stories</title>
+    <style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#16242f}
+    h1{text-align:center}article{page-break-inside:avoid;border-top:1px solid #ccc;padding:22px 0}
+    .meta{color:#5a7182;font-size:13px}</style>
+    <h1>Hindmand &amp; Seitz Family Stories</h1><p style="text-align:center">${D.stories.length} stories · ${D.meta.counts.persons} people · atlasforgetech.com/family-tree</p>${body}`);
+  w.document.close();
+  setTimeout(() => w.print(), 400);
+}
+
+// ---------- Search everything (stories, transcripts, photos, places) ----------
+function initSearchEverything() {
+  const page = document.querySelector("#view-search .page");
+  if (!page || $("sr-scope")) return;
+  const sub = $("sr-sub"); if (sub) sub.textContent = `Search ${D.meta.counts.persons.toLocaleString()} people, ${D.stories.length} stories, ${(D.audios||[]).length} voice transcripts, ${D.photos.length} photos and ${D.places.length} places.`;
+  const chips = document.createElement("div");
+  chips.className = "chips"; chips.id = "sr-scope";
+  chips.innerHTML = [["all","Everything"],["people","People"],["stories","Stories"],["audio","Voices"],["photos","Photos"],["places","Places"]]
+    .map(([k, l], i) => `<button class="chip ${i === 0 ? "on" : ""}" data-scope="${k}">${l}</button>`).join("");
+  const extra = document.createElement("div"); extra.id = "sr-extra";
+  const list = $("sr-list");
+  page.insertBefore(chips, $("sr-chips"));
+  page.appendChild(extra);
+  let scope = "all";
+  const run = () => {
+    const q = $("sr-q").value.trim().toLowerCase();
+    const toks = q ? q.split(/\s+/) : [];
+    const hit = text => toks.length && toks.every(t => String(text).toLowerCase().includes(t));
+    list.style.display = (scope === "all" || scope === "people") ? "" : "none";
+    if (!toks.length || scope === "people") { extra.innerHTML = ""; return; }
+    let out = "";
+    if (scope === "all" || scope === "stories") {
+      const rows = D.stories.filter(st => hit(st.title + " " + stripHtml(st.html) + " " + (st.places || []).join(" "))).slice(0, 12);
+      if (rows.length) out += `<div class="sec-h"><h3>📖 Stories</h3></div><div class="row-list">` + rows.map(st =>
+        `<button class="row-item extra-hit" data-open-story="${esc(st.id)}"><span style="flex:1"><b>${esc(st.title)}</b><span>${esc(stripHtml(st.html).slice(0, 140))}…</span></span></button>`).join("") + `</div>`;
+    }
+    if (scope === "all" || scope === "audio") {
+      const rows = (D.audios || []).filter(a => hit(a.title + " " + a.narrator + " " + a.transcript + " " + a.note)).slice(0, 12);
+      if (rows.length) out += `<div class="sec-h"><h3>🎙 Voices & transcripts</h3></div>` + rows.map(a => audioCardHtml(a)).join("");
+    }
+    if (scope === "all" || scope === "photos") {
+      const rows = D.photos.filter(p => hit(p.title + " " + (p.caption || "") + " " + (p.place || ""))).slice(0, 12);
+      if (rows.length) out += `<div class="sec-h"><h3>🖼 Photos</h3></div><div class="row-list">` + rows.map(p =>
+        `<button class="row-item extra-hit" data-open-photo="${esc(p.id)}"><img src="media/${esc(p.file)}" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:10px"><span style="flex:1"><b>${esc(p.title)}</b><span>${esc((p.caption || "").slice(0, 120))}</span></span></button>`).join("") + `</div>`;
+    }
+    if (scope === "all" || scope === "places") {
+      const rows = D.places.filter(p => hit(p.place + " " + p.person + " " + p.event)).slice(0, 12);
+      if (rows.length) out += `<div class="sec-h"><h3>📍 Places</h3></div><div class="row-list">` + rows.map(p =>
+        `<button class="row-item extra-hit" data-place-person="${esc((p.person_ids || [])[0] || "")}"><span style="flex:1"><b>${esc(p.place)}</b><span>${esc(p.person)} · ${esc(p.event)}${p.year ? " · " + p.year : ""}</span></span></button>`).join("") + `</div>`;
+    }
+    extra.innerHTML = out || `<p class="subtxt" style="margin-top:14px">No story, voice, photo or place matches “${esc(q)}”.</p>`;
+    bindOpeners(extra);
+    extra.querySelectorAll("[data-place-person]").forEach(b => b.onclick = () => {
+      if (b.dataset.placePerson) openPersonSheet(b.dataset.placePerson); else switchTab("map");
+    });
+  };
+  chips.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    scope = b.dataset.scope;
+    chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+    run();
+  });
+  $("sr-q").addEventListener("input", run);
+}
+initSearchEverything();
+
+// ---------- Deep links + boot ----------
+(function bootUpgrades() {
+  renderHome();
+  tabRendered.home = true;
+  const q = new URLSearchParams(location.search);
+  const person = q.get("person"), story = q.get("story"), tab = q.get("tab"), panel = q.get("explore"), relate = q.get("relate");
+  if (relate && relate.includes(",")) {
+    goExplore("relate");
+    const [a, b] = relate.split(",");
+    if (byId.has(a)) $("rel-a").value = byId.get(a).names.display;
+    if (byId.has(b)) $("rel-b").value = byId.get(b).names.display;
+    $("rel-go").click();
+  } else if (panel && EXPLORE.some(([k]) => k === panel)) goExplore(panel);
+  else if (tab && ["home","tree","stories","map","timeline","photos","search","explore"].includes(tab)) switchTab(tab);
+  else switchTab("home");
+  if (person && byId.has(person)) openPersonSheet(person);
+  if (story && storyById.has(story)) openStoryModal(story);
+})();
 
 initFilters();
 initViewer();
