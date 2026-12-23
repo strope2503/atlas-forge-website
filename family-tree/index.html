@@ -184,7 +184,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .river-wrap[data-zoom="2"] .river-card b{text-align:center;font-size:15px}
 .river-wrap[data-zoom="2"] .river-card span{text-align:center}
 /* Story preview popover (hover / tap) */
-#preview{position:fixed;left:10px;right:10px;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 10px);
+#preview{position:fixed;left:10px;right:10px;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 10px);max-height:calc(100dvh - var(--top-h) - var(--tab-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);overflow-y:auto;
   z-index:60;background:#fffdf8;border:1.5px solid #d9c48f;border-radius:19px;
   box-shadow:0 18px 48px rgba(35,50,40,.28);padding:13px 14px;display:none;max-width:560px;margin:0 auto}
 #preview.open{display:block}
@@ -235,7 +235,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .field{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);
   color:var(--text);font-size:15px;min-height:44px;margin-bottom:10px}
 .filters-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
-.filters-grid select{padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);
+.filters-grid select{min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);
   color:var(--text);font-size:13px;min-height:40px;width:100%}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(23,50,70,.06)}
 .card.tap{cursor:pointer}.card.tap:active{border-color:var(--gold)}
@@ -309,28 +309,32 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .tabs button.on{color:var(--gold2)}
 
 /* Person Sheet & Story / Lightbox Modals */
-.backdrop{position:fixed;inset:0;background:rgba(22,40,54,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.backdrop{position:fixed;inset:0;background:rgba(22,40,54,.45);z-index:50;display:none;align-items:flex-end;justify-content:center;
+  padding-top:calc(env(safe-area-inset-top) + 8px)}
 .backdrop.open{display:flex}
-.sheet{width:100%;max-width:640px;max-height:86dvh;background:var(--panel);border-top:1.5px solid var(--gold);
+.sheet{width:100%;max-width:640px;min-height:0;max-height:calc(100dvh - env(safe-area-inset-top) - 8px);
+  background:var(--panel);border-top:1.5px solid var(--gold);
   border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:860px){
-  .backdrop{justify-content:flex-end;align-items:stretch}
+  .backdrop{justify-content:flex-end;align-items:stretch;padding-top:0}
   .sheet{max-width:460px;max-height:100dvh;border-radius:0;border-top:0;border-left:1.5px solid var(--gold)}
 }
-.sh-head{padding:14px 14px 10px;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
+.sh-head{flex:0 0 auto;padding:14px 14px 10px;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
 .sh-head .av{width:54px;height:54px;flex:0 0 54px;font-size:18px}
 .sh-title{flex:1;min-width:0}
 .sh-title h2{font-size:18px;line-height:1.2;color:var(--gold2)}
 .sh-sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.35}
 .sh-close{background:var(--panel2);border:1px solid var(--line2);color:var(--text);width:36px;height:36px;
   border-radius:50%;font-size:18px;cursor:pointer;flex:0 0 36px}
-.sh-actions{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.sh-actions{flex:0 0 auto;display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
 .btn-gold{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:12.5px;cursor:pointer;min-height:36px}
-.sh-tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;padding:0 6px}
-.sh-tabs button{flex:1 0 auto;background:none;border:0;border-bottom:2.5px solid transparent;color:var(--muted);
-  padding:10px 9px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:42px}
+.sh-tabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);
+  padding:0 4px;background:var(--panel);position:relative;z-index:2}
+.sh-tabs button{min-width:0;background:none;border:0;border-bottom:2.5px solid transparent;color:var(--muted);
+  padding:10px 2px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
 .sh-tabs button.on{color:var(--gold2);border-bottom-color:var(--gold)}
-.sh-body{padding:13px 14px 24px;overflow-y:auto;flex:1;line-height:1.55;font-size:14px}
+.sh-body{padding:13px 14px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;flex:1 1 auto;min-height:0;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;line-height:1.55;font-size:14px}
 .sh-body h3{color:var(--gold2);font-size:16px;margin:12px 0 6px}
 .sh-body h4{color:var(--text);font-size:14px;margin:10px 0 4px}
 .sh-body p{margin-bottom:9px}.sh-body ul{margin:0 0 10px 18px}.sh-body li{margin-bottom:5px}
@@ -341,12 +345,12 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .rel-chip:active{border-color:var(--gold)}
 
 /* Lightbox */
-#lightbox{position:fixed;inset:0;background:rgba(15,25,35,.96);color:#f2f7fa;z-index:70;display:none;flex-direction:column;padding:14px}
+#lightbox{position:fixed;inset:0;background:rgba(15,25,35,.96);color:#f2f7fa;z-index:70;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
 #lightbox.open{display:flex}
-.lb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lb-top{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .lb-img-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .lb-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;border:1px solid var(--line2)}
-.lb-cap{padding-top:10px;max-width:680px;margin:0 auto;text-align:center;font-size:13px;line-height:1.45}
+.lb-cap{flex:0 0 auto;max-height:38dvh;overflow-y:auto;padding-top:10px;max-width:680px;margin:0 auto;text-align:center;font-size:13px;line-height:1.45}
 .lb-nav{display:flex;justify-content:center;gap:10px;margin-top:8px}
 </style>
 <link rel="stylesheet" href="assets/hatch-maps.css">
