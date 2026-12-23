@@ -54,7 +54,7 @@ function show(n){
  i=(n+SLIDES.length)%SLIDES.length;const s=SLIDES[i];
  $('count').textContent=(i+1)+' / '+SLIDES.length;
  $('fill').style.width=((i+1)/SLIDES.length*100)+'%';
- if(s.img){$('photo').style.display='';$('nophoto').style.display='none';$('photo').src='../family-tree/media/'+s.img;$('photo').alt=s.title+' — '+s.sub;}
+ if(s.img){$('photo').style.display='';$('nophoto').style.display='none';$('photo').src='../media/'+s.img;$('photo').alt=s.title+' — '+s.sub;}
  else{$('photo').style.display='none';$('nophoto').style.display='flex';$('nophoto').textContent='✦ '+s.title+' ✦';}
  $('title').textContent=s.title;$('sub').textContent=s.sub;
  $('meta').textContent=s.years+' · '+s.place;
