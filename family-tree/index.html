@@ -1137,6 +1137,53 @@ body.kids-mode .kids-banner{display:block}
 .voice-actions button:disabled{opacity:.42;cursor:not-allowed}
 @media print{.ann-banner,.leave-voice-card,.voice-modal{display:none!important}}
 
+/* Focus card at-a-glance summary + discoveries */
+.focus-summary{margin:13px 0 4px;padding:14px;border-radius:20px;text-align:left;color:#ecfeff;
+  background:radial-gradient(420px 200px at 6% 0%,rgba(103,232,249,.24),transparent 62%),
+    radial-gradient(360px 190px at 96% 12%,rgba(167,139,250,.20),transparent 64%),
+    linear-gradient(155deg,rgba(10,54,92,.72),rgba(30,27,75,.60));
+  border:1px solid rgba(103,232,249,.48);box-shadow:0 0 24px rgba(34,211,238,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+.focus-summary .fs-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+.focus-summary .fs-sketch{color:#e0f2fe;line-height:1.55;font-size:15px;margin:6px 0 11px}
+.focus-summary .fs-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.focus-summary .fs-stat{background:rgba(3,17,36,.55);border:1px solid rgba(103,232,249,.32);
+  border-radius:14px;padding:9px 6px;text-align:center;min-width:0}
+.focus-summary .fs-stat b{display:block;color:#fff;font-size:17px;line-height:1.1;overflow-wrap:anywhere}
+.focus-summary .fs-stat span{display:block;color:#a5f3fc;font-size:9.5px;font-weight:900;
+  letter-spacing:0;text-transform:uppercase;margin-top:3px;overflow-wrap:anywhere;line-height:1.25}
+.focus-summary .fs-stat em{display:block;color:#9fd8f2;font-size:11px;font-style:normal;line-height:1.35;margin-top:2px}
+.focus-summary .fs-discovery{margin-top:11px}
+.focus-summary .fs-disc-main{display:block;width:100%;min-height:52px;text-align:left;cursor:pointer;
+  padding:11px 13px;border-radius:16px;color:#fef9c3;
+  background:linear-gradient(145deg,rgba(113,63,18,.55),rgba(30,27,75,.62));
+  border:1.5px solid rgba(253,224,71,.52);box-shadow:0 0 18px rgba(253,224,71,.14)}
+.focus-summary .fs-disc-main:active{transform:scale(.99)}
+.focus-summary .fs-disc-k{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:#fde047;font-weight:900;margin-bottom:3px}
+.focus-summary .fs-disc-text{display:block;font-size:14.5px;line-height:1.5;font-weight:650}
+.focus-summary .fs-disc-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.focus-summary .fs-disc-btn{flex:1 1 140px;min-height:46px;padding:9px 12px;border-radius:999px;cursor:pointer;
+  font-weight:900;color:#bae6fd;background:rgba(8,47,73,.88);border:1.5px solid rgba(103,232,249,.52)}
+.focus-summary .fs-sub{margin:13px 0 6px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:#a5f3fc;font-weight:900}
+.focus-summary .fs-timeline{list-style:none;margin:0;padding:0 0 0 2px}
+.focus-summary .fs-timeline li{display:flex;gap:10px;align-items:baseline;padding:5px 0 5px 12px;
+  border-left:2px solid rgba(103,232,249,.42);color:#e0f2fe;font-size:14px;line-height:1.45}
+.focus-summary .fs-timeline .fs-yr{flex:0 0 42px;color:#67e8f9;font-weight:900}
+.focus-summary .fs-timeline em{color:#9fd8f2;font-style:normal;font-size:12.5px}
+.focus-summary .fs-places{margin-top:11px;color:#bae6fd;font-size:13.5px;line-height:1.55;
+  background:rgba(3,17,36,.5);border:1px solid rgba(103,232,249,.3);border-radius:14px;padding:9px 11px}
+.focus-summary .fs-missing{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:11px;
+  color:#fef3c7;font-size:13.5px;line-height:1.5}
+.focus-summary .fs-missing span{flex:1 1 190px}
+.focus-summary .fs-missing button{min-height:46px;padding:9px 14px;border-radius:999px;cursor:pointer;
+  font-weight:900;color:#ccfbf1;background:rgba(6,78,59,.85);border:1.5px solid rgba(94,234,212,.62)}
+body.kids-mode .focus-summary .fs-missing{display:none}
+body.kids-mode .focus-summary .fs-sketch{font-size:17px}
+@media(max-width:380px){.focus-summary .fs-stats{grid-template-columns:repeat(2,1fr)}}
+@media print{.focus-summary{background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb!important}
+  .focus-summary .fs-disc-row,.focus-summary .fs-missing button{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -5195,6 +5242,248 @@ tabRendered.tree = true;
     </section>`;
   }
   window.__profileSummaryHtml = profileSummaryHtml;
+
+  // ---------- Focus card "At a glance": life sketch, counts, timeline
+  // highlights, places, rotating discoveries, friendly completion hints.
+  // Patterns adapted generically from leading genealogy profile UX
+  // (life-sketch/about summary, facts timeline with age, memories counts,
+  // relationship/origin context, research hints) — all copy and code here
+  // are original and every fact is derived from recorded tree data only.
+  function ancestorList(p) {
+    const seen = new Map(); const queue = bioParents(p).map(x => x.person_id);
+    while (queue.length) {
+      const id = queue.shift();
+      if (seen.has(id) || !byId.has(id)) continue;
+      const person = byId.get(id); seen.set(id, person);
+      bioParents(person).forEach(par => queue.push(par.person_id));
+    }
+    return [...seen.values()];
+  }
+  function discoveriesFor(p, anc, desc, kids, sibs) {
+    const out = [];
+    const first = firstName(p);
+    if (anc.farthest && anc.farthest.id !== p.id && anc.farDepth >= 2) out.push({
+      icon: "🧭", pid: anc.farthest.id,
+      text: first + "’s trail runs " + anc.farDepth + " generations back to " +
+        anc.farthest.names.display + (yearOf(anc.farthest.birth) ? " (b. " + yearOf(anc.farthest.birth) + ")" : "") + " — tap to meet them."
+    });
+    if (anc.countries.length > 1) out.push({
+      icon: "🌍",
+      text: "Ancestors in this line were born in " + anc.countries.join(", ") + "."
+    });
+    const ancs = ancestorList(p);
+    let longest = null, biggest = null;
+    ancs.forEach(a => {
+      const b = +yearOf(a.birth), d = +yearOf(a.death);
+      if (!a.living && b && d && d > b && d - b <= 115 && (!longest || d - b > longest.years))
+        longest = { person: a, years: d - b };
+      const k = kidsOf(a).length;
+      if (k >= 6 && (!biggest || k > biggest.kids)) biggest = { person: a, kids: k };
+    });
+    if (longest) out.push({
+      icon: "🎂", pid: longest.person.id,
+      text: "Longest-lived traced ancestor: " + longest.person.names.display +
+        ", about " + longest.years + " years — tap to meet them."
+    });
+    if (biggest) out.push({
+      icon: "👨‍👩‍👧‍👦", pid: biggest.person.id,
+      text: biggest.person.names.display + " has " + biggest.kids +
+        " recorded children — the biggest family in " + first + "’s traced line."
+    });
+    const surname = (p.names.surname || "").trim();
+    if (surname) {
+      const n = D.persons.filter(q => (q.names.surname || "").toLowerCase() === surname.toLowerCase()).length;
+      if (n > 3) out.push({ icon: "🔤", text: n.toLocaleString() + " people in this tree share the surname " + surname + "." });
+    }
+    const by = +yearOf(p.birth);
+    if (by) {
+      const same = D.persons.filter(q => q.id !== p.id && +yearOf(q.birth) === by).length;
+      if (same) out.push({ icon: "📅", text: same + " other " + (same === 1 ? "person" : "people") +
+        " in the tree " + (same === 1 ? "was" : "were") + " also born in " + by + "." });
+    }
+    if ((p.audio_ids || []).length) out.push({
+      icon: "🎙", action: "story",
+      text: "You can hear " + p.audio_ids.length + " real voice recording" +
+        (p.audio_ids.length > 1 ? "s" : "") + " connected to " + first + " — tap to listen."
+    });
+    if ((p.photo_ids || []).length >= 3) out.push({
+      icon: "🖼", action: "story",
+      text: p.photo_ids.length + " photos/records are linked to " + first + " — tap to look through them."
+    });
+    if (desc >= 10) out.push({
+      icon: "🌳",
+      text: desc.toLocaleString() + " recorded descendants branch out from " + first + " in this tree."
+    });
+    if (kids.length + sibs.length >= 6) out.push({
+      icon: "💛",
+      text: first + " sits in a big recorded family — " + kids.length + " children and " +
+        sibs.length + " siblings linked here."
+    });
+    if ((p.names.nicknames || []).length) out.push({
+      icon: "💬", text: "Family knew " + first + " as “" + p.names.nicknames.join("”, “") + ".”"
+    });
+    if (p.is_brick_wall) out.push({
+      icon: "🧱", text: first + " is a brick-wall ancestor — the trail before them is still being chased."
+    });
+    if (!out.length) out.push({
+      icon: "✨", text: "Every photo, story, or record added for " + first + " will grow this card automatically."
+    });
+    return out;
+  }
+  function focusTimeline(p, kids) {
+    const evs = [];
+    const by = +yearOf(p.birth);
+    if (by) evs.push({ yr: by, icon: "🌱", text: "Born" + (birthPlace(p) ? " in " + birthPlace(p) : "") });
+    (p.spouses || []).forEach(s => {
+      const sp = byId.get(s.person_id); if (!sp) return;
+      const my = s.marriage_date && s.marriage_date.year;
+      if (my) evs.push({ yr: +my, icon: "💍", text: "Married " + sp.names.display +
+        (s.marriage_place ? " in " + s.marriage_place : "") });
+      const dy = +yearOf(sp.death);
+      if (!sp.living && dy) evs.push({ yr: dy, icon: "🕊", text: sp.names.display + " died" +
+        (deathPlace(sp) ? " in " + deathPlace(sp) : "") });
+    });
+    kids.forEach(k => {
+      const ky = +yearOf(k.birth);
+      if (ky) evs.push({ yr: ky, icon: "👶", text: firstName(k) + " born" });
+    });
+    (p.timeline_idxs || []).forEach(i => {
+      const t = D.timeline[i];
+      if (t && t.year) evs.push({ yr: +t.year, icon: "⭐", text: t.title });
+    });
+    (p.place_idxs || []).map(i => D.places[i]).filter(Boolean).forEach(m => {
+      if (m.year && m.event && !/birth|death|marriage/i.test(m.event))
+        evs.push({ yr: +m.year, icon: "📍", text: m.event + " — " + m.place });
+    });
+    const dy = +yearOf(p.death);
+    if (!p.living && dy) evs.push({ yr: dy, icon: "🕊", text: "Died" +
+      (deathPlace(p) ? " in " + deathPlace(p) : "") });
+    const seen = new Set();
+    const uniq = evs.filter(e => {
+      const k = e.yr + "|" + e.text;
+      if (seen.has(k) || !e.yr) return false; seen.add(k); return true;
+    }).sort((a, b) => a.yr - b.yr);
+    let picked = uniq;
+    if (uniq.length > 4) picked = [uniq[0], uniq[1], uniq[uniq.length - 2], uniq[uniq.length - 1]];
+    return picked.map(e => {
+      const age = by && e.yr > by && e.yr - by <= 115 ? " · age ~" + (e.yr - by) : "";
+      return `<li><span class="fs-yr">${e.yr}</span><span>${e.icon} ${esc(e.text)}<em>${esc(age)}</em></span></li>`;
+    }).join("");
+  }
+  function focusSummaryHtml(p) {
+    const parents = parentsOf(p).map(x => ({ ...x, person: byId.get(x.person_id) })).filter(x => x.person);
+    const spouses = spousesOf(p).map(id => byId.get(id)).filter(Boolean);
+    const kids = kidsOf(p).map(id => byId.get(id)).filter(Boolean);
+    const sibs = siblingsOf(p).filter(id => id !== p.id);
+    const anc = ancestorInfo(p);
+    const desc = descendantCount(p.id);
+    const memories = (p.photo_ids || []).length + (p.audio_ids || []).length + (p.story_ids || []).length;
+    const highlight = storyHighlight(p);
+    const sketchBits = [];
+    sketchBits.push(firstName(p) + " is part of the " + lineStyle(p).name + " line" +
+      (parents.length ? ", child of " + parents.map(x => x.person.names.display).join(" and ") +
+        (parents.some(x => x.evidence_tier === "claim") ? " (tree claim)" : "") : "") +
+      (spouses.length ? ", partner of " + spouses.map(x => x.names.display).join(", ") : "") +
+      (kids.length ? ", parent of " + kids.length : "") + ".");
+    if (highlight) {
+      let hl = highlight.text;
+      const again = hl.indexOf(firstName(p), 10);
+      if (again > 0 && again < 90) hl = hl.slice(again);
+      sketchBits.push(hl.length > 240 ? hl.slice(0, 239).trim() + "…" : hl);
+    }
+    else if (anc.countries.length) sketchBits.push("Traced roots reach " + anc.countries.join(", ") + ".");
+    const places = [...new Set([
+      birthPlace(p),
+      ...(p.spouses || []).map(s => s.marriage_place || ""),
+      ...(p.place_idxs || []).map(i => D.places[i]).filter(Boolean)
+        .sort((a, b) => (a.year || 0) - (b.year || 0)).map(x => x.place),
+      deathPlace(p)
+    ].filter(Boolean))];
+    const missing = [];
+    if (!p.portrait) missing.push("a photo");
+    if (!birthPlace(p)) missing.push("birthplace");
+    if (!parents.length) missing.push("parents");
+    else if (parents.some(x => x.evidence_tier === "claim")) missing.push("confirming records for the parent links");
+    if (!(p.story_ids || []).length) missing.push("a written story");
+    if (p.living && !(p.audio_ids || []).length) missing.push("their own voice");
+    const discoveries = discoveriesFor(p, anc, desc, kids, sibs);
+    const daySeed = Math.floor(Date.now() / 86400000) +
+      [...p.id].reduce((s, c) => s + c.charCodeAt(0), 0);
+    const startIdx = discoveries.length ? daySeed % discoveries.length : 0;
+    const d0 = discoveries[startIdx];
+    const stat = (n, label, sub) => `<div class="fs-stat"><b>${esc(String(n))}</b><span>${esc(label)}</span><em>${esc(sub)}</em></div>`;
+    return `<section class="focus-summary" aria-label="At a glance: ${esc(p.names.display)}">
+      <div class="fs-k">✨ At a glance</div>
+      <p class="fs-sketch">${esc(sketchBits.join(" "))}</p>
+      <div class="fs-stats">
+        ${stat(anc.count.toLocaleString(), "ancestors", anc.farDepth ? anc.farDepth + " generations" : "traced so far")}
+        ${stat(desc.toLocaleString(), "descendants", "recorded below")}
+        ${stat(kids.length + " + " + sibs.length, "kids + siblings", spouses.length ? "partner linked" : "family linked")}
+        ${stat(memories, "memories", (p.photo_ids || []).length + " photos · " + (p.audio_ids || []).length + " voices · " + (p.story_ids || []).length + " stor" + ((p.story_ids || []).length === 1 ? "y" : "ies"))}
+      </div>
+      <div class="fs-discovery">
+        <button type="button" class="fs-disc-main" data-disc-idx="${startIdx}"
+          ${d0.pid ? `data-disc-pid="${esc(d0.pid)}"` : ""} ${d0.action ? `data-disc-action="${esc(d0.action)}"` : ""}
+          aria-label="Discovery: ${esc(d0.text)}">
+          <span class="fs-disc-k">Did you know?</span>
+          <span class="fs-disc-text">${d0.icon} ${esc(d0.text)}</span>
+        </button>
+        <div class="fs-disc-row">
+          <button type="button" class="fs-disc-btn" data-disc-next>↻ Another discovery</button>
+          <button type="button" class="fs-disc-btn" data-surprise>🎲 Surprise relative</button>
+        </div>
+      </div>
+      ${focusTimeline(p, kids) ? `<div class="fs-sub">Life highlights</div><ol class="fs-timeline">${focusTimeline(p, kids)}</ol>` : ""}
+      ${places.length ? `<div class="fs-places" aria-label="Places in this life">📍 ${places.slice(0, 5).map(esc).join(" → ")}${places.length > 5 ? " → …" : ""}</div>` : ""}
+      ${missing.length ? `<div class="fs-missing"><span>💡 Help complete ${esc(firstName(p))}’s card — still wanted: ${esc(missing.slice(0, 2).join(" and "))}.</span>
+        <button type="button" data-add-memory>🎙 Add a memory</button></div>` : ""}
+    </section>`;
+  }
+  window.__focusSummaryHtml = focusSummaryHtml;
+  const _renderFocusS = renderFocus;
+  renderFocus = function (anim) {
+    _renderFocusS(anim);
+    const p = byId.get(focusId); const card = $("center-card");
+    if (!p || !card || card.querySelector(".focus-summary")) return;
+    let html;
+    try { html = focusSummaryHtml(p); }
+    catch (e) { window.__focusSummaryError = String(e && e.stack || e); return; }
+    const wrap = document.createElement("div");
+    wrap.innerHTML = html;
+    const panel = wrap.firstElementChild;
+    const actions = card.querySelector(".center-actions");
+    if (actions) card.insertBefore(panel, actions); else card.appendChild(panel);
+    const discoveries = discoveriesFor(p, ancestorInfo(p), descendantCount(p.id),
+      kidsOf(p).map(id => byId.get(id)).filter(Boolean), siblingsOf(p).filter(id => id !== p.id));
+    const main = panel.querySelector(".fs-disc-main");
+    const showDisc = idx => {
+      const d = discoveries[((idx % discoveries.length) + discoveries.length) % discoveries.length];
+      main.dataset.discIdx = String(((idx % discoveries.length) + discoveries.length) % discoveries.length);
+      if (d.pid) main.dataset.discPid = d.pid; else delete main.dataset.discPid;
+      if (d.action) main.dataset.discAction = d.action; else delete main.dataset.discAction;
+      main.setAttribute("aria-label", "Discovery: " + d.text);
+      main.querySelector(".fs-disc-text").textContent = d.icon + " " + d.text;
+    };
+    if (main) main.onclick = () => {
+      if (main.dataset.discPid) setFocus(main.dataset.discPid);
+      else if (main.dataset.discAction) openPersonSheet(p.id, main.dataset.discAction);
+      else showDisc(+main.dataset.discIdx + 1);
+    };
+    const next = panel.querySelector("[data-disc-next]");
+    if (next && main) next.onclick = () => showDisc(+main.dataset.discIdx + 1);
+    const surprise = panel.querySelector("[data-surprise]");
+    if (surprise) surprise.onclick = () => {
+      const pool = D.persons.filter(q => q.id !== p.id &&
+        ((q.story_ids || []).length || (q.photo_ids || []).length || (q.audio_ids || []).length));
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      toast("🎲 Meet " + pick.names.display);
+      setFocus(pick.id);
+    };
+    const addMem = panel.querySelector("[data-add-memory]");
+    if (addMem) addMem.onclick = () => openLeaveVoice(p.id);
+  };
+  renderFocus();
   const _renderSheetBodyP = renderSheetBody;
   renderSheetBody = function () {
     _renderSheetBodyP();
