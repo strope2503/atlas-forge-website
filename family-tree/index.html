@@ -187,6 +187,7 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
   border-radius:17px;padding:12px 9px 10px;text-align:center;cursor:pointer;
   box-shadow:0 3px 11px rgba(23,50,70,.08);font-family:inherit}
 .river-card:hover{border-color:#b8862f}
+.river-card.viewer-root{outline:3px solid #22d3ee;outline-offset:2px;box-shadow:0 0 24px rgba(34,211,238,.55)}
 .river-card .av{margin:0 auto 7px;width:76px;height:76px;flex-basis:76px;font-size:24px;border-width:2.5px}
 .river-card b{display:block;font-size:14px;line-height:1.25;min-height:35px;color:var(--text)}
 .river-card span{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
@@ -1005,16 +1006,6 @@ body.kids-mode .kids-banner{display:block}
 .lawrence-banner .lb-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .lawrence-banner .lb-actions button{min-height:44px;padding:9px 15px;border-radius:999px;font-weight:800;cursor:pointer}
 
-/* Lawrence deep link card in Share preview */
-.lawrence-share-card{
-  margin-top:14px;padding:13px 14px;border-radius:16px;
-  background:rgba(3,17,36,.68);border:1px solid rgba(103,232,249,.52);
-  box-shadow:inset 0 1px 0 rgba(224,242,254,.14)}
-.lawrence-share-card .lsc-top{display:flex;align-items:center;gap:10px}
-.lawrence-share-card .av{width:46px;height:46px;flex:0 0 46px;border:2px solid #67e8f9}
-.lawrence-share-card b{display:block;font-size:15.5px;color:#fff}
-.lawrence-share-card span{display:block;font-size:12.5px;color:#bae6fd;line-height:1.4}
-
 /* Guided 60-second tour overlay */
 .tour60-overlay{
   position:fixed;left:0;right:0;bottom:calc(var(--tab-h,64px) + env(safe-area-inset-bottom) + 10px);
@@ -1099,11 +1090,7 @@ body.kids-mode .kids-banner{display:block}
   .cinematic-hero,.lawrence-banner,.tour60-overlay,.sparkle-layer{display:none!important}
 }
 
-/* Ann personal card/banner + Leave your voice */
-.ann-share-card{margin-top:12px;padding:13px;border-radius:18px;background:rgba(3,17,36,.58);
-  border:1px solid rgba(251,191,36,.5);box-shadow:0 0 20px rgba(251,191,36,.14)}
-.ann-share-card code{display:block;overflow-wrap:anywhere;background:rgba(2,10,24,.62);
-  border:1px solid rgba(251,191,36,.35);border-radius:12px;padding:10px;margin-top:10px;color:#fde68a;font-size:12.5px}
+/* Ann personalized banner + Leave your voice */
 .ann-banner{margin:12px 0;padding:15px;border-radius:20px;color:#fff;
   background:radial-gradient(420px 220px at 8% 0%,rgba(251,191,36,.30),transparent 62%),
     linear-gradient(150deg,rgba(146,64,14,.72),rgba(30,27,75,.78));
@@ -1244,8 +1231,8 @@ body.kids-mode .kids-banner{display:block}
       <h2 style="color:var(--gold2);font-family:Georgia,serif">The Ancestor Fan</h2>
       <p class="subtxt">Every traced generation around one person — all of them, no cap. Pinch or drag to zoom: faces and names appear as you go deeper. Tap any face for their story.</p>
       <div class="art-controls">
-        <button data-artroot="justin" class="on">Justin</button>
-        <button data-artroot="kristy">Kristy</button>
+        <button data-artroot="viewer" class="on">Justin</button>
+        <button data-artroot="other">Kristy</button>
         <button data-artroot="focus">Focused person</button>
         <select id="art-color" aria-label="Colour by"><option value="line">Colour: family line</option><option value="tier">Colour: evidence</option><option value="media">Colour: photo / story</option></select>
         <span class="zoom-btns">
@@ -1271,7 +1258,7 @@ body.kids-mode .kids-banner{display:block}
     </div></div>
     <div id="river-pane" style="display:none"><div class="river-wrap" id="river-wrap" data-zoom="1">
       <div class="river-head"><h2 style="color:var(--gold2);font-family:Georgia,serif">River of Generations</h2>
-      <p class="subtxt">All <b>2008 people</b> flowing generation by generation — branch ribbons carry each family line downstream. Faces first; tap anyone for a story preview.</p>
+      <p class="subtxt" id="river-subtitle">All <b>2008 people</b> flowing generation by generation — branch ribbons carry each family line downstream. Faces first; tap anyone for a story preview.</p>
       <div class="chips" id="river-chips">
         <button class="chip on" data-river="">Everyone</button>
         <button class="chip" data-river="justin">Justin's side</button>
@@ -1296,7 +1283,7 @@ body.kids-mode .kids-banner{display:block}
     </div></div>
     <div id="everyone-pane" style="display:none"><div class="art-wrap">
       <h2 style="color:var(--gold2);font-family:Georgia,serif">The Everyone Tree</h2>
-      <p class="subtxt">All <b>2008 people</b> around Justin &amp; Kristy. Start wide — everyone is a dot — then pinch into a branch and dots become faces and names. Tap any dot for their story. The outer dashed ring is not yet linked in.</p>
+      <p class="subtxt" id="ev-subtitle">All <b>2008 people</b> around Justin &amp; Kristy. Start wide — everyone is a dot — then pinch into a branch and dots become faces and names. Tap any dot for their story. The outer dashed ring is not yet linked in.</p>
       <div class="art-controls">
         <span class="chips" id="everyone-chips" style="margin:0">
           <button class="chip on" data-ev="">Everyone</button>
@@ -1807,6 +1794,90 @@ function relHeadHtml(pid) {
 // =========================================================================
 let focusId = D.meta.root_left;
 let focusTrail = [focusId];
+// The selected "I am" person roots every Tree view. With no viewer selected,
+// the historical Justin + Kristy pair remains the default root.
+let treeRootViewerId = null;
+let riverRootScrollPending = false;
+const firstNameOf = p => ((p && (p.names.given || p.names.display)) || "").trim().split(/\s+/)[0] || "";
+function treeRootIds() {
+  return treeRootViewerId && byId.has(treeRootViewerId)
+    ? [treeRootViewerId]
+    : [D.meta.root_left, D.meta.root_right];
+}
+function syncTreeRootControls() {
+  const roots = treeRootIds();
+  const rootP = byId.get(roots[0]);
+  const otherP = roots[1] ? byId.get(roots[1]) : null;
+  const viewerP = treeRootViewerId ? byId.get(treeRootViewerId) : null;
+  const rootLabel = viewerP ? firstNameOf(rootP) + " (you)" : "Justin";
+  const fhRoot = $("fh-justin"), fhOther = $("fh-kristy");
+  if (fhRoot) {
+    fhRoot.textContent = rootLabel;
+    fhRoot.setAttribute("aria-label", "Root the tree at " + rootP.names.display);
+    fhRoot.classList.toggle("on", focusId === roots[0]);
+  }
+  if (fhOther) {
+    fhOther.style.display = otherP ? "" : "none";
+    if (otherP) {
+      fhOther.textContent = firstNameOf(otherP);
+      fhOther.setAttribute("aria-label", "Root the tree at " + otherP.names.display);
+      fhOther.classList.toggle("on", focusId === roots[1]);
+    }
+  }
+  document.querySelectorAll("[data-artroot]").forEach(b => {
+    if (b.dataset.artroot === "viewer") b.textContent = rootLabel;
+    if (b.dataset.artroot === "other") {
+      b.style.display = otherP ? "" : "none";
+      if (otherP) b.textContent = firstNameOf(otherP);
+    }
+    b.classList.toggle("on", b.dataset.artroot === artRootMode);
+  });
+  // Justin/Kristy side filters are admin-ish shortcuts for the default pair;
+  // in another viewer's tree (e.g. Ann) they disappear and cannot stay active.
+  const showSides = !viewerP || viewerP.id === D.meta.root_left || viewerP.id === D.meta.root_right;
+  document.querySelectorAll('[data-river="justin"],[data-river="kristy"],[data-ev="justin"],[data-ev="kristy"]')
+    .forEach(b => { b.style.display = showSides ? "" : "none"; });
+  if (!showSides) {
+    if (riverFilter === "justin" || riverFilter === "kristy") {
+      riverFilter = "";
+      document.querySelectorAll("#river-chips .chip").forEach(x => x.classList.toggle("on", !x.dataset.river));
+    }
+    if (evFilter === "justin" || evFilter === "kristy") {
+      evFilter = "";
+      document.querySelectorAll("#everyone-chips .chip").forEach(x => x.classList.toggle("on", !x.dataset.ev));
+    }
+  }
+  const topSub = $("top-sub");
+  if (topSub && !document.body.classList.contains("kids-mode")) {
+    topSub.textContent = viewerP
+      ? "Framed around " + firstNameOf(viewerP) + " · everyone connects to you"
+      : "Justin + Kristy · Mason, Cole & Logan";
+  }
+  const rootNames = viewerP ? rootP.names.display : "Justin & Kristy";
+  const riverSub = $("river-subtitle");
+  if (riverSub) riverSub.innerHTML = `All <b>${D.persons.length.toLocaleString()} people</b> flowing generation by generation, rooted at <b>${esc(rootNames)}</b> — branch ribbons carry each family line downstream. Faces first; tap anyone for a story preview.`;
+  const evSub = $("ev-subtitle");
+  if (evSub) evSub.innerHTML = `All <b>${D.persons.length.toLocaleString()} people</b> around <b>${esc(rootNames)}</b>. Start wide — everyone is a dot — then pinch into a branch and dots become faces and names. Tap any dot for their story. The outer dashed ring is not yet linked in.`;
+}
+function rootTreeAtViewer() {
+  treeRootViewerId = viewerId && byId.has(viewerId) ? viewerId : null;
+  const roots = treeRootIds();
+  focusId = roots[0];
+  focusTrail = [focusId];
+  artRootMode = "viewer";
+  everyoneLayout = null;
+  everyoneLayoutKey = "";
+  _genMap = null;
+  _genMapKey = "";
+  riverRootScrollPending = !!treeRootViewerId;
+  artState.z = 1; artState.tx = 0; artState.ty = 0;
+  evState.z = 1; evState.tx = 0; evState.ty = 0;
+  syncTreeRootControls();
+  renderFocus();
+  if (vmode === "art") renderArt();
+  if (vmode === "river") renderRiver();
+  if (vmode === "everyone") renderEveryone();
+}
 
 const parentsOf = p => (p.parents || []).filter(x => byId.has(x.person_id) && x.relationship !== "ruled_down" && x.evidence_tier !== "ruled-down");
 const spousesOf = p => (p.spouses || []).map(x => x.person_id).filter(id => byId.has(id));
@@ -1864,8 +1935,7 @@ const unknownCard = role => `<div class="rel-card unknown"><span class="rel-role
 function renderFocus(anim) {
   const p = byId.get(focusId);
   if (!p) return;
-  $("fh-justin").classList.toggle("on", focusId === D.meta.root_left);
-  $("fh-kristy").classList.toggle("on", focusId === D.meta.root_right);
+  syncTreeRootControls();
   $("fh-back").style.display = focusTrail.length > 1 ? "" : "none";
   $("crumbs").innerHTML = focusTrail.map((id, i) =>
     (i ? `<span class="crumb-sep">&#8250;</span>` : "") +
@@ -1979,9 +2049,10 @@ function centerOnPerson(pid) {
   renderFocus("focus-anim");
   $("view-tree").scrollTop = 0;
 }
-const goHome = () => { focusId = D.meta.root_left; focusTrail = [focusId]; renderFocus("focus-anim"); $("view-tree").scrollTop = 0; };
+const goTreeRoot = (pid) => { if (!byId.has(pid)) return; focusId = pid; focusTrail = [focusId]; renderFocus("focus-anim"); $("view-tree").scrollTop = 0; };
+const goHome = () => goTreeRoot(treeRootIds()[0]);
 $("fh-justin").onclick = goHome;
-$("fh-kristy").onclick = () => { focusId = D.meta.root_right; focusTrail = [focusId]; renderFocus("focus-anim"); $("view-tree").scrollTop = 0; };
+$("fh-kristy").onclick = () => goTreeRoot(treeRootIds()[1]);
 $("fh-back").onclick = () => {
   if (focusTrail.length < 2) return;
   focusTrail.pop();
@@ -2733,10 +2804,7 @@ function setViewer(pid, opts = {}) {
     const qs = q.toString();
     history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : ""));
   } catch (e) { /* file:// */ }
-  renderFocus();
-  if (vmode==="art") renderArt();
-  if (vmode==="river") renderRiver();
-  if (vmode==="everyone") renderEveryone();
+  rootTreeAtViewer();
   if (previewPid && $("preview").classList.contains("open")) showPreview(previewPid);
   if (tabRendered.stories) renderStories();
   if (tabRendered.search) renderSearch();
@@ -2806,7 +2874,7 @@ function initViewer() {
 // 8c. VIEWS: Ancestor Fan (all generations) + River ribbons + Everyone Tree
 // Semantic zoom everywhere: overview is artwork, zoom reveals faces/names.
 // =========================================================================
-let vmode = "focus", artRootMode = "justin", riverFilter = "", evFilter = "", riverZoom = 1;
+let vmode = "focus", artRootMode = "viewer", riverFilter = "", evFilter = "", riverZoom = 1;
 const LINE_STYLE = {
   hindmand: {base:"#38bdf8", tint:"#082f49", name:"Hindmand"},
   helen:    {base:"#34d399", tint:"#052e22", name:"Stoural / Wirth"},
@@ -2835,9 +2903,9 @@ function setVmode(m) {
   $("river-pane").style.display = m === "river" ? "" : "none";
   $("everyone-pane").style.display = m === "everyone" ? "" : "none";
   if (m === "art") renderArt();
-  if (m === "river") renderRiver();
+  if (m === "river") { riverRootScrollPending = !!treeRootViewerId; renderRiver(); }
   if (m === "everyone") renderEveryone();
-  $("view-tree").scrollTop = 0;
+  if (m !== "river" || !treeRootViewerId) $("view-tree").scrollTop = 0;
 }
 document.querySelectorAll("[data-vmode]").forEach(b => b.onclick = () => setVmode(b.dataset.vmode));
 
@@ -3001,7 +3069,7 @@ function buildFanLayout(rootId) {
   return {nodes, links, maxGen, root, kind: "fan",
           ringRadii: Array.from({length: maxGen}, (_, i) => radiusFor(i + 1))};
 }
-function buildEveryoneLayout() {
+function buildEveryoneLayout(rootIds = treeRootIds()) {
   const adj = new Map(D.persons.map(p => [p.id, new Set()]));
   const link = (a, b) => { if (adj.has(a) && adj.has(b)) { adj.get(a).add(b); adj.get(b).add(a); } };
   for (const p of D.persons) {
@@ -3009,7 +3077,8 @@ function buildEveryoneLayout() {
     for (const c of p.children || []) link(p.id, c);
     for (const s of p.spouses || []) link(p.id, s.person_id);
   }
-  const roots = [D.meta.root_left, D.meta.root_right];
+  const roots = [...new Set((rootIds || []).filter(id => byId.has(id)))];
+  if (!roots.length) roots.push(D.meta.root_left, D.meta.root_right);
   const parent = new Map(), depth = new Map(roots.map(r => [r, 0]));
   const order = [...roots];
   for (let i = 0; i < order.length; i++) {
@@ -3051,8 +3120,8 @@ function buildEveryoneLayout() {
   function place(pid, a0, a1) {
     const p = byId.get(pid), g = depth.get(pid);
     const angle = (a0 + a1) / 2, ringR = radiusFor(g);
-    // Justin/Kristy sit side by side at the centre, each facing their half.
-    const x = g === 0 ? 500 + (pid === roots[0] ? 37 : -37) : 500 + ringR * Math.cos(angle);
+    // A selected viewer sits exactly at the centre; the default pair sits side by side.
+    const x = g === 0 ? 500 + (roots.length === 1 ? 0 : (pid === roots[0] ? 37 : -37)) : 500 + ringR * Math.cos(angle);
     const y = g === 0 ? 500 : 500 + ringR * Math.sin(angle);
     const node = {pid, p, gen: g, angle, x, y, ringR, r: sizeFor(g, p), sector: a1 - a0,
                   fixed: g === 0};
@@ -3067,9 +3136,13 @@ function buildEveryoneLayout() {
       cur += span;
     }
   }
-  // Justin half (right) / Kristy half (left)
-  place(roots[0], -Math.PI / 2, Math.PI / 2);
-  place(roots[1], Math.PI / 2, Math.PI * 1.5);
+  if (roots.length === 1) {
+    place(roots[0], -Math.PI / 2, Math.PI * 1.5);
+  } else {
+    // Justin half (right) / Kristy half (left)
+    place(roots[0], -Math.PI / 2, Math.PI / 2);
+    place(roots[1], Math.PI / 2, Math.PI * 1.5);
+  }
   // Unlinked outer ring
   const unlinked = D.persons.filter(p => !depth.has(p.id));
   unlinked.forEach((p, i) => {
@@ -3121,7 +3194,7 @@ function buildEveryoneLayout() {
     }
     if (!movedAny) break;
   }
-  return {nodes, links, maxGen: maxDepth + 1, root: byId.get(roots[0]), kind: "everyone",
+  return {nodes, links, maxGen: maxDepth + 1, root: byId.get(roots[0]), roots, kind: "everyone",
           unlinked: unlinked.length,
           ringRadii: Array.from({length: maxDepth + 1}, (_, i) => radiusFor(i + 1))};
 }
@@ -3413,8 +3486,9 @@ function legendHtml(mode) {
 }
 // ---------- Ancestor Fan ----------
 const artState = radialState("art", "art-svg"); artState.badgeId = "art-badge";
-function artRootId() { return artRootMode === "kristy" ? D.meta.root_right : artRootMode === "focus" ? focusId : D.meta.root_left; }
+function artRootId() { const roots = treeRootIds(); return artRootMode === "other" ? (roots[1] || focusId) : artRootMode === "focus" ? focusId : roots[0]; }
 function renderArt() {
+  syncTreeRootControls();
   faceStats();
   const layout = buildFanLayout(artRootId());
   const mode = $("art-color").value;
@@ -3524,16 +3598,23 @@ $("art-poster-png").onclick = async () => {
 };
 // ---------- Everyone Tree ----------
 const evState = radialState("ev", "ev-svg"); evState.badgeId = "ev-badge";
-let everyoneLayout = null;
+let everyoneLayout = null, everyoneLayoutKey = "";
 function renderEveryone() {
-  if (!everyoneLayout) everyoneLayout = buildEveryoneLayout();
+  syncTreeRootControls();
+  const rootKey = treeRootIds().join("|");
+  if (!everyoneLayout || everyoneLayoutKey !== rootKey) {
+    everyoneLayout = buildEveryoneLayout(treeRootIds());
+    everyoneLayoutKey = rootKey;
+    evState.z = 1; evState.tx = 0; evState.ty = 0;
+  }
   const dim = !evFilter ? null : p =>
     evFilter === "justin" ? sideOf(p) !== "kristy" :
     evFilter === "kristy" ? sideOf(p) !== "justin" :
     evFilter === "photo" ? !!p.portrait :
     evFilter === "living" ? p.living : true;
   renderRadial(evState, everyoneLayout, "line", dim);
-  $("ev-title").textContent = `${everyoneLayout.nodes.length.toLocaleString()} people · close family in the middle, distant kin toward the edge · ${everyoneLayout.unlinked} not yet linked (outer ring)`;
+  const evRootNames = treeRootViewerId ? byId.get(treeRootViewerId).names.display : "Justin & Kristy";
+  $("ev-title").textContent = `${everyoneLayout.nodes.length.toLocaleString()} people · rooted at ${evRootNames} · close family in the middle, distant kin toward the edge · ${everyoneLayout.unlinked} not yet linked (outer ring)`;
   $("ev-legend").innerHTML = legendHtml("line");
 }
 document.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => {
@@ -3547,8 +3628,9 @@ $("ev-zoom-reset").onclick = () => { const t = radialCentered(1); animateRadial(
 $("ev-close").onclick = () => { const t = radialCentered(3.6); animateRadial(evState, t.z, t.tx, t.ty); };
 $("ev-branches").onclick = () => { const t = radialCentered(2); animateRadial(evState, t.z, t.tx, t.ty); };
 // ---------- River of Generations ----------
-function generationMap() {
-  const gen = new Map([[D.meta.root_left, 0], [D.meta.root_right, 0]]);
+function generationMap(rootIds = treeRootIds()) {
+  const roots = [...new Set((rootIds || []).filter(id => byId.has(id)))];
+  const gen = new Map((roots.length ? roots : [D.meta.root_left, D.meta.root_right]).map(id => [id, 0]));
   for (let pass = 0; pass < 40; pass++) {
     let changed = false;
     for (const p of D.persons) {
@@ -3565,7 +3647,7 @@ function generationMap() {
   }
   return gen;
 }
-let _genMap = null, riverFiltersReady = false;
+let _genMap = null, _genMapKey = "", riverFiltersReady = false;
 function initRiverFilters() {
   if (riverFiltersReady) return;
   riverFiltersReady = true;
@@ -3597,8 +3679,10 @@ function ribbonStrip(prevCounts, counts) {
   return `<svg class="ribbon-strip" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`;
 }
 function renderRiver() {
+  syncTreeRootControls();
   initRiverFilters();
-  if (!_genMap) _genMap = generationMap();
+  const genKey = treeRootIds().join("|");
+  if (!_genMap || _genMapKey !== genKey) { _genMap = generationMap(treeRootIds()); _genMapKey = genKey; }
   const fl = $("river-line").value, fe = $("river-era").value,
         fc = $("river-country").value, q = $("river-q").value.trim().toLowerCase();
   const people = D.persons.filter(p => {
@@ -3619,12 +3703,14 @@ function renderRiver() {
     if (!bands.has(g)) bands.set(g, []);
     bands.get(g).push(p);
   }
-  const label = g => g === 999 ? "Not yet linked" : g === 0 ? "Justin & Kristy's generation"
+  const riverRootNames = treeRootViewerId ? firstNameOf(byId.get(treeRootViewerId)) : "Justin & Kristy";
+  const label = g => g === 999 ? "Not yet linked" : g === 0 ? `${riverRootNames}'s generation`
     : g < 0 ? `${-g} generation${g === -1 ? "" : "s"} before` : `${g} generation${g === 1 ? "" : "s"} after`;
-  $("river-count").textContent = `${people.length} of ${D.persons.length} people · ${bands.size} generation bands · tap a face for their story`;
+  $("river-count").textContent = `${people.length} of ${D.persons.length} people · rooted at ${treeRootViewerId ? byId.get(treeRootViewerId).names.display : "Justin & Kristy"} · ${bands.size} generation bands · tap a face for their story`;
   let prevCounts = null;
   $("river-body").innerHTML = [...bands.keys()].sort((a, b) => a - b).map(g => {
     const rows = bands.get(g).sort((a, b) =>
+      (a.id === treeRootViewerId ? -1 : b.id === treeRootViewerId ? 1 : 0) ||
       (yearOf(a.birth) || "9999").localeCompare(yearOf(b.birth) || "9999") ||
       a.names.display.localeCompare(b.names.display));
     const counts = {};
@@ -3644,7 +3730,7 @@ function renderRiver() {
       <div class="river-row">` +
       rows.map(p => {
         const mig = migrationOf(p), country = countryOf(birthPlace(p));
-        return `<button class="river-card" style="border-top-color:${lineStyle(p).base}" data-riverpid="${esc(p.id)}">
+        return `<button class="river-card${p.id === treeRootViewerId ? " viewer-root" : ""}" style="border-top-color:${lineStyle(p).base}" data-riverpid="${esc(p.id)}" ${p.id === treeRootViewerId ? 'data-viewer-root="1" aria-label="You, ' + esc(p.names.display) + '"' : ""}>
           ${avatarHtml(p)}<b>${esc(p.names.display)}</b>
           <span>${esc(lifespan(p))}</span>
           <span class="place">${esc(birthPlace(p) || lineStyle(p).name)}</span>
@@ -3660,6 +3746,13 @@ function renderRiver() {
       if (window.matchMedia("(hover:hover)").matches) showPreview(el.dataset.riverpid);
     });
   });
+  if (riverRootScrollPending && treeRootViewerId) {
+    const rootCard = $("river-body").querySelector('[data-viewer-root="1"]');
+    if (rootCard) {
+      riverRootScrollPending = false;
+      requestAnimationFrame(() => rootCard.scrollIntoView({block: "center", inline: "center"}));
+    }
+  }
 }
 $("river-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
   riverFilter = b.dataset.river;
@@ -4403,7 +4496,7 @@ initSearchEverything();
 
 initFilters();
 initViewer();
-renderFocus();
+rootTreeAtViewer();
 tabRendered.tree = true;
 
 // =========================================================================
@@ -5241,19 +5334,21 @@ tabRendered.tree = true;
     };
   })();
 
-  // ---------- Share preview + person preview + Lawrence personal deep link ----------
+  // ---------- Share preview + person preview ----------
   const LAWRENCE_ID = "P_LAWRENCE_SEITZ";
-  const LAWRENCE_URL = "https://atlasforgetech.com/family-tree/?iam=P_LAWRENCE_SEITZ&person=P_LAWRENCE_SEITZ&tour=60";
   const ANN_ID = "P_ANN_KOEFOOT_SNYDER";
-  const ANN_URL = "https://atlasforgetech.com/family-tree/?iam=P_ANN_KOEFOOT_SNYDER&person=P_ANN_KOEFOOT_SNYDER&tour=ann";
   const _renderShare = renderShare;
   renderShare = function () {
     _renderShare();
     const panel = $("panel-share"); if (!panel || $("share-preview")) return;
+    if (viewerId === ANN_ID) {
+      const cardInput = $("card-person");
+      const ann = byId.get(ANN_ID);
+      if (cardInput && ann) cardInput.value = ann.names.display;
+    }
     const base = "https://atlasforgetech.com/family-tree/";
     const personal = viewerId ? base + "?iam=" + encodeURIComponent(viewerId) : base;
     const me = viewerId && byId.get(viewerId);
-    const lawrence = byId.get(LAWRENCE_ID);
     const preview = document.createElement("div");
     preview.className = "share-preview"; preview.id = "share-preview";
     preview.innerHTML = `<div class="sp-k">What family will see</div>
@@ -5266,29 +5361,6 @@ tabRendered.tree = true;
         <button class="mini-btn" id="share-preview-copy">${me ? "Copy my personal link" : "Copy family link"}</button>
         <a class="mini-btn ghost" href="${esc(personal)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Preview as recipient</a>
       </div>
-      <div class="lawrence-share-card" id="lawrence-share-card">
-        <div class="lsc-top">
-          ${lawrence ? avatarHtml(lawrence) : ""}
-          <div>
-            <b>Lawrence’s personal link</b>
-            <span>Opens framed as Lawrence, with his profile &amp; the 60-second guided tour ready.</span>
-          </div>
-        </div>
-        <code>${esc(LAWRENCE_URL)}</code>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="mini-btn" id="lawrence-share-copy" type="button">Copy Lawrence’s link</button>
-          <a class="mini-btn ghost" id="lawrence-share-open" href="${esc(LAWRENCE_URL)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Preview link</a>
-        </div>
-      </div>
-      <div class="ann-share-card" id="ann-share-card">
-        <b>Ann Snyder’s personal link — ready for tonight</b>
-        <span style="display:block;color:#fde68a;font-size:13px;line-height:1.45;margin-top:3px">Opens framed as Ann, with her profile, Casey &amp; GJ, Jerry, her story, and a guided Ann path.</span>
-        <code>${esc(ANN_URL)}</code>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="mini-btn" id="ann-share-copy" type="button">Copy Ann’s link</button>
-          <a class="mini-btn ghost" id="ann-share-open" href="${esc(ANN_URL)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Preview Ann path</a>
-        </div>
-      </div>
       <div class="leave-voice-card" id="leave-voice-share-card" style="margin-top:12px">
         <h3>🎙 Leave your voice / story</h3>
         <p>Record a memory or write one down. Nothing uploads or publishes automatically — it downloads/shares to Justin for review first.</p>
@@ -5297,8 +5369,6 @@ tabRendered.tree = true;
       <p style="margin-top:10px;font-size:12.5px">Unlisted link only — anyone who gets it can view and forward it. Living people show year and town only.</p>`;
     panel.querySelector(".qr-box").after(preview);
     $("share-preview-copy").onclick = () => copy(personal, me ? "Personal link copied" : "Family link copied");
-    $("lawrence-share-copy").onclick = () => copy(LAWRENCE_URL, "Lawrence’s personal link copied");
-    $("ann-share-copy").onclick = () => copy(ANN_URL, "Ann’s personal link copied");
     $("leave-voice-open-share").onclick = () => openLeaveVoice();
     // Live person-card preview before generating the PNG.
     const input = $("card-person");
@@ -5319,7 +5389,13 @@ tabRendered.tree = true;
       input.addEventListener("input", sync); sync();
     }
   };
-  if (exploreRendered.share) { exploreRendered.share = false; }
+  if (exploreRendered.share) {
+    // Boot deep links render Share before this wrapper exists; refresh it so
+    // the generic preview/leave-voice layer is present immediately.
+    exploreRendered.share = false;
+    const sharePanel = $("panel-share");
+    if (sharePanel && sharePanel.classList.contains("on")) renderShare();
+  }
 
   // ---------- Print book: cover, contents, paper-friendly ----------
   printBook = function () {
@@ -5430,8 +5506,8 @@ tabRendered.tree = true;
       action() { closeSheet(); switchTab("map"); }
     },
     {
-      title: "Share & personal deep links",
-      desc: "Send a family link, print a story book, or copy Lawrence’s personal welcome link right from here.",
+      title: "Share & leave a voice",
+      desc: "Send the family link, print a story book, or leave a voice/story for Justin to review before anything publishes.",
       action() { closeSheet(); goExplore("share"); }
     }
   ];
@@ -5451,9 +5527,9 @@ tabRendered.tree = true;
       action() { openStoryModal(storyById.has("ST46") ? "ST46" : (D.stories[0] && D.stories[0].id)); } },
     { title: "Your parents & ancestor fan",
       desc: "Dr Robert Koefoot and Vera Greene lead back through Koefoot, McComas, Greene, and Harrison lines — zoom the fan to reveal names.",
-      action() { closeSheet(); focusId = ANN_ID; focusTrail = [ANN_ID]; artRootMode = "focus"; switchTab("tree"); setVmode("art"); } },
-    { title: "Share Ann’s link or leave a voice",
-      desc: "Copy Ann’s personal link, print the story book, or leave a voice/story for Justin to review before anything publishes.",
+      action() { closeSheet(); focusId = ANN_ID; focusTrail = [ANN_ID]; artRootMode = "viewer"; switchTab("tree"); setVmode("art"); } },
+    { title: "Share or leave a voice",
+      desc: "Send the family link, print the story book, or leave a voice/story for Justin to review before anything publishes.",
       action() { closeSheet(); goExplore("share"); },
       extra: () => `<button class="mini-btn" id="tour-ann-voice" type="button">🎙 Leave your voice</button>` }
   ];
@@ -5547,6 +5623,7 @@ tabRendered.tree = true;
   (function cinematicHero() {
     const page = document.querySelector("#view-home .page");
     if (!page || $("cinematic-hero")) return;
+    if (viewerId === ANN_ID || initParam("tour") === "ann") return;
     const force = initParam("welcome") === "1" || initParam("tour") === "60";
     if (!force && store.get("ft-cinematic-seen")) return;
     const heroIds = ["P_JUSTIN_HINDMAND","P_KRISTINE_SEITZ","P_MASON_HINDMAND","P_COLE_HINDMAND","P_LOGAN_HINDMAND",
@@ -5629,8 +5706,12 @@ tabRendered.tree = true;
   const _setViewerP = setViewer;
   setViewer = function (pid, opts) {
     _setViewerP(pid, opts);
+    if (viewerId === ANN_ID) { const cin = $("cinematic-hero"); if (cin) cin.remove(); }
     renderLawrenceBanner();
     renderAnnBanner();
+    exploreRendered.share = false;
+    const sharePanel = $("panel-share");
+    if (sharePanel && sharePanel.classList.contains("on")) renderShare();
   };
 
 
