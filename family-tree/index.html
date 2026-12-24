@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#030914">
+<meta name="description" content="Hindmand &amp; Seitz family tree — faces, stories, voices, places and journeys across 2008 relatives. Tell it who you are and everyone connects to you.">
 <title>Hindmand &amp; Seitz Family Tree</title>
 <style>
 :root{
@@ -623,15 +624,92 @@ details summary{color:#bae6fd}
   .radial-stage text{fill:#16242f!important;stroke:#fff!important}
   .radial-node circle.face-ring{stroke:#fff!important}
 }
+
+/* ===== Usability wow layer (2026-12-24) ===== */
+#boot-splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(700px 420px at 50% 32%,#082f49 0%,#030914 68%);color:#eaf6ff;text-align:center;padding:24px;
+  transition:opacity .45s ease}
+#boot-splash.gone{opacity:0;pointer-events:none}
+#boot-splash .bs-ring{width:74px;height:74px;border-radius:50%;border:2px solid rgba(103,232,249,.25);border-top-color:#67e8f9;
+  box-shadow:0 0 34px rgba(34,211,238,.45),inset 0 0 22px rgba(34,211,238,.18);animation:bsSpin 1s linear infinite}
+#boot-splash b{font-size:21px;letter-spacing:-.01em;text-shadow:0 0 18px rgba(56,189,248,.65)}
+#boot-splash span{font-size:14px;color:#aec9de}
+@keyframes bsSpin{to{transform:rotate(360deg)}}
+.top-search{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--neon,#22d3ee);
+  background:rgba(8,47,73,.65);color:#a5f3fc;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 14px rgba(34,211,238,.35)}
+.top-search:active{transform:scale(.94)}
+.iam-btn.pulse{animation:iamPulse 1.6s ease-in-out infinite}
+@keyframes iamPulse{0%,100%{box-shadow:0 0 10px rgba(34,211,238,.35)}50%{box-shadow:0 0 26px rgba(34,211,238,.85)}}
+.welcome-card{border:1.5px solid var(--neon,#22d3ee);border-radius:20px;padding:16px;margin:14px 0 4px;
+  background:linear-gradient(160deg,rgba(8,47,73,.85),rgba(3,17,36,.92));
+  box-shadow:0 0 28px rgba(34,211,238,.32),inset 0 0 24px rgba(34,211,238,.07)}
+.welcome-card h3{font-size:20px;color:#ecfeff;margin-bottom:5px}
+.welcome-card p{font-size:14.5px;color:#c7e6f5;line-height:1.5}
+.welcome-picks{display:flex;gap:9px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.welcome-picks::-webkit-scrollbar{display:none}
+.welcome-pick{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(3,17,36,.55);
+  border:1.5px solid rgba(103,232,249,.5);border-radius:16px;padding:10px 12px;min-width:78px;min-height:44px;cursor:pointer;color:#eaf6ff;
+  font-weight:700;font-size:13.5px}
+.welcome-pick:active{border-color:#67e8f9;box-shadow:0 0 18px rgba(34,211,238,.55)}
+.welcome-pick .av{width:52px;height:52px;flex-basis:52px}
+.welcome-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.welcome-actions button{min-height:46px;padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer}
+.welcome-go{background:#0369a1;border:1.5px solid #67e8f9;color:#fff;box-shadow:0 0 18px rgba(34,211,238,.45)}
+.welcome-alt{background:transparent;border:1.5px solid rgba(103,232,249,.55);color:#a5f3fc}
+.welcome-skip{background:transparent;border:0;color:#8fb8cf;text-decoration:underline}
+.continue-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.continue-row::-webkit-scrollbar{display:none}
+.continue-card{flex:0 0 132px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+  background:rgba(5,24,48,.78);border:1.5px solid rgba(103,232,249,.45);border-radius:17px;padding:13px 9px;cursor:pointer;color:#eaf6ff;
+  box-shadow:0 0 16px rgba(34,211,238,.18);min-height:44px}
+.continue-card:active{border-color:#67e8f9;box-shadow:0 0 22px rgba(34,211,238,.5)}
+.continue-card b{font-size:13.5px;line-height:1.25}
+.continue-card span{font-size:11.5px;color:#9fd8f2;line-height:1.3}
+.empty-state{border:1.5px dashed rgba(103,232,249,.5);border-radius:18px;padding:20px 16px;text-align:center;margin:14px 0;
+  background:rgba(3,17,36,.55)}
+.empty-state .es-ico{font-size:30px;display:block;margin-bottom:8px}
+.empty-state b{color:#ecfeff;font-size:16.5px;display:block;margin-bottom:5px}
+.empty-state p{color:#aec9de;font-size:14px;line-height:1.55}
+.empty-state .chips{justify-content:center;margin-top:13px}
+.sr-hint{font-size:12.5px;color:#8fb8cf;margin-top:10px;text-align:center}
+mark{background:rgba(34,211,238,.4);color:#ecfeff;border-radius:3px;padding:0 1px}
+.share-person-btn{min-height:44px}
+.map-loading{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1.5px solid rgba(103,232,249,.5);
+  border-radius:15px;color:#c7e6f5;font-weight:700;font-size:14px;margin-bottom:10px;background:rgba(3,17,36,.6)}
+.map-loading i{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:2px solid rgba(103,232,249,.3);
+  border-top-color:#67e8f9;animation:bsSpin .9s linear infinite}
+/* Accessibility: visible focus, real touch targets */
+:focus-visible{outline:3px solid #67e8f9!important;outline-offset:2px;border-radius:6px}
+.chip,.crumb,.mini-btn,.subnav button,.sh-tabs button,.mode-toggle button{min-height:44px}
+.tabs button{min-height:52px}
+.field{min-height:50px;font-size:16px} /* 16px stops iOS focus zoom */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  #boot-splash .bs-ring,.map-loading i{animation:none;border-top-color:rgba(103,232,249,.6)}
+}
+@media print{#boot-splash,.welcome-card,.top-search{display:none!important}}
+button.ph-card{padding:0;text-align:left;font:inherit;color:inherit;width:100%}
+button.card{font:inherit;color:inherit}
+.share-person-btn{border-radius:999px;padding:9px 17px;font-weight:800}
+.toast{border-radius:18px;max-width:min(92vw,430px);line-height:1.4}
+.top-search svg{width:21px;height:21px;fill:none;stroke:#a5f3fc;stroke-width:2.4;stroke-linecap:round}
+
 </style>
-<link rel="stylesheet" href="assets/hatch-maps.css">
 </head>
 <body>
+<div id="boot-splash" role="status" aria-label="Loading the family tree">
+  <div class="bs-ring" aria-hidden="true"></div>
+  <b>Hindmand &amp; Seitz Family Tree</b>
+  <span>Gathering 2008 relatives, stories and voices…</span>
+</div>
+<noscript><div style="position:fixed;inset:0;z-index:300;background:#030914;color:#eaf6ff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:system-ui,sans-serif">This family tree needs JavaScript turned on to show the people, stories and voices.</div></noscript>
 <header class="topbar">
   <div class="brand">
     <b>Hindmand &amp; Seitz Family Tree</b>
     <span id="top-sub">Justin + Kristy &middot; Mason, Cole &amp; Logan</span>
   </div>
+  <button id="top-search" class="top-search" aria-label="Search everyone and everything"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
   <button id="iam-btn" class="iam-btn" aria-label="Choose who you are">I am&hellip;</button>
   <a class="top-link" href="research/index.html">Research</a>
 </header>
@@ -652,6 +730,8 @@ details summary{color:#bae6fd}
         </div>
         <button class="mini-btn ghost" id="home-random" style="margin:0">🎲 Random ancestor</button>
       </div>
+      <div id="welcome-wrap"></div>
+      <div id="continue-wrap"></div>
       <div class="sec-h"><h3>Explore</h3></div>
       <div class="explore-grid" id="explore-grid"></div>
       <div class="sec-h"><h3>Today in the family</h3><button data-go="explore:time">Time machine →</button></div>
@@ -790,7 +870,7 @@ details summary{color:#bae6fd}
     <div class="page">
       <h2>Family Stories</h2>
       <div class="subtxt" id="stories-sub">57 family stories across both sides of the tree.</div>
-      <input id="st-q" class="field" type="search" placeholder="Filter stories by name or place…">
+      <input id="st-q" class="field" type="search" aria-label="Filter stories" autocomplete="off" enterkeyhint="search" placeholder="Filter stories by name or place…">
       <div class="chips" id="st-chips">
         <button class="chip on" data-side="all">All (45)</button>
         <button class="chip" data-side="justin">Justin's Side (26)</button>
@@ -851,7 +931,7 @@ details summary{color:#bae6fd}
     <div class="page">
       <h2>Family Timeline</h2>
       <div class="subtxt" id="tl-sub">100 milestones from 1699 to 2015.</div>
-      <input id="tl-q" class="field" type="search" placeholder="Search timeline…">
+      <input id="tl-q" class="field" type="search" aria-label="Search timeline" autocomplete="off" enterkeyhint="search" placeholder="Search timeline…">
       <div class="filters-grid">
         <select id="tl-line" aria-label="Timeline line"><option value="">All lines</option></select>
         <select id="tl-tier" aria-label="Timeline tier">
@@ -881,7 +961,7 @@ details summary{color:#bae6fd}
     <div class="page">
       <h2>Search Tree</h2>
       <div class="subtxt" id="sr-sub">Search all 2008 people by name, surname, town, or year.</div>
-      <input id="sr-q" class="field" type="search" placeholder="e.g. Hindmand, Koefoot, Verdigre, 1902…">
+      <input id="sr-q" class="field" type="search" aria-label="Search people, stories, voices, photos and places" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="Name, town, year, or a word from a story…">
       <div class="chips" id="sr-chips">
         <button class="chip on" data-line="">All (2008)</button>
         <button class="chip" data-line="hindmand">Hindmand</button>
@@ -938,7 +1018,7 @@ details summary{color:#bae6fd}
     </div>
     <div class="sh-body">
       <div class="iam-quick" id="iam-quick"></div>
-      <input id="iam-q" class="field" type="search" placeholder="Search living family by name or town&hellip;">
+      <input id="iam-q" class="field" type="search" aria-label="Search living family by name or town" autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="Search living family by name or town&hellip;">
       <div id="iam-list"></div>
       <button id="iam-clear" class="iam-clear">Just browsing &mdash; no viewer</button>
       <button id="iam-share" class="iam-clear" style="display:none">Copy my personal link</button>
@@ -967,8 +1047,7 @@ details summary{color:#bae6fd}
 </div>
 
 <script src="data.js?v=d336bc6eeb85"></script>
-<script src="assets/hatch-maps.js"></script>
-<script src="assets/map_helpers.js"></script>
+<!-- Map runtime (1.3 MB) loads lazily on first Map visit — see ensureMapAssets(). -->
 <script>
 "use strict";
 const D = window.FAMILY_DATA;
@@ -1258,18 +1337,25 @@ const spousesOf = p => (p.spouses || []).map(x => x.person_id).filter(id => byId
 // only one direction; the union keeps Focus Mode from hiding known kids.
 // Candidate/ruled-down/unknown-relation grandchild links stay excluded.
 const CHILD_REL = new Set(["biological", "adopted", "step"]);
-const kidsOf = p => {
-  const ids = new Set(p.children || []);
-  for (const q of D.persons) {
-    if ((q.parents || []).some(x => x.person_id === p.id && CHILD_REL.has(x.relationship))) ids.add(q.id);
+// Precomputed child backlinks: Focus taps must not scan all 2,008 people.
+const childBacklinks = new Map();
+for (const q of D.persons) {
+  for (const x of (q.parents || [])) {
+    if (!CHILD_REL.has(x.relationship)) continue;
+    if (!childBacklinks.has(x.person_id)) childBacklinks.set(x.person_id, []);
+    childBacklinks.get(x.person_id).push(q.id);
   }
+}
+const kidsOf = p => {
+  const ids = new Set([...(p.children || []), ...(childBacklinks.get(p.id) || [])]);
   return [...ids].filter(id => byId.has(id));
 };
 function siblingsOf(p) {
   const parIds = new Set(parentsOf(p).map(x => x.person_id));
   if (!parIds.size) return [p.id];
-  const sibs = D.persons.filter(q =>
-    (q.parents || []).some(x => parIds.has(x.person_id))).map(q => q.id);
+  const sibSet = new Set([p.id]);
+  for (const parId of parIds) (childBacklinks.get(parId) || []).forEach(id => sibSet.add(id));
+  const sibs = [...sibSet];
   const yr = id => { const y = yearOf(byId.get(id).birth); return y ? +y : 9999; };
   const famOrder = new Map();
   for (const parId of parIds) (byId.get(parId).children || []).forEach((cid, i) => {
@@ -1623,8 +1709,12 @@ function renderStories() {
         + `</div></div></div></div>`;
     }
   }
-  $("stories-list").innerHTML = html || `<p class="subtxt">No stories match that filter.</p>`;
+  $("stories-list").innerHTML = html || `<div class="empty-state"><span class="es-ico" aria-hidden="true">📖</span><b>No stories match that</b><p>Try a surname, a town like Verdigre or Omaha, or clear the filter to browse all ${D.stories.length} stories.</p><div class="chips"><button class="chip on" id="st-clear">Show every story</button></div></div>`;
   $("stories-list").querySelectorAll("[data-sid]").forEach(el => el.onclick = () => openStoryModal(el.dataset.sid));
+  const stClear = $("st-clear");
+  if (stClear) stClear.onclick = () => { $("st-q").value = ""; stSide = "all";
+    $("st-chips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.side === "all"));
+    renderStories(); };
 }
 $("st-q").addEventListener("input", renderStories);
 $("st-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
@@ -1739,6 +1829,26 @@ function mapFallback(shown) {
     if (el.dataset.mpid) el.onclick = () => showPreview(el.dataset.mpid);
   });
 }
+let mapAssetsPromise = null;
+function ensureMapAssets() {
+  if (window.MapHelpers && window.HatchMaps) return Promise.resolve(true);
+  if (mapAssetsPromise) return mapAssetsPromise;
+  mapAssetsPromise = new Promise(resolve => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "assets/hatch-maps.css";
+    document.head.appendChild(css);
+    const load = src => new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.body.appendChild(s);
+    });
+    load("assets/hatch-maps.js")
+      .then(() => load("assets/map_helpers.js"))
+      .then(() => resolve(true))
+      .catch(() => { mapAssetsPromise = null; resolve(false); });
+  });
+  return mapAssetsPromise;
+}
 function renderMap() {
   const fl = $("m-line").value, fc = $("m-cent").value, ft = $("m-tier").value, fe = $("m-ev").value;
   const century = +$("map-century").value;
@@ -1767,10 +1877,20 @@ function renderMap() {
   $("map-sub").textContent = mapJourneyPid
     ? `${byId.get(mapJourneyPid).names.display}'s journey · ${shown.length} recorded places · ${arcs.length} legs`
     : `${shown.length} of ${D.places.length} places · ${mapClusters.length} face-pin clusters · ${arcs.length} migration arcs${maxYear ? " · through the " + century + "s" : ""}`;
-  if (!window.MapHelpers || !window.HatchMaps) { mapFallback(shown); return; }
+  if (!window.MapHelpers || !window.HatchMaps) {
+    mapFallback(shown);
+    const detail = $("map-detail");
+    if (detail && !detail.querySelector(".map-loading"))
+      detail.innerHTML = `<div class="map-loading"><i aria-hidden="true"></i>Loading the interactive map… face pins and migration arcs are on their way.</div>`
+        + detail.innerHTML;
+    ensureMapAssets().then(ok => { if (ok && $("view-map").classList.contains("active")) renderMap(); });
+    return;
+  }
   $("real-map").style.display = "";
   $("map-fallback").style.display = "none";
   $("map-list").innerHTML = "";
+  const staleLoading = $("map-detail") && $("map-detail").querySelector(".map-loading");
+  if (staleLoading) staleLoading.remove();
   if (mapHandle) { try { mapHandle.destroy(); } catch (e) {} mapHandle = null; }
   $("real-map").innerHTML = "";
   const arcOverlay = {
@@ -1904,10 +2024,10 @@ function renderTimeline() {
   const q = $("tl-q").value.trim().toLowerCase(), fl = $("tl-line").value, ft = $("tl-tier").value;
   const rows = D.timeline.filter(t => (!fl || t.line === fl) && (!ft || t.tier === ft) && (!q || (t.title + " " + t.person + " " + t.place).toLowerCase().includes(q)));
   $("tl-sub").textContent = `${rows.length} of ${D.timeline.length} milestones`;
-  $("tl-list").innerHTML = rows.map((t, i) =>
+  $("tl-list").innerHTML = rows.length ? rows.map((t, i) =>
     `<li class="tl-item" data-ti="${i}"><span class="tl-yr">${esc(t.year || "")}</span><b class="serif">${esc(t.title)}</b>`
     + `<div class="st-meta">${esc(t.place)} &middot; ${esc(t.tier)} &middot; ${esc(t.line)}</div></li>`
-  ).join("");
+  ).join("") : `<li class="empty-state"><span class="es-ico" aria-hidden="true">🕰</span><b>No milestones match</b><p>Clear the search or pick another line or tier to see the family's centuries again.</p></li>`;
   $("tl-list").querySelectorAll("[data-ti]").forEach(el => el.onclick = () => {
     const t = rows[+el.dataset.ti];
     if (t.person_ids && t.person_ids[0]) openPersonSheet(t.person_ids[0]);
@@ -1926,10 +2046,10 @@ function renderPhotos() {
   const rows = D.photos.filter(p => phKind === "all" || p.kind === phKind);
   lbList = rows;
   $("ph-sub").textContent = `${rows.length} of ${D.photos.length} family photos & records`;
-  $("photo-grid").innerHTML = rows.map((p, idx) =>
-    `<div class="ph-card" data-pi="${idx}"><img src="media/${esc(p.file)}" alt="${esc(p.title)}" loading="lazy">`
-    + `<div class="ph-cap"><b>${esc(p.title)}</b><span>${esc(p.years || p.tier)}</span></div></div>`
-  ).join("");
+  $("photo-grid").innerHTML = rows.length ? rows.map((p, idx) =>
+    `<button class="ph-card" data-pi="${idx}" aria-label="View photo: ${esc(p.title)}"><img src="media/${esc(p.file)}" alt="${esc(p.title)}" loading="lazy" decoding="async">`
+    + `<div class="ph-cap"><b>${esc(p.title)}</b><span>${esc(p.years || p.tier)}</span></div></button>`
+  ).join("") : `<div class="empty-state"><span class="es-ico" aria-hidden="true">🖼</span><b>No photos in this set yet</b><p>Family originals are still being gathered — every face added here lands on that person's card too.</p></div>`;
   $("photo-grid").querySelectorAll("[data-pi]").forEach(el => el.onclick = () => openLightbox(+el.dataset.pi));
 }
 function openLightbox(idx) {
@@ -1964,41 +2084,114 @@ $("ph-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
 });
 
 // =========================================================================
-// 7. SEARCH TAB (All persons)
+// 7. SEARCH TAB — instant, ranked, diacritic-insensitive, highlighted.
+//    Empty query shows a starting point, not a 2,008-person dump.
 // =========================================================================
-let srLine = "", srLimit = 80;
+let srLine = "", srLimit = 40, srTimer = null, srFirstHit = null;
+const normTxt = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const searchIndex = D.persons.map(p => ({
   p,
-  hay: [
-    p.names.display, p.names.given, p.names.surname, p.line,
+  name: normTxt(p.names.display),
+  surname: normTxt(p.names.surname),
+  hay: normTxt([
+    p.names.display, p.names.given, p.names.surname,
     ...(p.names.variants || []),
     ...(p.names.married_names || []).map(m => `${m.given} ${m.surname}`),
-    p.birth?.place || "", p.death?.place || "", yearOf(p.birth), yearOf(p.death), p.living ? "" : fullDate(p.birth), p.living ? "" : fullDate(p.death)
-  ].join(" ").toLowerCase()
+    p.birth?.place || "", p.death?.place || "", yearOf(p.birth), yearOf(p.death),
+    p.living ? "" : fullDate(p.birth), p.living ? "" : fullDate(p.death)
+  ].join(" "))
 }));
-
+const SR_SUGGESTIONS = ["Sitting Bull", "Verdigre", "MASH", "Bornholm", "Koefoot", "1902", "Bohemia", "Omaha"];
+function srEmptyHtml(title, body) {
+  return `<div class="empty-state"><span class="es-ico" aria-hidden="true">⌕</span><b>${esc(title)}</b><p>${esc(body)}</p>`
+    + `<div class="chips">${SR_SUGGESTIONS.map(s => `<button class="chip" data-sr-suggest="${esc(s)}">${esc(s)}</button>`).join("")}</div>`
+    + `<p class="sr-hint">Tip: search a surname, a town, a year — or any word from a story or voice transcript. Press / anywhere to jump here.</p></div>`;
+}
+function bindSrSuggestions(root) {
+  root.querySelectorAll("[data-sr-suggest]").forEach(b => b.onclick = () => {
+    $("sr-q").value = b.dataset.srSuggest; srLimit = 40; renderSearch();
+    if (window.__srExtraRun) window.__srExtraRun();
+  });
+}
+function highlightName(p, toks) {
+  let out = esc(p.names.display);
+  for (const t of toks) {
+    if (t.length < 2) continue;
+    const i = normTxt(p.names.display).indexOf(t);
+    if (i < 0) continue;
+    const raw = p.names.display;
+    out = esc(raw.slice(0, i)) + "<mark>" + esc(raw.slice(i, i + t.length)) + "</mark>" + esc(raw.slice(i + t.length));
+    break;
+  }
+  return out;
+}
 function renderSearch() {
-  const q = $("sr-q").value.trim().toLowerCase();
+  const q = normTxt($("sr-q").value.trim());
   const toks = q ? q.split(/\s+/) : [];
-  const hits = searchIndex.filter(x => (!srLine || x.p.line === srLine) && toks.every(t => x.hay.includes(t)));
-  $("sr-count").textContent = `${hits.length} of ${D.persons.length} people`;
+  if (!toks.length && !srLine) {
+    srFirstHit = null;
+    $("sr-count").textContent = `${D.persons.length.toLocaleString()} people · ${D.stories.length} stories · ${(D.audios || []).length} voices — start typing`;
+    $("sr-list").innerHTML = srEmptyHtml("Who are you looking for?",
+      "Every person, story, voice transcript, photo and place is searchable. Or start with one of these:");
+    bindSrSuggestions($("sr-list"));
+    return;
+  }
+  const scored = [];
+  for (const x of searchIndex) {
+    if (srLine && x.p.line !== srLine) continue;
+    if (!toks.every(t => x.hay.includes(t))) continue;
+    let score = 0;
+    for (const t of toks) {
+      if (x.surname === t) score += 50;
+      else if (x.surname.startsWith(t)) score += 34;
+      if (x.name.startsWith(t)) score += 30;
+      else if (x.name.includes(t)) score += 18;
+    }
+    if (x.p.portrait) score += 6;
+    if ((x.p.story_ids || []).length) score += 5;
+    if ((x.p.audio_ids || []).length) score += 4;
+    if (x.p.living) score += 2;
+    scored.push({ x, score });
+  }
+  scored.sort((a, b) => b.score - a.score
+    || a.x.p.names.display.localeCompare(b.x.p.names.display));
+  const hits = scored.map(s => s.x);
+  srFirstHit = hits.length ? hits[0].p.id : null;
+  $("sr-count").textContent = hits.length
+    ? `${hits.length.toLocaleString()} ${hits.length === 1 ? "person" : "people"}${toks.length ? " matching “" + $("sr-q").value.trim() + "”" : ""} — best matches first`
+    : "";
   const slice = hits.slice(0, srLimit);
   let out = slice.map(({ p }) =>
-    `<div class="card tap" data-spid="${esc(p.id)}"><div class="res-row">${avatarHtml(p)}`
-    + `<div style="min-width:0;flex:1"><b class="serif">${esc(p.names.display)}</b>`
+    `<button class="card tap" data-spid="${esc(p.id)}" style="width:100%;text-align:left" aria-label="Open ${esc(p.names.display)}"><div class="res-row">${avatarHtml(p)}`
+    + `<div style="min-width:0;flex:1"><b class="serif">${highlightName(p, toks)}</b>`
     + `<div class="st-meta">${esc(lifespan(p))}${p.birth?.place ? " · " + esc(p.birth.place) : ""} · ${esc(p.line)}`
     + (viewerId && p.id !== viewerId ? ` · <span class="rel-to-you">${esc(relLabel(p.id))}</span>` : "")
-    + `</div></div></div></div>`
+    + `</div></div><span aria-hidden="true">›</span></div></button>`
   ).join("");
-  if (hits.length > srLimit) out += `<button class="chip on" id="sr-more" style="width:100%">Show all ${hits.length} results</button>`;
-  $("sr-list").innerHTML = out || `<p class="subtxt">No matching people found.</p>`;
+  if (hits.length > srLimit)
+    out += `<button class="chip on" id="sr-more" style="width:100%">Show ${Math.min(80, hits.length - srLimit)} more of ${hits.length.toLocaleString()}</button>`;
+  $("sr-list").innerHTML = out || srEmptyHtml("No one by that name — yet",
+    "Check the spelling, try just a surname or a town, or start from a story instead:");
+  bindSrSuggestions($("sr-list"));
   $("sr-list").querySelectorAll("[data-spid]").forEach(el => el.onclick = () => openPersonSheet(el.dataset.spid));
   const more = $("sr-more");
-  if (more) more.onclick = () => { srLimit = hits.length; renderSearch(); };
+  if (more) more.onclick = () => { srLimit += 80; renderSearch(); };
 }
-$("sr-q").addEventListener("input", () => { srLimit = 80; renderSearch(); });
+$("sr-q").addEventListener("input", () => {
+  srLimit = 40;
+  clearTimeout(srTimer);
+  srTimer = setTimeout(renderSearch, 80);
+});
+$("sr-q").addEventListener("keydown", e => {
+  if (e.key === "Enter" && srFirstHit) { e.preventDefault(); openPersonSheet(srFirstHit); }
+  if (e.key === "Escape" && $("sr-q").value) {
+    e.stopPropagation();
+    $("sr-q").value = ""; srLimit = 40; renderSearch();
+    if (window.__srExtraRun) window.__srExtraRun();
+  }
+});
 $("sr-chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
-  srLine = b.dataset.line; srLimit = 80;
+  srLine = b.dataset.line; srLimit = 40;
   $("sr-chips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
   renderSearch();
 });
@@ -3491,33 +3684,43 @@ function initSearchEverything() {
   page.insertBefore(chips, $("sr-chips"));
   page.appendChild(extra);
   let scope = "all";
+  // Precompute haystacks once — never strip story HTML per keystroke.
+  const storyIdx = D.stories.map(st => ({ st, text: stripHtml(st.html),
+    hay: normTxt(st.title + " " + stripHtml(st.html) + " " + (st.places || []).join(" ")) }));
+  const audioIdx = (D.audios || []).map(a => ({ a,
+    hay: normTxt(a.title + " " + a.narrator + " " + a.transcript + " " + a.note) }));
+  const photoIdx = D.photos.map(p => ({ p,
+    hay: normTxt(p.title + " " + (p.caption || "") + " " + (p.place || "")) }));
+  const placeIdx = D.places.map(p => ({ p,
+    hay: normTxt(p.place + " " + p.person + " " + p.event) }));
   const run = () => {
-    const q = $("sr-q").value.trim().toLowerCase();
+    const q = normTxt($("sr-q").value.trim());
     const toks = q ? q.split(/\s+/) : [];
-    const hit = text => toks.length && toks.every(t => String(text).toLowerCase().includes(t));
+    const hit = hay => toks.length && toks.every(t => hay.includes(t));
     list.style.display = (scope === "all" || scope === "people") ? "" : "none";
     if (!toks.length || scope === "people") { extra.innerHTML = ""; return; }
     let out = "";
     if (scope === "all" || scope === "stories") {
-      const rows = D.stories.filter(st => hit(st.title + " " + stripHtml(st.html) + " " + (st.places || []).join(" "))).slice(0, 12);
-      if (rows.length) out += `<div class="sec-h"><h3>📖 Stories</h3></div><div class="row-list">` + rows.map(st =>
-        `<button class="row-item extra-hit" data-open-story="${esc(st.id)}"><span style="flex:1"><b>${esc(st.title)}</b><span>${esc(stripHtml(st.html).slice(0, 140))}…</span></span></button>`).join("") + `</div>`;
+      const rows = storyIdx.filter(x => hit(x.hay)).slice(0, 12);
+      if (rows.length) out += `<div class="sec-h"><h3>📖 Stories</h3></div><div class="row-list">` + rows.map(({ st, text }) =>
+        `<button class="row-item extra-hit" data-open-story="${esc(st.id)}"><span style="flex:1"><b>${esc(st.title)}</b><span>${esc(text.slice(0, 140))}…</span></span></button>`).join("") + `</div>`;
     }
     if (scope === "all" || scope === "audio") {
-      const rows = (D.audios || []).filter(a => hit(a.title + " " + a.narrator + " " + a.transcript + " " + a.note)).slice(0, 12);
+      const rows = audioIdx.filter(x => hit(x.hay)).slice(0, 12).map(x => x.a);
       if (rows.length) out += `<div class="sec-h"><h3>🎙 Voices & transcripts</h3></div>` + rows.map(a => audioCardHtml(a)).join("");
     }
     if (scope === "all" || scope === "photos") {
-      const rows = D.photos.filter(p => hit(p.title + " " + (p.caption || "") + " " + (p.place || ""))).slice(0, 12);
+      const rows = photoIdx.filter(x => hit(x.hay)).slice(0, 12).map(x => x.p);
       if (rows.length) out += `<div class="sec-h"><h3>🖼 Photos</h3></div><div class="row-list">` + rows.map(p =>
         `<button class="row-item extra-hit" data-open-photo="${esc(p.id)}"><img src="media/${esc(p.file)}" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:10px"><span style="flex:1"><b>${esc(p.title)}</b><span>${esc((p.caption || "").slice(0, 120))}</span></span></button>`).join("") + `</div>`;
     }
     if (scope === "all" || scope === "places") {
-      const rows = D.places.filter(p => hit(p.place + " " + p.person + " " + p.event)).slice(0, 12);
+      const rows = placeIdx.filter(x => hit(x.hay)).slice(0, 12).map(x => x.p);
       if (rows.length) out += `<div class="sec-h"><h3>📍 Places</h3></div><div class="row-list">` + rows.map(p =>
         `<button class="row-item extra-hit" data-place-person="${esc((p.person_ids || [])[0] || "")}"><span style="flex:1"><b>${esc(p.place)}</b><span>${esc(p.person)} · ${esc(p.event)}${p.year ? " · " + p.year : ""}</span></span></button>`).join("") + `</div>`;
     }
-    extra.innerHTML = out || `<p class="subtxt" style="margin-top:14px">No story, voice, photo or place matches “${esc(q)}”.</p>`;
+    extra.innerHTML = out || (scope === "all" ? "" :
+      `<div class="empty-state"><span class="es-ico" aria-hidden="true">⌕</span><b>Nothing in ${esc(scope)} matches “${esc($("sr-q").value.trim())}”</b><p>Try Everything, a surname, a town, or a word from a story.</p></div>`);
     bindOpeners(extra);
     extra.querySelectorAll("[data-place-person]").forEach(b => b.onclick = () => {
       if (b.dataset.placePerson) openPersonSheet(b.dataset.placePerson); else switchTab("map");
@@ -3528,7 +3731,12 @@ function initSearchEverything() {
     chips.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
     run();
   });
-  $("sr-q").addEventListener("input", run);
+  let extraTimer = null;
+  $("sr-q").addEventListener("input", () => {
+    clearTimeout(extraTimer);
+    extraTimer = setTimeout(run, 80);
+  });
+  window.__srExtraRun = run;
 }
 initSearchEverything();
 
@@ -3555,6 +3763,286 @@ initFilters();
 initViewer();
 renderFocus();
 tabRendered.tree = true;
+
+// =========================================================================
+// 10. USABILITY WOW LAYER — first-visit welcome / I-am onboarding, recently
+//     viewed + continue, browser Back that behaves, share-this-person,
+//     keyboard shortcuts, focus management, aria state. Runs after boot.
+// =========================================================================
+(function usabilityLayer() {
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  };
+  const currentTab = () => (document.querySelector(".view.active") || {}).id?.replace("view-", "") || "home";
+
+  // ---------- Toast gets announced ----------
+  const toastEl = $("toast");
+  if (toastEl) { toastEl.setAttribute("role", "status"); toastEl.setAttribute("aria-live", "polite"); }
+
+  // ---------- Recently viewed / pick up where you left off ----------
+  const RECENT_KEY = "ft-recent-v1";
+  const getRecent = () => {
+    try {
+      const rows = JSON.parse(store.get(RECENT_KEY) || "[]");
+      return Array.isArray(rows) ? rows.filter(r => r && byId.has(r.id)) : [];
+    } catch (e) { return []; }
+  };
+  function recordRecent(pid) {
+    if (!pid || !byId.has(pid)) return;
+    const rows = [{ id: pid, ts: Date.now() }, ...getRecent().filter(r => r.id !== pid)].slice(0, 12);
+    store.set(RECENT_KEY, JSON.stringify(rows));
+    renderContinue();
+  }
+  function renderContinue() {
+    const wrap = $("continue-wrap");
+    if (!wrap) return;
+    const rows = getRecent().slice(0, 8);
+    if (!rows.length) { wrap.innerHTML = ""; return; }
+    wrap.innerHTML = `<div class="sec-h"><h3>Pick up where you left off</h3>`
+      + `<button id="continue-clear" aria-label="Clear recently viewed">Clear</button></div>`
+      + `<div class="continue-row">` + rows.map(r => {
+          const p = byId.get(r.id);
+          const rel = viewerId && r.id !== viewerId ? relLabel(r.id) : lifespan(p);
+          return `<button class="continue-card" data-recent="${esc(r.id)}" aria-label="Reopen ${esc(p.names.display)}">`
+            + `${avatarHtml(p)}<b>${esc(p.names.display)}</b><span>${esc(rel || "")}</span></button>`;
+        }).join("") + `</div>`;
+    wrap.querySelectorAll("[data-recent]").forEach(b => b.onclick = () => openPersonSheet(b.dataset.recent));
+    $("continue-clear").onclick = () => { store.del(RECENT_KEY); renderContinue(); toast("Recently viewed cleared"); };
+  }
+
+  // ---------- Share this person ----------
+  async function sharePerson(pid) {
+    const p = byId.get(pid);
+    if (!p) return;
+    const url = location.origin + location.pathname + "?person=" + encodeURIComponent(pid)
+      + (viewerId ? "&iam=" + encodeURIComponent(viewerId) : "");
+    const rel = viewerId && pid !== viewerId ? " — " + relLabel(pid).replace(/^Your /, "my ") : "";
+    const text = `${p.names.display}${lifespan(p) ? " (" + lifespan(p) + ")" : ""}${rel}. See them in our family tree:`;
+    if (navigator.share) {
+      try { await navigator.share({ title: p.names.display + " · Hindmand & Seitz Family Tree", text, url }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); toast("Link to " + (p.names.given || p.names.display).split(/\s+/)[0] + " copied — send it to family"); }
+    catch (e) { toast(url); }
+  }
+  window.__sharePerson = sharePerson;
+
+  // ---------- Browser Back / forward that behaves ----------
+  let suppressPush = false;
+  let lastPushed = "";
+  function pushState(state) {
+    if (suppressPush) return;
+    const key = JSON.stringify(state);
+    if (key === lastPushed) return;
+    lastPushed = key;
+    const q = new URLSearchParams();
+    if (state.tab && state.tab !== "home") q.set("tab", state.tab);
+    if (state.person) q.set("person", state.person);
+    if (state.story) q.set("story", state.story);
+    if (viewerId) q.set("iam", viewerId);
+    const qs = q.toString();
+    try { history.pushState(state, "", location.pathname + (qs ? "?" + qs : "")); } catch (e) { /* file:// */ }
+  }
+  const _switchTab = switchTab;
+  switchTab = function (name) {
+    _switchTab(name);
+    document.querySelectorAll(".tabs button").forEach(b => {
+      if (b.dataset.tab === name) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    if (name === "home") renderContinue();
+    pushState({ tab: name });
+  };
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+  let lastOpener = null;
+  const _openPersonSheet = openPersonSheet;
+  openPersonSheet = function (pid, tab) {
+    if (!$("sheet-bg").classList.contains("open")) lastOpener = document.activeElement;
+    _openPersonSheet(pid, tab);
+    if (!byId.has(pid)) return;
+    recordRecent(pid);
+    const actions = $("sh-actions");
+    if (actions && !$("btn-share-person")) {
+      const btn = document.createElement("button");
+      btn.className = "btn-ghost share-person-btn"; btn.id = "btn-share-person";
+      btn.textContent = "↗ Share";
+      btn.setAttribute("aria-label", "Share " + byId.get(pid).names.display);
+      btn.onclick = () => sharePerson(pid);
+      actions.appendChild(btn);
+    }
+    pushState({ tab: currentTab(), person: pid });
+    const close = $("sh-close");
+    if (close && document.activeElement !== close) close.focus({ preventScroll: true });
+  };
+  const _openStoryModal = openStoryModal;
+  openStoryModal = function (sid) {
+    if (!$("sheet-bg").classList.contains("open")) lastOpener = document.activeElement;
+    _openStoryModal(sid);
+    if (!storyById.has(sid)) return;
+    pushState({ tab: currentTab(), story: sid });
+    const close = $("sh-close");
+    if (close) close.focus({ preventScroll: true });
+  };
+  const _setFocus = setFocus;
+  setFocus = function (pid, anim) { _setFocus(pid, anim); recordRecent(focusId); };
+  const _centerOnPerson = centerOnPerson;
+  centerOnPerson = function (pid) { _centerOnPerson(pid); recordRecent(pid); };
+
+  // Share button on the Focus center card too.
+  const _renderFocus = renderFocus;
+  renderFocus = function (anim) {
+    _renderFocus(anim);
+    const row = document.querySelector("#center-card .center-actions");
+    if (row && !$("btn-focus-share")) {
+      const btn = document.createElement("button");
+      btn.className = "btn-ghost"; btn.id = "btn-focus-share"; btn.textContent = "↗ Share";
+      btn.setAttribute("aria-label", "Share this person");
+      btn.onclick = () => sharePerson(focusId);
+      row.appendChild(btn);
+    }
+  };
+  renderFocus();
+
+  function userCloseSheet() {
+    const st = history.state;
+    if (st && (st.person || st.story)) { history.back(); return; }
+    closeSheet();
+    if (lastOpener && lastOpener.focus) lastOpener.focus({ preventScroll: true });
+  }
+  $("sh-close").onclick = userCloseSheet;
+  $("sheet-bg").addEventListener("click", e => {
+    if (e.target === $("sheet-bg")) { e.stopPropagation(); userCloseSheet(); }
+  }, true);
+
+  window.addEventListener("popstate", e => {
+    const st = e.state || { tab: "home" };
+    lastPushed = JSON.stringify(st);
+    suppressPush = true;
+    try {
+      $("lightbox").classList.remove("open");
+      $("iam-bg").classList.remove("open");
+      hidePreview();
+      if (st.tab && st.tab !== currentTab()) switchTab(st.tab);
+      if (st.person && byId.has(st.person)) openPersonSheet(st.person);
+      else if (st.story && storyById.has(st.story)) openStoryModal(st.story);
+      else {
+        closeSheet();
+        if (lastOpener && lastOpener.focus) lastOpener.focus({ preventScroll: true });
+      }
+    } finally { suppressPush = false; }
+  });
+  // Seed history so Back from a shared ?person= link lands on the site, not off it.
+  (function seedHistory() {
+    const tab = currentTab();
+    const q = new URLSearchParams(location.search);
+    const person = q.get("person"), story = q.get("story");
+    try {
+      history.replaceState({ tab }, "", location.pathname + (viewerId ? "?iam=" + encodeURIComponent(viewerId) : ""));
+      lastPushed = JSON.stringify({ tab });
+      if (person && byId.has(person)) pushState({ tab, person });
+      else if (story && storyById.has(story)) pushState({ tab, story });
+    } catch (e) { /* file:// */ }
+  })();
+
+  // ---------- First-visit welcome / I-am onboarding (in-flow, never a wall) ----------
+  function renderWelcome() {
+    const wrap = $("welcome-wrap");
+    if (!wrap) return;
+    if (viewerId || store.get("ft-onboarded")) { wrap.innerHTML = ""; $("iam-btn").classList.remove("pulse"); return; }
+    $("iam-btn").classList.add("pulse");
+    const picks = IAM_QUICK.map(id => byId.get(id)).filter(Boolean);
+    wrap.innerHTML = `<div class="welcome-card" role="region" aria-label="Welcome — tell the tree who you are">
+      <h3>👋 Welcome to the family</h3>
+      <p><b>${D.meta.counts.persons.toLocaleString()} people, ${D.stories.length} stories and ${(D.audios || []).length} real voices</b> — and the whole tree reframes around <b>you</b>. Tap yourself and everyone becomes “your great-grandmother”, “your cousin”, “your aunt”.</p>
+      <div class="welcome-picks">${picks.map(p =>
+        `<button class="welcome-pick" data-welcome-iam="${esc(p.id)}" aria-label="I am ${esc(p.names.display)}">${avatarHtml(p)}<span>${esc((p.names.given || p.names.display).split(/\s+/)[0])}</span></button>`).join("")}
+      </div>
+      <div class="welcome-actions">
+        <button class="welcome-go" id="welcome-find">I'm someone else…</button>
+        <button class="welcome-alt" id="welcome-tour">▶ Take a guided tour</button>
+        <button class="welcome-skip" id="welcome-skip">Just browsing</button>
+      </div>
+      <p style="margin-top:10px;font-size:13px">Then tap any face to walk the tree, search anything — a name, a town, “Sitting Bull” — or press play on a voice from 1986.</p>
+    </div>`;
+    wrap.querySelectorAll("[data-welcome-iam]").forEach(b => b.onclick = () => {
+      store.set("ft-onboarded", "1");
+      setViewer(b.dataset.welcomeIam);
+      renderWelcome(); renderContinue();
+      const me = byId.get(b.dataset.welcomeIam);
+      toast("Welcome, " + (me.names.given || me.names.display).split(/\s+/)[0] + " — now every card shows how they connect to you");
+    });
+    $("welcome-find").onclick = () => { store.set("ft-onboarded", "1"); openIamPicker(); renderWelcome(); };
+    $("welcome-tour").onclick = () => { store.set("ft-onboarded", "1"); renderWelcome(); goExplore("tours"); };
+    $("welcome-skip").onclick = () => { store.set("ft-onboarded", "1"); renderWelcome(); };
+  }
+  renderWelcome();
+  renderContinue();
+  // Keep welcome/continue honest when the viewer changes elsewhere.
+  const _setViewer = setViewer;
+  setViewer = function (pid, opts) {
+    _setViewer(pid, opts);
+    if (pid) store.set("ft-onboarded", "1");
+    renderWelcome(); renderContinue();
+  };
+
+  // ---------- Global search button + keyboard ----------
+  const topSearch = $("top-search");
+  if (topSearch) topSearch.onclick = () => {
+    switchTab("search");
+    setTimeout(() => { const q = $("sr-q"); if (q) q.focus({ preventScroll: true }); }, 60);
+  };
+  document.addEventListener("keydown", e => {
+    const tag = (e.target && e.target.tagName) || "";
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable;
+    if ((e.key === "/" && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+      e.preventDefault();
+      switchTab("search");
+      setTimeout(() => { const q = $("sr-q"); if (q) { q.focus(); q.select(); } }, 60);
+      return;
+    }
+    if (e.key === "Escape") {
+      // Close only the topmost layer.
+      if ($("lightbox").classList.contains("open")) { e.stopPropagation(); $("lightbox").classList.remove("open"); }
+      else if ($("iam-bg").classList.contains("open")) { e.stopPropagation(); closeIamPicker(); }
+      else if ($("preview").classList.contains("open")) { e.stopPropagation(); hidePreview(); }
+      else if ($("sheet-bg").classList.contains("open")) { e.stopPropagation(); userCloseSheet(); }
+      return;
+    }
+    if (e.key === "Tab") {
+      const open = [$("lightbox"), $("iam-bg"), $("sheet-bg")].find(el => el.classList.contains("open"));
+      if (!open) return;
+      const focusables = [...open.querySelectorAll("button:not([disabled]),a[href],input,select,textarea,[tabindex]:not([tabindex='-1'])")]
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+
+  // ---------- Aria state for view switch + tabs ----------
+  document.querySelectorAll("[data-vmode]").forEach(b => {
+    b.setAttribute("aria-pressed", b.classList.contains("on") ? "true" : "false");
+    b.addEventListener("click", () => document.querySelectorAll("[data-vmode]").forEach(x =>
+      x.setAttribute("aria-pressed", x === b ? "true" : "false")));
+  });
+  document.querySelectorAll(".tabs button").forEach(b => {
+    if (b.classList.contains("on")) b.setAttribute("aria-current", "page");
+  });
+  const srCount = $("sr-count");
+  if (srCount) srCount.setAttribute("aria-live", "polite");
+
+  // ---------- Splash out ----------
+  const splash = $("boot-splash");
+  if (splash) {
+    requestAnimationFrame(() => splash.classList.add("gone"));
+    setTimeout(() => splash.remove(), 650);
+  }
+})();
+
 </script>
 </body>
 </html>
