@@ -714,6 +714,442 @@ button.card{font:inherit;color:inherit}
 .toast{border-radius:18px;max-width:min(92vw,430px);line-height:1.4}
 .top-search svg{width:21px;height:21px;fill:none;stroke:#a5f3fc;stroke-width:2.4;stroke-linecap:round}
 
+
+/* ===== Polish layer 2026-12-24: subtle gradient / glass / neon =====
+   Readability first: glass is translucent dark navy, text stays near-white,
+   neon is an edge/glow accent — never body text on a bright gradient. */
+:root{
+  --glass:rgba(7,24,48,.72); --glass-2:rgba(10,34,64,.58);
+  --glass-line:rgba(103,232,249,.42);
+  --grad-edge:linear-gradient(135deg,rgba(103,232,249,.75),rgba(56,189,248,.28) 38%,rgba(167,139,250,.42) 72%,rgba(45,212,191,.55));
+  --grad-soft:linear-gradient(150deg,rgba(14,116,174,.34),rgba(8,47,73,.18) 46%,rgba(76,29,149,.22));
+}
+body{background:
+  radial-gradient(820px 460px at 8% -6%,rgba(14,165,233,.20),transparent 62%),
+  radial-gradient(760px 520px at 104% 12%,rgba(124,58,237,.16),transparent 64%),
+  radial-gradient(680px 560px at 50% 112%,rgba(20,184,166,.13),transparent 66%),
+  linear-gradient(180deg,#04101f 0%,#030914 46%,#02070f 100%)!important}
+.topbar,.tabs{
+  background:linear-gradient(180deg,rgba(8,32,58,.86),rgba(3,15,32,.82))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
+  border-color:rgba(103,232,249,.34)!important;
+  box-shadow:0 10px 34px rgba(0,0,0,.34),0 0 24px rgba(34,211,238,.10)}
+.card,.daily-card,.explore-card,.river-card,.ph-card,.row-item,.rel-card,.center-card,
+.welcome-card,.continue-card,.empty-state,#preview,.sheet,.qr-box,.tour-card,.tour-step{
+  background:linear-gradient(160deg,rgba(16,48,84,.66),rgba(4,18,38,.78))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+  border:1px solid transparent!important;
+  background-clip:padding-box;
+  box-shadow:0 0 0 1px rgba(103,232,249,.30),0 14px 34px rgba(0,0,0,.30),0 0 22px rgba(34,211,238,.10),inset 0 1px 0 rgba(224,242,254,.13)!important}
+.hero{
+  background:
+    radial-gradient(520px 240px at 12% 0%,rgba(103,232,249,.34),transparent 62%),
+    radial-gradient(480px 260px at 100% 8%,rgba(167,139,250,.30),transparent 64%),
+    linear-gradient(135deg,#075985 0%,#0e7490 48%,#1d4ed8 100%)!important;
+  box-shadow:0 18px 44px rgba(2,20,44,.48),0 0 34px rgba(34,211,238,.24),inset 0 1px 0 rgba(255,255,255,.24)!important}
+body.kids-mode .hero{background:
+  radial-gradient(520px 240px at 10% 0%,rgba(253,224,71,.34),transparent 60%),
+  radial-gradient(500px 280px at 100% 10%,rgba(244,114,182,.32),transparent 64%),
+  linear-gradient(135deg,#6d28d9,#db2777 58%,#ea580c)!important}
+.chip,.crumb,.mini-btn,.art-controls button,.art-controls select,.map-play button,.map-play select,
+.river-tools select,.river-tools input,.field,select,input[type="search"]{
+  background:linear-gradient(160deg,rgba(13,44,78,.82),rgba(4,20,42,.86))!important;
+  border-color:rgba(103,232,249,.40)!important;color:#e0f2fe!important;
+  box-shadow:inset 0 1px 0 rgba(224,242,254,.12),0 0 14px rgba(34,211,238,.08)}
+.chip.on,.crumb.on,.art-controls button.on,.map-play button.on,.tabs button.on,.view-switch button.on{
+  background:linear-gradient(135deg,#0284c7,#0e7490 58%,#155e75)!important;color:#fff!important;
+  border-color:#67e8f9!important;box-shadow:0 0 20px rgba(34,211,238,.42),inset 0 1px 0 rgba(255,255,255,.28)!important}
+.radial-stage,#mapbox,.movie-stage{
+  background:radial-gradient(620px 420px at 50% 38%,rgba(14,116,174,.26),rgba(2,10,24,.92) 72%)!important;
+  box-shadow:0 0 0 1px rgba(103,232,249,.42),0 18px 44px rgba(0,0,0,.42),0 0 34px rgba(34,211,238,.18)!important}
+.radial-label-pill{fill:rgba(2,12,28,.88)!important;stroke:rgba(103,232,249,.55)!important;stroke-width:1!important}
+.radial-lbl{fill:#f0f9ff!important;font-weight:700}
+.radial-yrs{fill:#bae6fd!important}
+.radial-badge,.radial-hint{background:rgba(3,17,36,.82)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(103,232,249,.5)!important;color:#e0f2fe!important}
+
+/* Fan / River controls never clip off-screen */
+.art-controls{flex-wrap:wrap!important;overflow:visible!important;row-gap:7px}
+.art-controls .zoom-btns{margin-left:0!important}
+.art-controls button,.art-controls select{min-height:44px}
+.preset-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.preset-row button{min-height:44px;padding:9px 15px;border-radius:999px;font-weight:800;cursor:pointer;
+  background:linear-gradient(160deg,rgba(13,44,78,.9),rgba(4,20,42,.92));color:#bae6fd;border:1.5px solid rgba(103,232,249,.5)}
+.preset-row button.on{background:linear-gradient(135deg,#0284c7,#0e7490);color:#fff;border-color:#67e8f9;
+  box-shadow:0 0 18px rgba(34,211,238,.45)}
+.river-band-head{position:sticky;top:0;z-index:3;padding:10px 14px!important;margin:0 8px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(8,47,73,.92),rgba(30,27,75,.78));border:1px solid rgba(103,232,249,.34);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.river-row{scroll-snap-type:x proximity;scrollbar-width:none}
+.river-row::-webkit-scrollbar{display:none}
+.river-card{scroll-snap-align:start}
+.river-card b{overflow-wrap:anywhere}
+.river-tools .field,.river-tools select,.river-tools input{min-height:44px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}
+.filter-bar .fb-summary{flex:1 1 180px;color:#bae6fd;font-size:13.5px;line-height:1.4}
+.filter-bar button{min-height:44px;padding:9px 15px;border-radius:999px;font-weight:800;cursor:pointer;
+  background:transparent;color:#a5f3fc;border:1.5px solid rgba(103,232,249,.55)}
+.filter-bar select{min-height:44px;border-radius:999px;padding:8px 12px}
+
+/* Map pins: bigger touch target, count badge never clipped */
+.face-pin{width:48px!important;height:48px!important;overflow:visible!important;position:relative;
+  background:linear-gradient(145deg,#0369a1,#164e63)!important;color:#ecfeff;font-weight:900;
+  box-shadow:0 0 0 2px rgba(165,243,252,.75),0 8px 22px rgba(0,0,0,.45),0 0 20px rgba(34,211,238,.45)!important}
+.face-pin img{border-radius:50%}
+.face-pin .pin-count{right:-7px!important;bottom:-7px!important;min-width:23px;height:23px;padding:0 5px;
+  display:flex;align-items:center;justify-content:center;border:2px solid #ecfeff!important;z-index:2}
+.journey-stop{width:40px!important;height:40px!important;font-size:16px}
+#mapbox{position:relative}
+.map-hint{position:absolute;left:10px;bottom:10px;z-index:5;max-width:calc(100% - 20px);
+  background:rgba(3,17,36,.86);border:1px solid rgba(103,232,249,.55);color:#e0f2fe;border-radius:999px;
+  padding:8px 13px;font-size:12.5px;font-weight:700;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* Story reading */
+.read-tools{position:sticky;top:0;z-index:4;display:flex;gap:7px;flex-wrap:wrap;align-items:center;
+  padding:9px;margin:0 0 12px;border-radius:16px;background:rgba(4,20,42,.92);
+  border:1px solid rgba(103,232,249,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.read-tools button{min-height:44px;padding:8px 13px;border-radius:999px;font-weight:800;cursor:pointer;
+  background:rgba(8,47,73,.9);color:#bae6fd;border:1.5px solid rgba(103,232,249,.5)}
+.read-tools .read-meta{flex:1 1 120px;color:#bae6fd;font-size:12.5px;font-weight:700}
+.read-progress{height:5px;border-radius:99px;background:rgba(103,232,249,.18);overflow:hidden;margin:0 0 10px}
+.read-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa,#2dd4bf);
+  box-shadow:0 0 14px rgba(34,211,238,.7);transition:width .15s linear}
+.sh-body.reading{font-size:var(--read-size,17px);line-height:1.72}
+.sh-body.reading p,.sh-body.reading li{max-width:68ch}
+.sh-body.reading h3{margin-top:1.15em}
+
+/* Profile quick actions */
+.profile-quick{display:flex;gap:7px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid rgba(103,232,249,.25);
+  background:rgba(4,20,42,.55)}
+.profile-quick button{min-height:44px;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;
+  background:linear-gradient(160deg,rgba(13,44,78,.92),rgba(4,20,42,.92));color:#bae6fd;border:1.5px solid rgba(103,232,249,.5)}
+.profile-quick button.primary{background:linear-gradient(135deg,#0284c7,#0e7490);color:#fff;border-color:#67e8f9}
+.profile-counts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:9px}
+.profile-counts span{font-size:12px;font-weight:800;color:#bae6fd;border:1px solid rgba(103,232,249,.45);
+  background:rgba(3,17,36,.6);padding:5px 10px;border-radius:999px}
+
+/* Lightbox captions */
+#lightbox{background:radial-gradient(760px 520px at 50% 28%,rgba(14,116,174,.30),#010610 70%)!important}
+.lb-cap{width:100%;text-align:left!important;background:rgba(4,20,42,.78);border:1px solid rgba(103,232,249,.4);
+  border-radius:18px;padding:13px 15px;margin-top:10px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lb-cap .lb-people{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.lb-cap .lb-people button{min-height:44px;padding:8px 13px;border-radius:999px;font-weight:800;cursor:pointer;
+  background:rgba(8,47,73,.92);color:#bae6fd;border:1.5px solid rgba(103,232,249,.55)}
+.lb-nav button{min-height:44px}
+.lb-text-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lb-more{background:none;border:0;color:#67e8f9;font-weight:900;min-height:44px;cursor:pointer;padding:4px 2px}
+
+/* Home declutter */
+.hero{padding:17px 16px 14px!important}
+.hero h2{font-size:25px!important}
+.hero-stats span{padding:5px 9px!important;font-size:12px!important}
+.home-more{width:100%;min-height:48px;margin-top:10px;border-radius:999px;font-weight:900;cursor:pointer;
+  background:transparent;color:#a5f3fc;border:1.5px solid rgba(103,232,249,.55)}
+details.home-fold{margin:12px 0;border:1px solid rgba(103,232,249,.34);border-radius:18px;
+  background:linear-gradient(160deg,rgba(16,48,84,.52),rgba(4,18,38,.68));overflow:hidden}
+details.home-fold>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 15px;cursor:pointer;font-weight:900;color:#ecfeff;list-style:none}
+details.home-fold>summary::-webkit-details-marker{display:none}
+details.home-fold>summary span{color:#8fb8cf;font-size:12.5px;font-weight:700}
+details.home-fold .fold-body{padding:0 12px 12px}
+.explore-card{min-height:92px!important}
+
+/* Search filters */
+.sr-filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.sr-filter-row button{min-height:44px;padding:8px 13px;border-radius:999px;font-weight:800;cursor:pointer;
+  background:rgba(8,47,73,.82);color:#bae6fd;border:1.5px solid rgba(103,232,249,.5)}
+.sr-filter-row button.on{background:linear-gradient(135deg,#0284c7,#0e7490);color:#fff;border-color:#67e8f9}
+.sr-filter-row .sr-clear{background:transparent;color:#fda4af;border-color:rgba(253,164,175,.55)}
+
+/* Share preview */
+.share-preview{margin-top:12px;border-radius:20px;padding:15px;color:#ecfeff;
+  background:radial-gradient(420px 220px at 8% 0%,rgba(103,232,249,.28),transparent 62%),
+    linear-gradient(150deg,rgba(7,89,133,.82),rgba(30,27,75,.78));
+  border:1px solid rgba(103,232,249,.55);box-shadow:0 0 26px rgba(34,211,238,.22)}
+.share-preview .sp-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+.share-preview h4{font-size:20px;margin:5px 0}
+.share-preview p{color:#dbeafe;line-height:1.5;font-size:14px}
+.share-preview code{display:block;overflow-wrap:anywhere;background:rgba(2,10,24,.62);border:1px solid rgba(103,232,249,.35);
+  border-radius:12px;padding:10px;margin-top:10px;color:#bae6fd;font-size:12.5px}
+.person-preview{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:18px;
+  background:rgba(3,17,36,.58);border:1px solid rgba(103,232,249,.42)}
+.person-preview .av{width:64px;height:64px;flex:0 0 64px}
+.person-preview b{display:block;font-size:17px;color:#fff}
+.person-preview span{display:block;color:#bae6fd;font-size:13px;line-height:1.45;margin-top:2px}
+
+/* Kids mode: bigger, simpler, evidence/research hidden */
+body.kids-mode{font-size:18px}
+body.kids-mode .top-link,body.kids-mode .badge,body.kids-mode .tdot,body.kids-mode .face-stats,
+body.kids-mode #recent-fold,body.kids-mode .sr-hint{display:none!important}
+body.kids-mode .tabs button,body.kids-mode .chip,body.kids-mode .mini-btn,body.kids-mode .preset-row button{min-height:52px}
+body.kids-mode .explore-card{border-radius:26px!important}
+body.kids-mode .explore-card b{font-size:18px}
+body.kids-mode .sh-body{font-size:18px;line-height:1.75}
+body.kids-mode .river-card b{font-size:15.5px}
+body.kids-mode .radial-lbl{font-size:15px!important}
+.kids-banner{display:none;margin:12px 0;padding:13px 15px;border-radius:20px;color:#fff;font-weight:800;line-height:1.45;
+  background:linear-gradient(135deg,rgba(109,40,217,.88),rgba(219,39,119,.78),rgba(234,88,12,.78));
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 0 26px rgba(219,39,119,.30)}
+body.kids-mode .kids-banner{display:block}
+
+/* Print: clean paper, current sheet/story or active view only */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#111!important}
+  .topbar,.tabs,.view-switch,.art-controls,.preset-row,.filter-bar,.read-tools,.profile-quick,
+  .radial-hint,.radial-badge,.map-hint,.home-more,#toast,#boot-splash,.welcome-card,.top-search,
+  .sh-close,.sh-actions,.sh-tabs,.lb-nav,.lb-more{display:none!important}
+  main{position:static!important;overflow:visible!important}
+  .view{display:none!important;overflow:visible!important;height:auto!important}
+  .view.active{display:block!important}
+  body.print-sheet main,body.print-sheet .tabs,body.print-sheet .topbar{display:none!important}
+  body.print-sheet #sheet-bg{display:block!important;position:static!important;background:#fff!important}
+  body.print-sheet .sheet{position:static!important;max-height:none!important;overflow:visible!important;
+    background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}
+  body.print-sheet .sh-body{overflow:visible!important;color:#111!important;font-size:12pt;line-height:1.6}
+  .card,.daily-card,.explore-card,.river-card,.ph-card,.row-item,.center-card,.hero{
+    background:#fff!important;color:#111!important;box-shadow:none!important;border:1px solid #bbb!important;
+    -webkit-backdrop-filter:none;backdrop-filter:none;break-inside:avoid}
+  h1,h2,h3,h4,b,strong{color:#111!important}
+  p,span,li,.subtxt,.st-meta{color:#333!important}
+  a{color:#0645ad!important;text-decoration:none}
+  img{max-width:100%!important}
+}
+
+/* Derived family-story summary */
+.story-summary{border-radius:20px;padding:15px;margin:0 0 12px;color:#ecfeff;
+  background:radial-gradient(420px 220px at 6% 0%,rgba(103,232,249,.26),transparent 62%),
+    linear-gradient(155deg,rgba(10,54,92,.78),rgba(30,27,75,.66));
+  border:1px solid rgba(103,232,249,.52);box-shadow:0 0 24px rgba(34,211,238,.18)}
+.story-summary .ss-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+.story-summary h3{color:#fff!important;margin:4px 0 7px!important;font-size:19px}
+.story-summary p{color:#dbeafe;line-height:1.58;margin:0 0 10px}
+.story-summary .ss-grid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:560px){.story-summary .ss-grid{grid-template-columns:1fr 1fr}}
+.story-summary .ss-box{background:rgba(3,17,36,.55);border:1px solid rgba(103,232,249,.34);border-radius:15px;padding:11px 12px}
+.story-summary .ss-box b{display:block;color:#a5f3fc;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.story-summary .ss-box span,.story-summary li{color:#e0f2fe;line-height:1.5;font-size:14px}
+.story-summary ul{margin:0 0 0 17px}
+.story-summary .ss-note{font-size:12px;color:#9fd8f2;margin:10px 0 0}
+
+/* ===== CEO-wow first open: cinematic hero, Lawrence banner, 60s tour, microinteractions ===== */
+.cinematic-hero{
+  position:relative;margin:0 0 14px;padding:18px 16px 16px;border-radius:24px;overflow:hidden;
+  max-width:100%;box-sizing:border-box;color:#f0f9ff;
+  background:
+    radial-gradient(460px 220px at 8% 0%,rgba(34,211,238,.36),transparent 62%),
+    radial-gradient(420px 240px at 96% 10%,rgba(167,139,250,.32),transparent 64%),
+    radial-gradient(360px 200px at 50% 100%,rgba(45,212,191,.22),transparent 65%),
+    linear-gradient(145deg,rgba(7,34,68,.92) 0%,rgba(5,22,48,.94) 52%,rgba(23,18,62,.92) 100%);
+  border:1px solid rgba(103,232,249,.56);
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
+  box-shadow:0 20px 48px rgba(1,10,26,.55),0 0 36px rgba(34,211,238,.24),inset 0 1px 0 rgba(255,255,255,.22);
+  animation:cinReveal .55s cubic-bezier(.22,1,.36,1) both}
+.cinematic-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;
+  letter-spacing:.12em;text-transform:uppercase;color:#67e8f9;
+  padding:4px 10px;border-radius:999px;background:rgba(3,17,36,.64);border:1px solid rgba(103,232,249,.44)}
+.cinematic-hero h2{font-size:24px;line-height:1.18;margin:10px 0 6px;color:#fff;letter-spacing:-.01em}
+.cinematic-sub{font-size:14px;line-height:1.5;color:#dbeafe;margin:0 0 12px}
+.cinematic-faces{display:flex;align-items:center;flex-wrap:wrap;gap:0;padding:4px 0 8px 2px}
+.cinematic-faces .cin-face{
+  display:inline-flex;border:0;padding:0;background:none;cursor:pointer;margin-right:-10px;
+  animation:facePop .55s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--i,0) * 70ms)}
+.cinematic-faces .av{
+  width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;
+  border:2.5px solid #67e8f9;box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 16px rgba(34,211,238,.42);
+  background:#0c2d4d}
+.cinematic-stats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.cinematic-stats span{font-size:12px;font-weight:800;color:#e0f2fe;padding:5px 10px;border-radius:999px;
+  background:rgba(3,17,36,.62);border:1px solid rgba(103,232,249,.38)}
+.cinematic-voices-label{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:#a5f3fc;margin:0 0 7px}
+.cinematic-voices{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.voice-chip{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:100%;
+  padding:8px 13px;border-radius:999px;cursor:pointer;font-weight:800;font-size:13px;
+  color:#e0f2fe;text-align:left;
+  background:linear-gradient(155deg,rgba(10,48,84,.88),rgba(4,20,42,.92));
+  border:1.5px solid rgba(103,232,249,.48);
+  box-shadow:0 4px 14px rgba(0,0,0,.28),0 0 14px rgba(34,211,238,.12);
+  transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease}
+.voice-chip .vc-ico{font-size:14px;flex:0 0 auto;color:#67e8f9}
+.voice-chip .vc-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}
+.voice-chip .vc-dur{font-size:11.5px;color:#93c5fd;flex:0 0 auto}
+.voice-chip.playing{
+  background:linear-gradient(135deg,#0284c7,#0e7490 55%,#4f46e5);color:#fff;border-color:#a5f3fc;
+  box-shadow:0 0 24px rgba(34,211,238,.55),0 0 0 2px rgba(165,243,252,.45)}
+.voice-chip.playing .vc-ico,.voice-chip.playing .vc-dur{color:#fff}
+.cinematic-ctas{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cinematic-ctas button{min-height:46px;padding:10px 16px;border-radius:999px;font-weight:900;font-size:14px;cursor:pointer;
+  transition:transform .15s ease,box-shadow .18s ease}
+.cin-btn-primary{
+  background:linear-gradient(135deg,#06b6d4,#0284c7 55%,#4f46e5);color:#fff;
+  border:1.5px solid #a5f3fc;box-shadow:0 8px 24px rgba(2,132,199,.45),0 0 22px rgba(34,211,238,.42)}
+.cin-btn-secondary{
+  background:rgba(8,47,73,.88);color:#e0f2fe;border:1.5px solid rgba(103,232,249,.56)}
+.cin-btn-ghost{
+  background:transparent;color:#bae6fd;border:1.5px solid rgba(103,232,249,.36)}
+
+/* Lawrence personalized welcome banner */
+.lawrence-banner{
+  margin:12px 0;padding:14px 15px;border-radius:20px;color:#f0f9ff;
+  background:radial-gradient(380px 180px at 8% 0%,rgba(56,189,248,.30),transparent 62%),
+    linear-gradient(145deg,rgba(8,52,92,.88),rgba(30,27,75,.84));
+  border:1px solid rgba(103,232,249,.58);
+  box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 26px rgba(34,211,238,.24)}
+.lawrence-banner .lb-head{display:flex;align-items:center;gap:12px}
+.lawrence-banner .av{width:52px;height:52px;flex:0 0 52px;border:2px solid #67e8f9}
+.lawrence-banner h3{margin:0;font-size:19px;color:#fff}
+.lawrence-banner p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#dbeafe}
+.lawrence-banner .lb-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.lawrence-banner .lb-actions button{min-height:44px;padding:9px 15px;border-radius:999px;font-weight:800;cursor:pointer}
+
+/* Lawrence deep link card in Share preview */
+.lawrence-share-card{
+  margin-top:14px;padding:13px 14px;border-radius:16px;
+  background:rgba(3,17,36,.68);border:1px solid rgba(103,232,249,.52);
+  box-shadow:inset 0 1px 0 rgba(224,242,254,.14)}
+.lawrence-share-card .lsc-top{display:flex;align-items:center;gap:10px}
+.lawrence-share-card .av{width:46px;height:46px;flex:0 0 46px;border:2px solid #67e8f9}
+.lawrence-share-card b{display:block;font-size:15.5px;color:#fff}
+.lawrence-share-card span{display:block;font-size:12.5px;color:#bae6fd;line-height:1.4}
+
+/* Guided 60-second tour overlay */
+.tour60-overlay{
+  position:fixed;left:0;right:0;bottom:calc(var(--tab-h,64px) + env(safe-area-inset-bottom) + 10px);
+  z-index:90;display:flex;justify-content:center;padding:0 10px;pointer-events:none}
+.tour60-card{
+  pointer-events:auto;width:100%;max-width:500px;box-sizing:border-box;
+  border-radius:22px;padding:14px 15px;color:#f0f9ff;
+  background:linear-gradient(155deg,rgba(7,30,60,.96),rgba(3,14,32,.97));
+  border:1.5px solid rgba(103,232,249,.68);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 20px 52px rgba(0,0,0,.62),0 0 32px rgba(34,211,238,.32),inset 0 1px 0 rgba(255,255,255,.18);
+  animation:tourSlideUp .32s cubic-bezier(.22,1,.36,1) both}
+.tour60-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tour60-step{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#67e8f9}
+.tour60-skip{min-height:36px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;
+  background:rgba(8,47,73,.75);color:#bae6fd;border:1px solid rgba(103,232,249,.42)}
+.tour60-bar{height:5px;border-radius:99px;background:rgba(103,232,249,.18);overflow:hidden;margin-bottom:10px}
+.tour60-bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#22d3ee,#a78bfa,#2dd4bf);
+  box-shadow:0 0 14px rgba(34,211,238,.75);transition:width .28s ease}
+.tour60-title{font-size:17px;font-weight:900;color:#fff;margin:0 0 4px}
+.tour60-desc{font-size:13.5px;line-height:1.48;color:#dbeafe;margin:0 0 10px}
+.tour60-extra{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.tour60-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tour60-nav button{min-height:44px;padding:8px 16px;border-radius:999px;font-weight:900;font-size:14px;cursor:pointer}
+.tour60-nav .t-back{background:rgba(8,47,73,.82);color:#bae6fd;border:1.5px solid rgba(103,232,249,.45)}
+.tour60-nav .t-back:disabled{opacity:.4;cursor:default}
+.tour60-nav .t-next{background:linear-gradient(135deg,#06b6d4,#0284c7 58%,#4f46e5);color:#fff;
+  border:1.5px solid #a5f3fc;box-shadow:0 0 20px rgba(34,211,238,.38);margin-left:auto}
+
+/* Delight microinteractions */
+.mini-btn,.chip,.preset-row button,.explore-card,.voice-chip,.cinematic-ctas button,
+.tour60-nav button,.btn-thisisme,.profile-quick button,.iam-btn,.home-more{
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,border-color .18s ease}
+.mini-btn:active,.chip:active,.preset-row button:active,.explore-card:active,.voice-chip:active,
+.cinematic-ctas button:active,.tour60-nav button:active,.btn-thisisme:active,.profile-quick button:active,
+.iam-btn:active,.home-more:active{
+  transform:scale(.965)!important;
+  box-shadow:0 0 22px rgba(34,211,238,.52),inset 0 1px 0 rgba(255,255,255,.26)!important}
+@media(hover:hover){
+  .explore-card:hover,.daily-card:hover,.river-card:hover,.ph-card:hover,.row-item:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 0 1px rgba(103,232,249,.55),0 18px 38px rgba(0,0,0,.36),0 0 26px rgba(34,211,238,.22)!important}
+}
+.tabs button.on{animation:tabBounce .28s cubic-bezier(.22,1,.36,1)}
+.hero-faces>span{display:inline-flex;animation:facePop .5s cubic-bezier(.22,1,.36,1) both}
+.hero-faces>span:nth-child(2){animation-delay:55ms}
+.hero-faces>span:nth-child(3){animation-delay:110ms}
+.hero-faces>span:nth-child(4){animation-delay:165ms}
+.hero-faces>span:nth-child(5){animation-delay:220ms}
+.hero-faces>span:nth-child(6){animation-delay:275ms}
+.hero-faces>span:nth-child(7){animation-delay:330ms}
+.hero-faces>span:nth-child(8){animation-delay:385ms}
+.hero-faces>span:nth-child(9){animation-delay:440ms}
+
+/* Sparkle burst overlay (non-blocking) */
+.sparkle-layer{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.sparkle-dot{
+  position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0%,var(--sc,#67e8f9) 60%,transparent 100%);
+  box-shadow:0 0 12px var(--sc,#67e8f9);
+  animation:sparkleFly .85s cubic-bezier(.16,1,.3,1) forwards}
+
+@keyframes cinReveal{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes facePop{from{opacity:0;transform:translateY(8px) scale(.84)}to{opacity:1;transform:none}}
+@keyframes tabBounce{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes tourSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sparkleFly{
+  0%{opacity:1;transform:translate(0,0) scale(.5)}
+  65%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-60px)) scale(1.25)}}
+
+@media(prefers-reduced-motion:reduce){
+  .cinematic-hero,.cinematic-faces .cin-face,.hero-faces>span,.tabs button.on,.tour60-card,.sparkle-dot{
+    animation:none!important;transition:none!important}
+  .mini-btn:active,.chip:active,.preset-row button:active,.explore-card:active,.voice-chip:active,
+  .cinematic-ctas button:active,.tour60-nav button:active,.btn-thisisme:active,.profile-quick button:active,
+  .iam-btn:active,.home-more:active,.explore-card:hover,.daily-card:hover,.river-card:hover,.ph-card:hover,.row-item:hover{
+    transform:none!important}
+}
+@media print{
+  .cinematic-hero,.lawrence-banner,.tour60-overlay,.sparkle-layer{display:none!important}
+}
+
+/* Ann personal card/banner + Leave your voice */
+.ann-share-card{margin-top:12px;padding:13px;border-radius:18px;background:rgba(3,17,36,.58);
+  border:1px solid rgba(251,191,36,.5);box-shadow:0 0 20px rgba(251,191,36,.14)}
+.ann-share-card code{display:block;overflow-wrap:anywhere;background:rgba(2,10,24,.62);
+  border:1px solid rgba(251,191,36,.35);border-radius:12px;padding:10px;margin-top:10px;color:#fde68a;font-size:12.5px}
+.ann-banner{margin:12px 0;padding:15px;border-radius:20px;color:#fff;
+  background:radial-gradient(420px 220px at 8% 0%,rgba(251,191,36,.30),transparent 62%),
+    linear-gradient(150deg,rgba(146,64,14,.72),rgba(30,27,75,.78));
+  border:1px solid rgba(251,191,36,.55);box-shadow:0 0 26px rgba(251,191,36,.20)}
+.ann-banner h3{font-size:21px;margin:0 0 4px}
+.ann-banner p{color:#fef3c7;line-height:1.5;font-size:14px}
+.leave-voice-card{margin:14px 0;padding:16px;border-radius:22px;color:#ecfeff;
+  background:radial-gradient(460px 240px at 8% 0%,rgba(45,212,191,.30),transparent 62%),
+    linear-gradient(150deg,rgba(6,78,59,.72),rgba(8,47,73,.82));
+  border:1px solid rgba(45,212,191,.55);box-shadow:0 0 28px rgba(45,212,191,.20)}
+.leave-voice-card h3{font-size:20px;margin:0 0 5px}
+.leave-voice-card p{color:#ccfbf1;line-height:1.55;font-size:14px}
+.leave-voice-card button{min-height:48px;padding:10px 17px;border-radius:999px;font-weight:900;cursor:pointer;
+  background:linear-gradient(135deg,#0d9488,#0284c7);color:#fff;border:1.5px solid #5eead4;
+  box-shadow:0 0 20px rgba(45,212,191,.38)}
+.voice-modal{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(1,6,16,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.voice-sheet{width:min(680px,100%);max-height:94dvh;overflow-y:auto;border-radius:24px 24px 0 0;
+  padding:18px 16px calc(20px + env(safe-area-inset-bottom));color:#ecfeff;
+  background:linear-gradient(165deg,rgba(10,44,78,.97),rgba(3,17,36,.98));
+  border:1px solid rgba(103,232,249,.55);box-shadow:0 -18px 50px rgba(0,0,0,.5),0 0 34px rgba(34,211,238,.24)}
+.voice-sheet h3{font-size:22px;margin:0 0 5px}
+.voice-sheet p{color:#c7e6f5;line-height:1.55;font-size:14px}
+.voice-sheet label{display:block;font-weight:800;color:#bae6fd;font-size:13px;margin:13px 0 5px}
+.voice-sheet input[type="text"],.voice-sheet select,.voice-sheet textarea{width:100%;min-height:48px;
+  border-radius:14px;border:1.5px solid rgba(103,232,249,.45);background:rgba(3,17,36,.72);
+  color:#fff;padding:11px 13px;font-size:16px}
+.voice-sheet textarea{min-height:110px;line-height:1.5;resize:vertical}
+.voice-record{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:13px;
+  border-radius:18px;background:rgba(3,17,36,.58);border:1px solid rgba(45,212,191,.45)}
+.voice-record button{min-height:48px;padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer;
+  border:1.5px solid rgba(94,234,212,.65);background:rgba(6,78,59,.82);color:#ccfbf1}
+.voice-record button.recording{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff;border-color:#fda4af;
+  box-shadow:0 0 22px rgba(244,63,94,.5)}
+.voice-record audio{width:100%}
+.voice-consent{display:grid;gap:9px;margin:14px 0;padding:13px;border-radius:18px;
+  background:rgba(3,17,36,.58);border:1px solid rgba(251,191,36,.42)}
+.voice-consent label{display:flex;gap:10px;align-items:flex-start;margin:0;color:#fef3c7;font-size:14px;line-height:1.45}
+.voice-consent input{width:22px;height:22px;flex:0 0 22px;margin-top:1px;accent-color:#22d3ee}
+.voice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.voice-actions button{min-height:50px;padding:11px 17px;border-radius:999px;font-weight:900;cursor:pointer;
+  border:1.5px solid rgba(103,232,249,.55);background:rgba(8,47,73,.9);color:#bae6fd}
+.voice-actions button.primary{background:linear-gradient(135deg,#0284c7,#0e7490);color:#fff;border-color:#67e8f9}
+.voice-actions button:disabled{opacity:.42;cursor:not-allowed}
+@media print{.ann-banner,.leave-voice-card,.voice-modal{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -2172,7 +2608,7 @@ function highlightName(p, toks) {
 function renderSearch() {
   const q = normTxt($("sr-q").value.trim());
   const toks = q ? q.split(/\s+/) : [];
-  if (!toks.length && !srLine) {
+  if (!toks.length && !srLine && !(window.__srFilters && window.__srFilters.size)) {
     srFirstHit = null;
     $("sr-count").textContent = `${D.persons.length.toLocaleString()} people · ${D.stories.length} stories · ${(D.audios || []).length} voices — start typing`;
     $("sr-list").innerHTML = srEmptyHtml("Who are you looking for?",
@@ -2181,8 +2617,13 @@ function renderSearch() {
     return;
   }
   const scored = [];
+  const srFilters = window.__srFilters || new Set();
   for (const x of searchIndex) {
     if (srLine && x.p.line !== srLine) continue;
+    if (srFilters.has("living") && !x.p.living) continue;
+    if (srFilters.has("photo") && !x.p.portrait && !(x.p.photo_ids || []).length) continue;
+    if (srFilters.has("story") && !(x.p.story_ids || []).length) continue;
+    if (srFilters.has("voice") && !(x.p.audio_ids || []).length) continue;
     if (!toks.every(t => x.hay.includes(t))) continue;
     let score = 0;
     for (const t of toks) {
@@ -2732,7 +3173,7 @@ function renderRadialLabels(state) {
         out.push(...(layout._labelGrid.get(gx + ":" + gy) || []));
     return out;
   };
-  const placed = everyone ? [] : [{x0: 398, x1: 602, y0: 540, y1: 602}];
+  const placed = everyone ? [] : [{x0: 500 - 102 / z, x1: 500 + 102 / z, y0: 500 + 38 / z, y1: 500 + 104 / z}];
   const pad = 4 / z, padX = 9 / z;
   let html = "";
   for (const n of cands) {
@@ -2761,8 +3202,8 @@ function renderRadialLabels(state) {
       if (b.x0 < vx0 + 6 / z || b.x1 > vx1 - 6 / z || b.y0 < vy0 + 6 / z || b.y1 > vy1 - 6 / z) continue;
       if (placed.some(o => b.x0 < o.x1 + pad && b.x1 > o.x0 - pad && b.y0 < o.y1 + pad && b.y1 > o.y0 - pad)) continue;
       if (nearNodes(b).some(m => m !== n && (n.gen === 0 ? m.gen === 0 : m.gen <= (everyone ? 2 : 3)) &&
-          b.x0 < m.x + m.r * scale * 0.8 && b.x1 > m.x - m.r * scale * 0.8 &&
-          b.y0 < m.y + m.r * scale * 0.8 && b.y1 > m.y - m.r * scale * 0.8)) continue;
+          b.x0 < m.x + m.r * scale * 0.42 && b.x1 > m.x - m.r * scale * 0.42 &&
+          b.y0 < m.y + m.r * scale * 0.42 && b.y1 > m.y - m.r * scale * 0.42)) continue;
       box = b; break;
     }
     if (!box) continue;
@@ -4241,6 +4682,1191 @@ tabRendered.tree = true;
   if (splash) {
     requestAnimationFrame(() => splash.classList.add("gone"));
     setTimeout(() => splash.remove(), 650);
+  }
+})();
+
+
+// =========================================================================
+// 11. POLISH LAYER — fan/river presets, map help, story reading, lightbox,
+//     profile actions, home declutter, search filters, share preview,
+//     print-current, kids simplification. Runs after usability layer.
+// =========================================================================
+(function polishLayer() {
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const firstName = p => ((p.names.given || p.names.display || "").split(/\s+/)[0] || p.names.display);
+  const copy = async (text, msg) => {
+    try { await navigator.clipboard.writeText(text); toast(msg); }
+    catch (e) { toast(text); }
+  };
+  const initParam = (k) => {
+    try {
+      const loc = new URLSearchParams(location.search).get(k);
+      if (loc !== null) return loc;
+      const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav && nav.name) return new URL(nav.name).searchParams.get(k);
+    } catch (e) {}
+    return null;
+  };
+  const vibrate = (ms = 10) => {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      try { navigator.vibrate(ms); } catch (e) {}
+    }
+  };
+  function sparkleBurst(cx, cy) {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    } catch (e) {}
+    const layer = document.createElement("div");
+    layer.className = "sparkle-layer";
+    layer.setAttribute("aria-hidden", "true");
+    const x = typeof cx === "number" ? cx : window.innerWidth / 2;
+    const y = typeof cy === "number" ? cy : Math.min(window.innerHeight * 0.45, 360);
+    const colors = ["#67e8f9", "#a78bfa", "#2dd4bf", "#fde047", "#38bdf8", "#f472b6"];
+    for (let i = 0; i < 20; i++) {
+      const dot = document.createElement("span");
+      dot.className = "sparkle-dot";
+      const ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.25;
+      const dist = 42 + Math.random() * 88;
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      dot.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      dot.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 14) + "px");
+      dot.style.setProperty("--sc", colors[i % colors.length]);
+      dot.style.animationDelay = Math.round(Math.random() * 90) + "ms";
+      layer.appendChild(dot);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 1050);
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target && e.target.closest && e.target.closest("[data-thisisme]");
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    sparkleBurst(r.left + r.width / 2, r.top + r.height / 2);
+    vibrate(10);
+  });
+
+  // ---------- Fan presets + label guidance ----------
+  (function fanPresets() {
+    const pane = $("art-pane"); if (!pane || $("fan-presets")) return;
+    const row = document.createElement("div");
+    row.className = "preset-row"; row.id = "fan-presets";
+    row.setAttribute("role", "group"); row.setAttribute("aria-label", "Fan zoom presets");
+    row.innerHTML = [["1", "Whole fan"], ["2", "Branch"], ["3.2", "Close-up names"]]
+      .map(([z, l], i) => `<button data-fan-preset="${z}" class="${i === 0 ? "on" : ""}" aria-pressed="${i === 0}">${l}</button>`).join("")
+      + `<span class="fb-summary" id="fan-label-note" style="align-self:center;color:#bae6fd;font-size:13px">Names stay readable — zoom in and more appear.</span>`;
+    const title = $("art-title");
+    title.parentNode.insertBefore(row, title.nextSibling);
+    row.querySelectorAll("[data-fan-preset]").forEach(b => b.onclick = () => {
+      row.querySelectorAll("button").forEach(x => {
+        x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      const t = radialCentered(+b.dataset.fanPreset);
+      animateRadial(artState, t.z, t.tx, t.ty);
+      setTimeout(updateFanNote, 650);
+    });
+    function updateFanNote() {
+      const n = document.querySelectorAll("#art-svg .radial-lbl").length;
+      const note = $("fan-label-note");
+      if (note) note.textContent = n + " names shown at this zoom — pinch or use Branch / Close-up for more.";
+    }
+    const _renderArt = renderArt;
+    renderArt = function () { _renderArt(); setTimeout(updateFanNote, 60); };
+    ["art-zoom-in", "art-zoom-out", "art-zoom-reset"].forEach(id => {
+      const el = $(id); if (!el) return;
+      const old = el.onclick;
+      el.onclick = e => { if (old) old(e); setTimeout(updateFanNote, 650); };
+    });
+  })();
+
+  // ---------- River: generation jump + clear filters + summary ----------
+  (function riverTools() {
+    const head = document.querySelector(".river-head"); if (!head || $("river-filter-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "filter-bar"; bar.id = "river-filter-bar";
+    bar.innerHTML = `<select id="river-jump" aria-label="Jump to generation"><option value="">Jump to generation…</option></select>
+      <span class="fb-summary" id="river-filter-summary"></span>
+      <button id="river-clear" type="button">Clear filters</button>`;
+    head.appendChild(bar);
+    function syncRiverBar() {
+      const jump = $("river-jump"); if (!jump) return;
+      const heads = [...document.querySelectorAll(".river-band-head h3")];
+      const cur = jump.value;
+      jump.innerHTML = `<option value="">Jump to generation…</option>` + heads.map((h, i) =>
+        `<option value="${i}">${esc(h.textContent)}</option>`).join("");
+      jump.value = cur;
+      const active = [];
+      if (riverFilter) active.push(riverFilter);
+      [["river-line", "line"], ["river-era", "era"], ["river-country", "country"]].forEach(([id, l]) => {
+        const v = $(id) && $(id).value; if (v) active.push(l + ": " + v);
+      });
+      const q = $("river-q") && $("river-q").value.trim(); if (q) active.push("“" + q + "”");
+      $("river-filter-summary").textContent = active.length
+        ? "Showing " + active.join(" · ") + " — sideways rows are generations."
+        : "Everyone, generation by generation. Swipe a row sideways; tap a face.";
+      $("river-clear").style.display = active.length ? "" : "none";
+    }
+    $("river-jump").onchange = e => {
+      const band = document.querySelectorAll(".river-band")[+e.target.value];
+      if (band) band.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    $("river-clear").onclick = () => {
+      riverFilter = "";
+      document.querySelectorAll("#river-chips .chip").forEach(x => x.classList.toggle("on", !x.dataset.river));
+      ["river-line", "river-era", "river-country"].forEach(id => { if ($(id)) $(id).value = ""; });
+      if ($("river-q")) $("river-q").value = "";
+      renderRiver(); toast("River filters cleared");
+    };
+    const _renderRiver = renderRiver;
+    renderRiver = function () { _renderRiver(); syncRiverBar(); };
+    // Original handlers captured the pre-polish renderRiver; resync after them.
+    head.addEventListener("click", () => setTimeout(syncRiverBar, 60));
+    head.addEventListener("change", () => setTimeout(syncRiverBar, 60));
+    head.addEventListener("input", () => setTimeout(syncRiverBar, 160));
+  })();
+
+  // ---------- Map: hint, clear filters, summary ----------
+  (function mapTools() {
+    const page = document.querySelector("#view-map .page"); if (!page || $("map-filter-bar")) return;
+    const box = $("mapbox");
+    if (box && !$("map-hint")) {
+      const hint = document.createElement("div");
+      hint.className = "map-hint"; hint.id = "map-hint";
+      hint.textContent = "Tap a face pin · number = events there · arcs = journeys";
+      box.appendChild(hint);
+    }
+    const bar = document.createElement("div");
+    bar.className = "filter-bar"; bar.id = "map-filter-bar";
+    bar.innerHTML = `<span class="fb-summary" id="map-filter-summary"></span>
+      <button id="map-clear" type="button">Clear map filters</button>`;
+    box.parentNode.insertBefore(bar, box);
+    function syncMapBar() {
+      const active = [];
+      [["m-line", "line"], ["m-cent", "century"], ["m-tier", "tier"], ["m-ev", "event"]].forEach(([id, l]) => {
+        const el = $(id); if (el && el.value) active.push(l + ": " + el.options[el.selectedIndex].text);
+      });
+      if (mapJourneyPid && byId.get(mapJourneyPid)) active.push("journey: " + byId.get(mapJourneyPid).names.display);
+      const s = $("map-filter-summary");
+      if (s) s.textContent = active.length ? "Filtered by " + active.join(" · ") : "All places and migration arcs shown.";
+      $("map-clear").style.display = active.length ? "" : "none";
+    }
+    $("map-clear").onclick = () => {
+      ["m-line", "m-cent", "m-tier", "m-ev"].forEach(id => { if ($(id)) $(id).value = ""; });
+      mapJourneyPid = ""; journeyStep = -1;
+      if ($("map-journey")) $("map-journey").value = "";
+      if ($("map-journey-play")) $("map-journey-play").style.display = "none";
+      if ($("map-century")) $("map-century").value = 2000;
+      renderMap(); toast("Map filters cleared");
+    };
+    const _renderMap = renderMap;
+    renderMap = function () { _renderMap(); syncMapBar(); };
+    page.addEventListener("change", () => setTimeout(syncMapBar, 80));
+    page.addEventListener("click", () => setTimeout(syncMapBar, 80));
+    page.addEventListener("input", () => setTimeout(syncMapBar, 80));
+    syncMapBar();
+  })();
+
+  // ---------- Story reading toolbar + print current ----------
+  let currentStoryId = null;
+  function addReadingTools(sid) {
+    const body = $("sh-body"); if (!body || $("read-tools")) return;
+    const st = sid && storyById.get(sid);
+    const words = st ? stripHtml(st.html).split(/\s+/).filter(Boolean).length
+      : body.textContent.split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 200));
+    const idx = st ? D.stories.findIndex(s => s.id === sid) : -1;
+    const tools = document.createElement("div");
+    tools.id = "read-tools";
+    tools.innerHTML = `<div class="read-progress" aria-hidden="true"><i id="read-progress-bar"></i></div>
+      <div class="read-tools" role="group" aria-label="Reading tools">
+        <span class="read-meta">${mins} min read${st ? " · story " + (idx + 1) + " of " + D.stories.length : ""}</span>
+        <button id="read-smaller" aria-label="Smaller text">A−</button>
+        <button id="read-bigger" aria-label="Bigger text">A+</button>
+        ${idx > 0 ? `<button id="read-prev">← Prev story</button>` : ""}
+        ${idx >= 0 && idx < D.stories.length - 1 ? `<button id="read-next">Next story →</button>` : ""}
+        <button id="read-share">↗ Share</button>
+        <button id="read-print">Print</button>
+        <button id="read-top">↑ Top</button>
+      </div>`;
+    body.classList.add("reading");
+    body.style.setProperty("--read-size", (store.get("ft-read-size") || "17") + "px");
+    body.insertBefore(tools, body.firstChild);
+    body.scrollTop = 0;
+    const setSize = d => {
+      const cur = parseInt(store.get("ft-read-size") || "17", 10);
+      const next = Math.min(22, Math.max(15, cur + d));
+      store.set("ft-read-size", String(next));
+      body.style.setProperty("--read-size", next + "px");
+      toast("Story text " + next + "px");
+    };
+    $("read-smaller").onclick = () => setSize(-1);
+    $("read-bigger").onclick = () => setSize(1);
+    if ($("read-prev")) $("read-prev").onclick = () => openStoryModal(D.stories[idx - 1].id);
+    if ($("read-next")) $("read-next").onclick = () => openStoryModal(D.stories[idx + 1].id);
+    $("read-share").onclick = () => {
+      const url = location.origin + location.pathname + (sid ? "?story=" + encodeURIComponent(sid) : "")
+        + (viewerId ? (sid ? "&" : "?") + "iam=" + encodeURIComponent(viewerId) : "");
+      if (navigator.share) navigator.share({ title: st ? st.title : "Family story", url }).catch(() => {});
+      else copy(url, "Story link copied");
+    };
+    $("read-print").onclick = () => printCurrentSheet();
+    $("read-top").onclick = () => body.scrollTo({ top: 0, behavior: "smooth" });
+    body.onscroll = () => {
+      const max = body.scrollHeight - body.clientHeight;
+      const bar = $("read-progress-bar");
+      if (bar) bar.style.width = (max > 0 ? Math.min(100, body.scrollTop / max * 100) : 100) + "%";
+    };
+  }
+  function printCurrentSheet() {
+    document.body.classList.add("print-sheet");
+    const done = () => document.body.classList.remove("print-sheet");
+    window.addEventListener("afterprint", done, { once: true });
+    setTimeout(() => { window.print(); setTimeout(done, 800); }, 60);
+  }
+  window.__printCurrentSheet = printCurrentSheet;
+  const _openStoryModalP = openStoryModal;
+  openStoryModal = function (sid) {
+    currentStoryId = sid;
+    _openStoryModalP(sid);
+    if (storyById.has(sid)) addReadingTools(sid);
+  };
+
+  // ---------- Profile quick actions + counts ----------
+  const _openPersonSheetP = openPersonSheet;
+  openPersonSheet = function (pid, tab) {
+    _openPersonSheetP(pid, tab);
+    const p = byId.get(pid); if (!p) return;
+    let row = $("profile-quick");
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "profile-quick"; row.id = "profile-quick";
+      $("sh-actions").after(row);
+    }
+    const photos = (p.photo_ids || []).length, stories = (p.story_ids || []).length,
+      voices = (p.audio_ids || []).length, places = (p.place_idxs || []).length;
+    row.innerHTML = `
+      <button data-pq="family">Family</button>
+      <button data-pq="photos">Photos${photos ? " (" + photos + ")" : ""}</button>
+      <button data-pq="places">Places${places ? " (" + places + ")" : ""}</button>
+      ${stories ? `<button data-pq="story">Story</button>` : ""}
+      ${voices ? `<button data-pq="voices">🎙 Voice${voices > 1 ? "s (" + voices + ")" : ""}</button>` : ""}
+      <button data-pq="print">Print profile</button>`;
+    row.querySelectorAll("[data-pq]").forEach(b => b.onclick = () => {
+      const k = b.dataset.pq;
+      if (k === "focus") { closeSheet(); centerOnPerson(pid); }
+      else if (k === "print") printCurrentSheet();
+      else if (k === "voices") openPersonSheet(pid, "story");
+      else openPersonSheet(pid, k);
+    });
+  };
+  const _renderFocusP = renderFocus;
+  renderFocus = function (anim) {
+    _renderFocusP(anim);
+    const p = byId.get(focusId); const card = $("center-card");
+    if (!p || !card || card.querySelector(".profile-counts")) return;
+    const bits = [];
+    if ((p.story_ids || []).length) bits.push("📖 Story");
+    if ((p.photo_ids || []).length) bits.push("🖼 " + p.photo_ids.length + " photo" + (p.photo_ids.length > 1 ? "s" : ""));
+    if ((p.audio_ids || []).length) bits.push("🎙 " + p.audio_ids.length + " voice" + (p.audio_ids.length > 1 ? "s" : ""));
+    if ((p.place_idxs || []).length) bits.push("📍 " + p.place_idxs.length + " places");
+    if (!bits.length) return;
+    const div = document.createElement("div");
+    div.className = "profile-counts";
+    div.innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join("");
+    const actions = card.querySelector(".center-actions");
+    if (actions) card.insertBefore(div, actions);
+  };
+  renderFocus();
+
+
+  // ---------- Derived family-story summary (no invented facts) ----------
+  function descendantCount(pid) {
+    const seen = new Set(); const queue = [...kidsOf(byId.get(pid))];
+    while (queue.length) {
+      const id = queue.shift(); if (seen.has(id) || !byId.has(id)) continue;
+      seen.add(id); queue.push(...kidsOf(byId.get(id)));
+    }
+    return seen.size;
+  }
+  function ancestorInfo(p) {
+    const seen = new Map([[p.id, 0]]); const queue = [p.id]; let farthest = p, farDepth = 0;
+    while (queue.length) {
+      const id = queue.shift(); const depth = seen.get(id); const person = byId.get(id);
+      if (!person) continue;
+      if (depth > farDepth || (depth === farDepth && (+yearOf(person.birth) || 9999) < (+yearOf(farthest.birth) || 9999))) {
+        farthest = person; farDepth = depth;
+      }
+      bioParents(person).forEach(par => {
+        if (!seen.has(par.person_id) && byId.has(par.person_id)) {
+          seen.set(par.person_id, depth + 1); queue.push(par.person_id);
+        }
+      });
+    }
+    const countries = new Map();
+    seen.forEach((depth, id) => {
+      if (!depth) return;
+      const c = countryOf(birthPlace(byId.get(id)));
+      if (c) countries.set(c, (countries.get(c) || 0) + 1);
+    });
+    return { count: seen.size - 1, farthest, farDepth,
+      countries: [...countries.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]) };
+  }
+  function storyHighlight(p) {
+    const keywords = /teacher|coach|surgeon|doctor|nurse|farmer|homestead|immigrat|migrat|served|army|navy|air force|school|founded|built|worked|occupation|postal|pharmacist|midwife|reservation|sitting bull|mash|regent|mayor|governor/i;
+    for (const sid of (p.story_ids || [])) {
+      const st = storyById.get(sid); if (!st) continue;
+      const text = stripHtml(st.html).replace(/\s+/g, " ").trim();
+      const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+      const names = [p.names.display, firstName(p) + " " + (p.names.surname || ""), ...(p.names.nicknames || [])]
+        .filter(Boolean);
+      const hit = sentences.find(x => names.some(n => x.includes(n)) && keywords.test(x) && !/\b(son|daughter) of\b/i.test(x) && x.length < 320)
+        || sentences.find(x => names.some(n => x.includes(n)) && keywords.test(x) && x.length < 320)
+        || sentences.find(x => x.includes(p.names.display) && x.length < 300);
+      if (hit) return { text: hit.trim(), title: st.title, tier: st.tier };
+    }
+    return null;
+  }
+  function profileSummaryHtml(p) {
+    const parents = parentsOf(p).map(x => ({ ...x, person: byId.get(x.person_id) })).filter(x => x.person);
+    const spouses = spousesOf(p).map(id => byId.get(id)).filter(Boolean);
+    const kids = kidsOf(p).map(id => byId.get(id)).filter(Boolean);
+    const sibs = siblingsOf(p).filter(id => id !== p.id);
+    const anc = ancestorInfo(p);
+    const desc = descendantCount(p.id);
+    const by = +yearOf(p.birth), dy = +yearOf(p.death);
+    const birthPlaceTxt = birthPlace(p), deathPlaceTxt = deathPlace(p);
+    const mig = migrationOf(p);
+    const mapped = [...new Set((p.place_idxs || []).map(i => D.places[i]).filter(Boolean)
+      .sort((a, b) => (a.year || 0) - (b.year || 0)).map(x => x.place))];
+    const originBits = [];
+    originBits.push(lineStyle(p).name + " line");
+    if (birthPlaceTxt) originBits.push("born " + (p.living ? (by ? "in " + by + " " : "") : (fullDate(p.birth) ? fullDate(p.birth) + " " : "")) + "in " + birthPlaceTxt);
+    else if (by) originBits.push("born in " + by + (p.living ? " (year only shown for living family)" : ""));
+    if (parents.length) originBits.push("recorded child of " + parents.map(x =>
+      x.person.names.display + (x.evidence_tier === "claim" ? " (tree claim)" : "")).join(" and "));
+    if (anc.count) originBits.push(anc.count.toLocaleString() + " traced ancestors in this tree" +
+      (anc.farDepth ? ", back " + anc.farDepth + " generations to " + anc.farthest.names.display +
+        (yearOf(anc.farthest.birth) ? " (b. " + yearOf(anc.farthest.birth) + ")" : "") : ""));
+    if (anc.countries.length) originBits.push("ancestor birthplaces recorded in " + anc.countries.join(", "));
+    const journeyBits = [];
+    if (mig) journeyBits.push(mig.label + ": " + mig.from + " → " + mig.to + " (from recorded birth/death places)");
+    if (mapped.length) journeyBits.push("mapped places: " + mapped.slice(0, 5).join(" → ") + (mapped.length > 5 ? " → …" : ""));
+    else if (birthPlaceTxt && deathPlaceTxt && birthPlaceTxt !== deathPlaceTxt)
+      journeyBits.push(birthPlaceTxt + " → " + deathPlaceTxt);
+    if (!journeyBits.length) journeyBits.push(p.living
+      ? "No mapped journey is recorded yet — living profiles show year and town only."
+      : "No mapped journey is recorded yet for this profile.");
+    const familyBits = [];
+    if (spouses.length) familyBits.push("partner" + (spouses.length > 1 ? "s" : "") + ": " + spouses.map(x => x.names.display).join(", "));
+    if (kids.length) familyBits.push(kids.length + " recorded child" + (kids.length > 1 ? "ren" : "") +
+      (kids.length <= 6 ? ": " + kids.map(x => x.names.display).join(", ") : ""));
+    if (sibs.length) familyBits.push(sibs.length + " recorded sibling" + (sibs.length > 1 ? "s" : ""));
+    if (desc) familyBits.push(desc.toLocaleString() + " recorded descendants in this tree");
+    if (!familyBits.length) familyBits.push("No partner, children, or siblings are linked yet in this tree.");
+    const fun = [];
+    if ((p.names.nicknames || []).length) fun.push("Known as “" + p.names.nicknames.join("”, “") + ".”");
+    if (!p.living && by && dy && dy > by) fun.push("Lived about " + (dy - by) + " years" +
+      (Math.floor(by / 100) !== Math.floor(dy / 100) ? ", across two centuries." : "."));
+    if (p.living && by) fun.push("Part of the living generation keeping this story going.");
+    if (kids.length >= 5) fun.push("A big recorded family — " + kids.length + " children linked here.");
+    if ((p.audio_ids || []).length) fun.push("You can hear " + p.audio_ids.length + " real voice recording" +
+      (p.audio_ids.length > 1 ? "s" : "") + " connected to this profile.");
+    if ((p.photo_ids || []).length) fun.push(p.photo_ids.length + " photo/record item" +
+      (p.photo_ids.length > 1 ? "s are" : " is") + " linked to this profile.");
+    if ((p.story_ids || []).length) fun.push("Featured in " + p.story_ids.length + " written family stor" +
+      (p.story_ids.length > 1 ? "ies." : "y."));
+    if (p.is_brick_wall) fun.push("This is a brick-wall ancestor — the trail before them is still being chased.");
+    if (viewerId && p.id !== viewerId) fun.push("To you: " + relLabel(p.id) + ".");
+    if (!fun.length) fun.push("Every new photo, story, or record added here will grow this summary automatically.");
+    const highlight = storyHighlight(p);
+    const intro = firstName(p) + " is part of the " + lineStyle(p).name + " line" +
+      (parents.length ? ", recorded child of " + parents.map(x => x.person.names.display).join(" and ") : "") +
+      (spouses.length ? ", partner of " + spouses.map(x => x.names.display).join(", ") : "") +
+      (kids.length ? ", and parent of " + kids.length + " recorded child" + (kids.length > 1 ? "ren" : "") : "") + ".";
+    return `<section class="story-summary" id="story-summary" aria-label="Family story summary for ${esc(p.names.display)}">
+      <div class="ss-k">Family story summary</div>
+      <h3>${esc(p.names.display)} — origin &amp; fun facts</h3>
+      <p>${esc(intro)}</p>
+      <div class="ss-grid">
+        <div class="ss-box"><b>Origin</b><span>${esc(originBits.join(" · "))}.</span></div>
+        <div class="ss-box"><b>Journey</b><span>${esc(journeyBits.join(" · "))}</span></div>
+        <div class="ss-box"><b>Family</b><span>${esc(familyBits.join(" · "))}.</span></div>
+        <div class="ss-box"><b>Fun facts</b><ul>${fun.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      </div>
+      ${highlight ? `<p style="margin-top:11px"><b style="color:#a5f3fc">From their story:</b> ${esc(highlight.text)}
+        <span style="color:#9fd8f2">(${esc(highlight.title)} · ${esc(highlight.tier)})</span></p>` : ""}
+      <p class="ss-note">Built only from names, dates, places, links, stories, photos, and voices already recorded on this page — nothing new is invented here. Claim-tier links stay labeled.</p>
+    </section>`;
+  }
+  window.__profileSummaryHtml = profileSummaryHtml;
+  const _renderSheetBodyP = renderSheetBody;
+  renderSheetBody = function () {
+    _renderSheetBodyP();
+    if (activeSheetTab !== "story" || !activeSheetPerson) return;
+    const body = $("sh-body");
+    if (!body || $("story-summary")) return;
+    const rel = body.querySelector(".rel-head");
+    const wrap = document.createElement("div");
+    try { wrap.innerHTML = profileSummaryHtml(activeSheetPerson); }
+    catch (e) { window.__summaryError = String(e && e.stack || e); return; }
+    const card = wrap.firstElementChild;
+    if (rel) rel.after(card); else body.insertBefore(card, body.firstChild);
+  };
+
+  // ---------- Lightbox: people chips, caption expand, swipe, keys, original ----------
+  const _openLightbox = openLightbox;
+  openLightbox = function (idx) {
+    _openLightbox(idx);
+    const ph = lbList[lbIdx]; if (!ph) return;
+    const cap = document.querySelector(".lb-cap");
+    let extra = $("lb-extra");
+    if (!extra) { extra = document.createElement("div"); extra.id = "lb-extra"; cap.appendChild(extra); }
+    const people = (ph.person_ids || []).map(id => byId.get(id)).filter(Boolean);
+    const longCap = (ph.caption || "").length > 180;
+    const txt = $("lb-text");
+    txt.classList.toggle("lb-text-clamped", longCap);
+    extra.innerHTML = `
+      ${longCap ? `<button class="lb-more" id="lb-more">Read full caption</button>` : ""}
+      ${people.length ? `<div class="lb-people" aria-label="People in this photo">${people.map(p =>
+        `<button data-lb-person="${esc(p.id)}">${esc(p.names.display)}${viewerId && p.id !== viewerId ? " · " + esc(relLabel(p.id).replace(/^Your /, "your ")) : ""}</button>`).join("")}</div>` : ""}
+      <div class="lb-people">
+        <a class="chip" href="media/${esc(ph.file)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:none">Open original</a>
+        <button id="lb-share">↗ Share photo link</button>
+      </div>
+      <p class="subtxt" style="margin:8px 0 0">Swipe or use ← → for the next photo. Small Facebook sources stay capped so faces never stretch.</p>`;
+    const more = $("lb-more");
+    if (more) more.onclick = () => {
+      const clamped = txt.classList.toggle("lb-text-clamped");
+      more.textContent = clamped ? "Read full caption" : "Show less";
+    };
+    extra.querySelectorAll("[data-lb-person]").forEach(b => b.onclick = () => {
+      $("lightbox").classList.remove("open"); openPersonSheet(b.dataset.lbPerson);
+    });
+    $("lb-share").onclick = () => copy(
+      location.origin + location.pathname + (people[0] ? "?person=" + encodeURIComponent(people[0].id) : ""),
+      "Photo link copied");
+  };
+  (function lightboxGestures() {
+    const lb = $("lightbox"); if (!lb) return;
+    let sx = null, sy = null;
+    lb.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; });
+    lb.addEventListener("pointerup", e => {
+      if (sx === null || !lb.classList.contains("open")) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 56 && Math.abs(dy) < Math.abs(dx) * .65) openLightbox(lbIdx + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
+      if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+    });
+  })();
+
+  // ---------- Home declutter: fewer doors first, folds for lists ----------
+  (function homeDeclutter() {
+    const grid = $("explore-grid"); if (!grid || $("home-explore-more")) return;
+    const cards = [...grid.querySelectorAll(".explore-card")];
+    const order = ["Guided tours", "Family tree", "Migration map", "Face wall", "Family movie", "How are we related?"];
+    cards.sort((a, b) => {
+      const ai = order.findIndex(t => a.textContent.includes(t));
+      const bi = order.findIndex(t => b.textContent.includes(t));
+      return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+    }).forEach(c => grid.appendChild(c));
+    const extra = cards.slice(6);
+    extra.forEach(c => c.style.display = "none");
+    if (extra.length) {
+      const btn = document.createElement("button");
+      btn.className = "home-more"; btn.id = "home-explore-more";
+      btn.textContent = "Show " + extra.length + " more ways to explore";
+      btn.setAttribute("aria-expanded", "false");
+      grid.after(btn);
+      btn.onclick = () => {
+        const open = btn.getAttribute("aria-expanded") === "true";
+        extra.forEach(c => c.style.display = open ? "none" : "");
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        btn.textContent = open ? "Show " + extra.length + " more ways to explore" : "Show fewer";
+      };
+    }
+    // Fold the three long lists; headings stay visible as summaries.
+    [["onthisday-list", "On this day", "births, deaths & weddings"],
+     ["upcoming-list", "Coming up", "next 45 days"],
+     ["recent-list", "Recently added", "new stories, photos & voices"]].forEach(([id, title, sub]) => {
+      const list = $(id); if (!list || list.closest("details")) return;
+      const head = list.previousElementSibling;
+      const details = document.createElement("details");
+      details.className = "home-fold"; if (id === "recent-list") details.id = "recent-fold";
+      details.innerHTML = `<summary>${esc(title)} <span>${esc(sub)} · tap to open</span></summary><div class="fold-body"></div>`;
+      list.parentNode.insertBefore(details, list);
+      details.querySelector(".fold-body").appendChild(list);
+      if (head && head.classList.contains("sec-h")) head.style.display = "none";
+    });
+    const banner = document.createElement("div");
+    banner.className = "kids-banner"; banner.id = "kids-banner";
+    banner.textContent = "Kids mode is on — bigger words, tap a face, hear a real voice, and ask: who is this to me?";
+    const hero = document.querySelector(".hero");
+    if (hero) hero.after(banner);
+  })();
+
+  // ---------- Search filters: living / photo / story + clear ----------
+  (function searchFilters() {
+    const page = document.querySelector("#view-search .page");
+    if (!page || $("sr-filter-row")) return;
+    const row = document.createElement("div");
+    row.className = "sr-filter-row"; row.id = "sr-filter-row";
+    row.setAttribute("role", "group"); row.setAttribute("aria-label", "Search result filters");
+    row.innerHTML = [["living", "Living"], ["photo", "With photo"], ["story", "With story"], ["voice", "With voice"]]
+      .map(([k, l]) => `<button data-sr-filter="${k}" aria-pressed="false">${l}</button>`).join("")
+      + `<button class="sr-clear" id="sr-clear-all">Clear search & filters</button>`;
+    const chips = $("sr-chips");
+    chips.parentNode.insertBefore(row, chips.nextSibling);
+    window.__srFilters = new Set();
+    row.querySelectorAll("[data-sr-filter]").forEach(b => b.onclick = () => {
+      const k = b.dataset.srFilter;
+      if (window.__srFilters.has(k)) window.__srFilters.delete(k); else window.__srFilters.add(k);
+      b.classList.toggle("on", window.__srFilters.has(k));
+      b.setAttribute("aria-pressed", window.__srFilters.has(k) ? "true" : "false");
+      renderSearch();
+    });
+    $("sr-clear-all").onclick = () => {
+      $("sr-q").value = ""; srLine = ""; srLimit = 40;
+      window.__srFilters.clear();
+      row.querySelectorAll("[data-sr-filter]").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
+      document.querySelectorAll("#sr-chips .chip").forEach(x => x.classList.toggle("on", !x.dataset.line));
+      document.querySelectorAll("#sr-scope .chip").forEach(x => x.classList.toggle("on", x.dataset.scope === "all"));
+      renderSearch(); if (window.__srExtraRun) window.__srExtraRun();
+      toast("Search cleared");
+    };
+  })();
+
+  // ---------- Share preview + person preview + Lawrence personal deep link ----------
+  const LAWRENCE_ID = "P_LAWRENCE_SEITZ";
+  const LAWRENCE_URL = "https://atlasforgetech.com/family-tree/?iam=P_LAWRENCE_SEITZ&person=P_LAWRENCE_SEITZ&tour=60";
+  const ANN_ID = "P_ANN_KOEFOOT_SNYDER";
+  const ANN_URL = "https://atlasforgetech.com/family-tree/?iam=P_ANN_KOEFOOT_SNYDER&person=P_ANN_KOEFOOT_SNYDER&tour=ann";
+  const _renderShare = renderShare;
+  renderShare = function () {
+    _renderShare();
+    const panel = $("panel-share"); if (!panel || $("share-preview")) return;
+    const base = "https://atlasforgetech.com/family-tree/";
+    const personal = viewerId ? base + "?iam=" + encodeURIComponent(viewerId) : base;
+    const me = viewerId && byId.get(viewerId);
+    const lawrence = byId.get(LAWRENCE_ID);
+    const preview = document.createElement("div");
+    preview.className = "share-preview"; preview.id = "share-preview";
+    preview.innerHTML = `<div class="sp-k">What family will see</div>
+      <h4>${me ? "Welcome, " + esc(firstName(me)) + " — this tree is framed around you" : "Welcome to the family"}</h4>
+      <p>${D.meta.counts.persons.toLocaleString()} people, ${D.stories.length} stories and ${(D.audios || []).length} real voices. ${me
+        ? "Opening your personal link sets “I am " + esc(firstName(me)) + "” automatically, so every card says how people connect to them."
+        : "They will be asked who they are first, then every card shows how people connect to them."}</p>
+      <code>${esc(personal)}</code>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="mini-btn" id="share-preview-copy">${me ? "Copy my personal link" : "Copy family link"}</button>
+        <a class="mini-btn ghost" href="${esc(personal)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Preview as recipient</a>
+      </div>
+      <div class="lawrence-share-card" id="lawrence-share-card">
+        <div class="lsc-top">
+          ${lawrence ? avatarHtml(lawrence) : ""}
+          <div>
+            <b>Lawrence’s personal link</b>
+            <span>Opens framed as Lawrence, with his profile &amp; the 60-second guided tour ready.</span>
+          </div>
+        </div>
+        <code>${esc(LAWRENCE_URL)}</code>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="mini-btn" id="lawrence-share-copy" type="button">Copy Lawrence’s link</button>
+          <a class="mini-btn ghost" id="lawrence-share-open" href="${esc(LAWRENCE_URL)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Preview link</a>
+        </div>
+      </div>
+      <div class="ann-share-card" id="ann-share-card">
+        <b>Ann Snyder’s personal link — ready for tonight</b>
+        <span style="display:block;color:#fde68a;font-size:13px;line-height:1.45;margin-top:3px">Opens framed as Ann, with her profile, Casey &amp; GJ, Jerry, her story, and a guided Ann path.</span>
+        <code>${esc(ANN_URL)}</code>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="mini-btn" id="ann-share-copy" type="button">Copy Ann’s link</button>
+          <a class="mini-btn ghost" id="ann-share-open" href="${esc(ANN_URL)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Preview Ann path</a>
+        </div>
+      </div>
+      <div class="leave-voice-card" id="leave-voice-share-card" style="margin-top:12px">
+        <h3>🎙 Leave your voice / story</h3>
+        <p>Record a memory or write one down. Nothing uploads or publishes automatically — it downloads/shares to Justin for review first.</p>
+        <button id="leave-voice-open-share" type="button">Leave a voice or story</button>
+      </div>
+      <p style="margin-top:10px;font-size:12.5px">Unlisted link only — anyone who gets it can view and forward it. Living people show year and town only.</p>`;
+    panel.querySelector(".qr-box").after(preview);
+    $("share-preview-copy").onclick = () => copy(personal, me ? "Personal link copied" : "Family link copied");
+    $("lawrence-share-copy").onclick = () => copy(LAWRENCE_URL, "Lawrence’s personal link copied");
+    $("ann-share-copy").onclick = () => copy(ANN_URL, "Ann’s personal link copied");
+    $("leave-voice-open-share").onclick = () => openLeaveVoice();
+    // Live person-card preview before generating the PNG.
+    const input = $("card-person");
+    if (input && !$("person-preview")) {
+      const pp = document.createElement("div");
+      pp.className = "person-preview"; pp.id = "person-preview";
+      input.after(pp);
+      const sync = () => {
+        const id = nameToId.get(input.value.trim().toLowerCase());
+        const p = id && byId.get(id);
+        if (!p) { pp.innerHTML = `<span>Pick a name from the list to preview their share card.</span>`; return; }
+        const place = p.birth?.place || p.death?.place || "";
+        const rel = viewerId && p.id !== viewerId ? relLabel(p.id) : "";
+        pp.innerHTML = `${avatarHtml(p)}<div><b>${esc(p.names.display)}</b>
+          <span>${esc([lifespan(p), place, rel].filter(Boolean).join(" · "))}</span>
+          <span>Card includes face, dates, family name and QR.</span></div>`;
+      };
+      input.addEventListener("input", sync); sync();
+    }
+  };
+  if (exploreRendered.share) { exploreRendered.share = false; }
+
+  // ---------- Print book: cover, contents, paper-friendly ----------
+  printBook = function () {
+    const w = window.open("", "_blank");
+    if (!w) { toast("Allow pop-ups to print the book"); return; }
+    const toc = D.stories.map((st, i) => `<li><span>${i + 1}. ${esc(st.title)}</span><span>${esc(st.years || "")}</span></li>`).join("");
+    const body = D.stories.map((st, i) =>
+      `<article><p class="num">Story ${i + 1} of ${D.stories.length}</p><h2>${esc(st.title)}</h2>
+       <p class="meta">${esc(st.years || "")} · ${esc(st.tier || "")}</p>${st.html}</article>`).join("");
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Hindmand & Seitz Family Stories</title>
+      <style>@page{margin:16mm 14mm;@bottom-center{content:"Hindmand & Seitz Family Stories · " counter(page)}}
+      body{font-family:Georgia,serif;max-width:720px;margin:0 auto;padding:24px 20px;line-height:1.65;color:#16242f}
+      .cover{text-align:center;padding:18vh 0 12vh;page-break-after:always}
+      .cover h1{font-size:38px;line-height:1.15}.cover p{color:#486274}
+      h1{text-align:center}h2{page-break-after:avoid;line-height:1.25}
+      article{border-top:1px solid #ccc;padding:24px 0;page-break-inside:auto}
+      .num{color:#0e7c86;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase}
+      .meta{color:#5a7182;font-size:13px}img{max-width:100%;height:auto}
+      .toc{page-break-after:always}.toc li{display:flex;justify-content:space-between;gap:18px;margin:7px 0}
+      a{color:#0645ad;text-decoration:none}</style></head><body>
+      <section class="cover"><h1>Hindmand &amp; Seitz<br>Family Stories</h1>
+      <p>${D.stories.length} stories · ${D.meta.counts.persons.toLocaleString()} people · ${(D.audios || []).length} voices online</p>
+      <p>atlasforgetech.com/family-tree</p><p>Evidence labels are kept with every story. Living people: year and town only.</p></section>
+      <section class="toc"><h1>Contents</h1><ol>${toc}</ol></section>${body}</body></html>`);
+    w.document.close();
+    setTimeout(() => w.print(), 450);
+  };
+
+  // ---------- Kids mode simplification ----------
+  const _setMode = setMode;
+  setMode = function (kids) {
+    _setMode(kids);
+    document.body.classList.toggle("kids-mode", kids);
+    const sub = $("top-sub");
+    if (sub) sub.textContent = kids ? "Tap a face · hear a voice · who is this to me?"
+      : "Justin + Kristy · Mason, Cole & Logan";
+    const storiesSub = $("stories-sub");
+    if (storiesSub) storiesSub.textContent = kids
+      ? "Pick a story and meet someone from long ago."
+      : D.stories.length + " family stories across both sides of the tree.";
+    if (kids) toast("Kids mode — bigger words, simpler pages");
+  };
+  if (document.body.classList.contains("kids-mode")) setMode(true);
+
+  // ---------- Shared single-channel voice chip player ----------
+  let activeVoiceAudio = null;
+  let activeVoiceBtn = null;
+  function stopVoiceChip() {
+    if (activeVoiceAudio) {
+      try { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; } catch (e) {}
+      activeVoiceAudio = null;
+    }
+    if (activeVoiceBtn) {
+      activeVoiceBtn.classList.remove("playing");
+      activeVoiceBtn.setAttribute("aria-pressed", "false");
+      const ico = activeVoiceBtn.querySelector(".vc-ico");
+      if (ico) ico.textContent = "▶";
+      activeVoiceBtn = null;
+    }
+  }
+  function toggleVoiceChip(btn, audioObj) {
+    if (!audioObj || !btn) return;
+    if (activeVoiceBtn === btn) { stopVoiceChip(); return; }
+    stopVoiceChip();
+    const a = new Audio("media/" + audioObj.file);
+    activeVoiceAudio = a;
+    activeVoiceBtn = btn;
+    btn.classList.add("playing");
+    btn.setAttribute("aria-pressed", "true");
+    const ico = btn.querySelector(".vc-ico");
+    if (ico) ico.textContent = "❚❚";
+    a.addEventListener("ended", () => { if (activeVoiceBtn === btn) stopVoiceChip(); });
+    a.addEventListener("error", () => { if (activeVoiceBtn === btn) stopVoiceChip(); });
+    const pr = a.play();
+    if (pr && typeof pr.catch === "function") pr.catch(() => {});
+  }
+
+  // ---------- Guided 60-second tour ----------
+  let tourIdx = -1;
+  let tourOverlay = null;
+  const carolVoice = (D.audios || []).find(a => (a.story_ids || []).includes("ST45") || /carol/i.test(a.title || a.narrator || "")) || (D.audios || [])[0];
+  const LAWRENCE_TOUR_STEPS = [
+    {
+      title: "Welcome — frame the tree around you",
+      desc: "Every card, photo, and story shows how each person connects to you. Tap “I am…” anytime to pick yourself.",
+      action() { closeSheet(); switchTab("home"); },
+      extra: () => `<button class="mini-btn" id="tour60-iam" type="button">I am…</button>`
+    },
+    {
+      title: "Lawrence Seitz — living story summary",
+      desc: "Each profile builds an origin, journey, family, and fun-facts summary strictly from recorded dates, places, and stories.",
+      action() { openPersonSheet(LAWRENCE_ID, "story"); }
+    },
+    {
+      title: "Carol “Honey” Seitz — story & real voice",
+      desc: "Read Carol’s family story or press play to hear her real voice recording right here.",
+      action() { openStoryModal(storyById.has("ST45") ? "ST45" : (D.stories[0] && D.stories[0].id)); },
+      extra: () => carolVoice ? `<button class="voice-chip" id="tour60-voice" type="button" aria-pressed="false"><span class="vc-ico">▶</span><span class="vc-txt">${esc(carolVoice.title.split("—")[0].trim())}</span><span class="vc-dur">${esc(carolVoice.duration || "")}</span></button>` : ""
+    },
+    {
+      title: "Ancestor Fan — generations at a glance",
+      desc: "Zoom from the whole fan down to close-up names, or export a high-resolution poster.",
+      action() { closeSheet(); switchTab("tree"); setVmode("art"); }
+    },
+    {
+      title: "Migration Map — across oceans & centuries",
+      desc: "Follow family journeys from Europe and across America. Tap any face pin to see events there.",
+      action() { closeSheet(); switchTab("map"); }
+    },
+    {
+      title: "Share & personal deep links",
+      desc: "Send a family link, print a story book, or copy Lawrence’s personal welcome link right from here.",
+      action() { closeSheet(); goExplore("share"); }
+    }
+  ];
+  const ANN_TOUR_STEPS = [
+    { title: "Welcome, Ann — framed around you",
+      desc: "Casey, GJ, Jerry, Kristy, and everyone else now show how they connect to you.",
+      action() { closeSheet(); switchTab("home"); } },
+    { title: "Ann Koefoot Snyder — your story summary",
+      desc: "Origin, journey, family, and fun facts built only from recorded dates, places, links, and your written story.",
+      action() { openPersonSheet(ANN_ID, "story"); } },
+    { title: "Casey Snyder Cole & GJ Snyder III",
+      desc: "Your children are linked with their partners — Casey with Morgan Cole, and GJ with Laura Prichard Snyder.",
+      action() { openPersonSheet("P_CASEY_SNYDER_COLE", "family"); },
+      extra: () => `<button class="mini-btn" id="tour-ann-gj" type="button">Open GJ</button><button class="mini-btn ghost" id="tour-ann-casey" type="button">Open Casey</button>` },
+    { title: "Ann & Jerry — the written story",
+      desc: "Read the full Ann Koefoot Snyder and Gerald Jerry Snyder story, with Casey and GJ included.",
+      action() { openStoryModal(storyById.has("ST46") ? "ST46" : (D.stories[0] && D.stories[0].id)); } },
+    { title: "Your parents & ancestor fan",
+      desc: "Dr Robert Koefoot and Vera Greene lead back through Koefoot, McComas, Greene, and Harrison lines — zoom the fan to reveal names.",
+      action() { closeSheet(); focusId = ANN_ID; focusTrail = [ANN_ID]; artRootMode = "focus"; switchTab("tree"); setVmode("art"); } },
+    { title: "Share Ann’s link or leave a voice",
+      desc: "Copy Ann’s personal link, print the story book, or leave a voice/story for Justin to review before anything publishes.",
+      action() { closeSheet(); goExplore("share"); },
+      extra: () => `<button class="mini-btn" id="tour-ann-voice" type="button">🎙 Leave your voice</button>` }
+  ];
+  let TOUR_STEPS = LAWRENCE_TOUR_STEPS;
+  function close60Tour() {
+    stopVoiceChip();
+    tourIdx = -1;
+    if (tourOverlay) { tourOverlay.remove(); tourOverlay = null; }
+  }
+  function render60Tour(finished) {
+    if (!tourOverlay) {
+      tourOverlay = document.createElement("div");
+      tourOverlay.className = "tour60-overlay";
+      tourOverlay.id = "tour60-overlay";
+      tourOverlay.setAttribute("role", "dialog");
+      tourOverlay.setAttribute("aria-label", "60-second guided tour");
+      document.body.appendChild(tourOverlay);
+    }
+    if (finished) {
+      tourOverlay.innerHTML = `<div class="tour60-card" id="tour60-card">
+        <div class="tour60-top"><span class="tour60-step">Tour complete</span>
+          <button class="tour60-skip" id="tour60-skip" type="button">Close</button></div>
+        <div class="tour60-bar" aria-hidden="true"><i id="tour60-progress" style="width:100%"></i></div>
+        <div class="tour60-title">✨ You’ve seen the whole family tree!</div>
+        <p class="tour60-desc">Tap any face, search any name or town, or share a personal link with relatives.</p>
+        <div class="tour60-nav">
+          <button class="t-back" id="tour60-replay" type="button">Replay tour</button>
+          <button class="t-next" id="tour60-done" type="button">Done</button>
+        </div>
+      </div>`;
+      $("tour60-skip").onclick = close60Tour;
+      $("tour60-done").onclick = close60Tour;
+      $("tour60-replay").onclick = () => start60Tour();
+      vibrate(10);
+      sparkleBurst();
+      return;
+    }
+    const st = TOUR_STEPS[tourIdx];
+    const pct = Math.round(((tourIdx + 1) / TOUR_STEPS.length) * 100);
+    tourOverlay.innerHTML = `<div class="tour60-card" id="tour60-card">
+      <div class="tour60-top">
+        <span class="tour60-step">Step ${tourIdx + 1} of ${TOUR_STEPS.length} · 60s tour</span>
+        <button class="tour60-skip" id="tour60-skip" type="button">Skip</button>
+      </div>
+      <div class="tour60-bar" aria-hidden="true"><i id="tour60-progress" style="width:${pct}%"></i></div>
+      <div class="tour60-title">${esc(st.title)}</div>
+      <p class="tour60-desc">${esc(st.desc)}</p>
+      ${st.extra ? `<div class="tour60-extra">${st.extra()}</div>` : ""}
+      <div class="tour60-nav">
+        <button class="t-back" id="tour60-back" type="button" ${tourIdx === 0 ? "disabled" : ""}>← Back</button>
+        <button class="t-next" id="tour60-next" type="button">${tourIdx === TOUR_STEPS.length - 1 ? "Finish ✨" : "Next →"}</button>
+      </div>
+    </div>`;
+    $("tour60-skip").onclick = close60Tour;
+    $("tour60-back").onclick = () => { if (tourIdx > 0) goTourStep(tourIdx - 1); };
+    $("tour60-next").onclick = () => {
+      vibrate(10);
+      if (tourIdx < TOUR_STEPS.length - 1) goTourStep(tourIdx + 1);
+      else render60Tour(true);
+    };
+    const iamBtn = $("tour60-iam");
+    if (iamBtn) iamBtn.onclick = () => openIamPicker();
+    const gjBtn = $("tour-ann-gj");
+    if (gjBtn) gjBtn.onclick = () => openPersonSheet("P_GJ_SNYDER", "family");
+    const caseyBtn = $("tour-ann-casey");
+    if (caseyBtn) caseyBtn.onclick = () => openPersonSheet("P_CASEY_SNYDER_COLE", "family");
+    const annVoiceBtn = $("tour-ann-voice");
+    if (annVoiceBtn) annVoiceBtn.onclick = () => openLeaveVoice(ANN_ID);
+    const vBtn = $("tour60-voice");
+    if (vBtn && carolVoice) vBtn.onclick = () => toggleVoiceChip(vBtn, carolVoice);
+  }
+  function goTourStep(idx) {
+    stopVoiceChip();
+    tourIdx = idx;
+    const st = TOUR_STEPS[idx];
+    if (st && st.action) { try { st.action(); } catch (e) {} }
+    render60Tour(false);
+  }
+  function start60Tour(kind) {
+    TOUR_STEPS = kind === "ann" ? ANN_TOUR_STEPS : LAWRENCE_TOUR_STEPS;
+    store.set("ft-cinematic-seen", "1");
+    goTourStep(0);
+  }
+  window.__start60Tour = start60Tour;
+  window.__startAnnTour = () => start60Tour("ann");
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && tourOverlay) { e.stopPropagation(); close60Tour(); }
+  });
+
+  // ---------- Cinematic hero panel on Home ----------
+  (function cinematicHero() {
+    const page = document.querySelector("#view-home .page");
+    if (!page || $("cinematic-hero")) return;
+    const force = initParam("welcome") === "1" || initParam("tour") === "60";
+    if (!force && store.get("ft-cinematic-seen")) return;
+    const heroIds = ["P_JUSTIN_HINDMAND","P_KRISTINE_SEITZ","P_MASON_HINDMAND","P_COLE_HINDMAND","P_LOGAN_HINDMAND",
+      "P_ANTONIA_DIVIS","P_ROBERT_KOEFOOT","P_ANN_KOEFOOT","P_HELEN_STOURAL","P_MILA_MCDONALD"];
+    const faces = heroIds.map(id => byId.get(id)).filter(p => p && p.portrait);
+    const extra = (typeof portraitPeople !== "undefined" ? portraitPeople : [])
+      .filter(p => !heroIds.includes(p.id)).slice(0, Math.max(0, 8 - faces.length));
+    const shownFaces = faces.concat(extra).slice(0, 8);
+    const voices = (D.audios || []).slice(0, 3);
+    const c = D.meta.counts;
+    const panel = document.createElement("section");
+    panel.className = "cinematic-hero";
+    panel.id = "cinematic-hero";
+    panel.setAttribute("aria-label", "Welcome to the Hindmand & Seitz Family Tree");
+    panel.innerHTML = `
+      <span class="cinematic-kicker">✦ Living Family Archive</span>
+      <h2>Meet the faces &amp; hear the voices that built our family.</h2>
+      <p class="cinematic-sub">From Bornholm and Bohemia to Nebraska and Texas — ${c.persons.toLocaleString()} relatives, ${c.stories} stories, and ${(D.audios || []).length} real family voice recordings.</p>
+      <div class="cinematic-faces" id="cinematic-faces">${shownFaces.map((p, i) =>
+        `<button class="cin-face" style="--i:${i}" data-cin-person="${esc(p.id)}" title="${esc(p.names.display)}" aria-label="${esc(p.names.display)}" type="button">${avatarHtml(p)}</button>`).join("")}</div>
+      <div class="cinematic-stats">
+        <span>${c.persons.toLocaleString()} people</span>
+        <span>${c.stories} stories</span>
+        <span>${(D.audios || []).length} real voices</span>
+        <span>${(typeof portraitPeople !== "undefined" ? portraitPeople.length : c.photos)} portraits</span>
+      </div>
+      ${voices.length ? `<div class="cinematic-voices-label">Hear a real voice</div>
+        <div class="cinematic-voices" id="cinematic-voices">${voices.map(a =>
+          `<button class="voice-chip" type="button" data-cin-audio="${esc(a.id)}" aria-pressed="false"><span class="vc-ico">▶</span><span class="vc-txt">${esc(a.title.split("—")[0].trim())}</span><span class="vc-dur">${esc(a.duration || "")}</span></button>`).join("")}</div>` : ""}
+      <div class="cinematic-ctas">
+        <button class="cin-btn-primary" id="cin-tour" type="button">▶ Start 60-second tour</button>
+        <button class="cin-btn-secondary" id="cin-iam" type="button">I am…</button>
+        <button class="cin-btn-ghost" id="cin-explore" type="button">Just explore</button>
+      </div>`;
+    page.insertBefore(panel, page.firstChild);
+    panel.querySelectorAll("[data-cin-person]").forEach(b => b.onclick = () => openPersonSheet(b.dataset.cinPerson));
+    panel.querySelectorAll("[data-cin-audio]").forEach(b => {
+      const a = (D.audios || []).find(x => x.id === b.dataset.cinAudio);
+      if (a) b.onclick = () => toggleVoiceChip(b, a);
+    });
+    $("cin-tour").onclick = () => { store.set("ft-cinematic-seen", "1"); start60Tour(); };
+    $("cin-iam").onclick = () => openIamPicker();
+    $("cin-explore").onclick = () => {
+      store.set("ft-cinematic-seen", "1");
+      stopVoiceChip();
+      panel.remove();
+      toast("Welcome in — tap any face or tab to explore");
+    };
+  })();
+
+  // ---------- Personalized Lawrence welcome banner on Home ----------
+  function renderLawrenceBanner() {
+    const existing = $("lawrence-banner");
+    if (viewerId !== LAWRENCE_ID) { if (existing) existing.remove(); return; }
+    if (existing) return;
+    const p = byId.get(LAWRENCE_ID);
+    const hero = document.querySelector("#view-home .hero");
+    if (!hero) return;
+    const banner = document.createElement("section");
+    banner.className = "lawrence-banner";
+    banner.id = "lawrence-banner";
+    banner.setAttribute("aria-label", "Personalized welcome for Lawrence");
+    banner.innerHTML = `
+      <div class="lb-head">
+        ${p ? avatarHtml(p) : ""}
+        <div>
+          <h3>Welcome, Lawrence</h3>
+          <p>The whole tree is framed around you — start the 60-second guided tour or jump straight into your profile &amp; story summary.</p>
+        </div>
+      </div>
+      <div class="lb-actions">
+        <button class="cin-btn-primary" id="lawrence-start-tour" type="button">▶ Start tour</button>
+        <button class="cin-btn-secondary" id="lawrence-open-profile" type="button">Open my profile</button>
+      </div>`;
+    hero.after(banner);
+    $("lawrence-start-tour").onclick = () => start60Tour();
+    $("lawrence-open-profile").onclick = () => openPersonSheet(LAWRENCE_ID, "story");
+  }
+  renderLawrenceBanner();
+  const _setViewerP = setViewer;
+  setViewer = function (pid, opts) {
+    _setViewerP(pid, opts);
+    renderLawrenceBanner();
+    renderAnnBanner();
+  };
+
+
+  // ---------- Ann personalized banner ----------
+  function renderAnnBanner() {
+    const existing = $("ann-banner");
+    if (viewerId !== ANN_ID) { if (existing) existing.remove(); return; }
+    if (existing) return;
+    const hero = document.querySelector("#view-home .hero");
+    if (!hero) return;
+    const banner = document.createElement("section");
+    banner.className = "ann-banner"; banner.id = "ann-banner";
+    banner.setAttribute("aria-label", "Personalized welcome for Ann Snyder");
+    banner.innerHTML = `<h3>Welcome, Ann</h3>
+      <p>Your path is ready: your story summary, Casey &amp; GJ, Jerry, your parents Robert &amp; Vera, and the ancestor fan — all framed around you.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px">
+        <button class="cin-btn-primary" id="ann-start-tour" type="button">▶ Start Ann path</button>
+        <button class="cin-btn-secondary" id="ann-open-profile" type="button">Open my profile</button>
+        <button class="cin-btn-secondary" id="ann-open-casey" type="button">Casey</button>
+        <button class="cin-btn-secondary" id="ann-open-gj" type="button">GJ</button>
+        <button class="cin-btn-secondary" id="ann-leave-voice" type="button">🎙 Leave your voice</button>
+      </div>`;
+    hero.after(banner);
+    $("ann-start-tour").onclick = () => start60Tour("ann");
+    $("ann-open-profile").onclick = () => openPersonSheet(ANN_ID, "story");
+    $("ann-open-casey").onclick = () => openPersonSheet("P_CASEY_SNYDER_COLE", "family");
+    $("ann-open-gj").onclick = () => openPersonSheet("P_GJ_SNYDER", "family");
+    $("ann-leave-voice").onclick = () => openLeaveVoice(ANN_ID);
+  }
+  renderAnnBanner();
+
+  // ---------- Leave your voice / story (review-first, no auto-publish) ----------
+  let voiceBlob = null, voiceBlobName = "", voiceRecorder = null, voiceChunks = [], voiceStream = null, voiceTimer = null, voiceStarted = 0;
+  function openLeaveVoice(aboutId) {
+    closeLeaveVoice();
+    const me = viewerId && byId.get(viewerId);
+    const about = (aboutId && byId.get(aboutId)) || me;
+    const modal = document.createElement("div");
+    modal.className = "voice-modal"; modal.id = "leave-voice-modal";
+    modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Leave your voice or story");
+    modal.innerHTML = `<div class="voice-sheet">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+        <div><h3>🎙 Leave your voice / story</h3>
+        <p>Record a memory, upload audio, or write it down. <b>Nothing uploads and nothing publishes automatically.</b>
+        Your submission downloads or shares from this device to Justin for review first.</p></div>
+        <button class="sh-close" id="lv-close" aria-label="Close">×</button>
+      </div>
+      <label for="lv-name">Your name</label>
+      <input id="lv-name" type="text" autocomplete="name" value="${esc(me ? me.names.display : "")}" placeholder="Your name">
+      <label for="lv-about">Who is this about?</label>
+      <input id="lv-about" type="text" list="lv-people" value="${esc(about ? about.names.display : "")}" placeholder="Person or family branch">
+      <datalist id="lv-people">${D.persons.map(p => `<option value="${esc(p.names.display)}">`).join("")}</datalist>
+      <label for="lv-relation">How are you connected?</label>
+      <input id="lv-relation" type="text" placeholder="e.g. daughter, cousin, family friend">
+      <label for="lv-prompt">Memory prompt</label>
+      <select id="lv-prompt">
+        <option value="">Choose a prompt…</option>
+        <option>A childhood memory</option><option>How they met / married</option>
+        <option>A holiday or family gathering</option><option>Work, school, or service</option>
+        <option>A saying, recipe, song, or tradition</option><option>The story behind a photo</option>
+        <option>Advice they gave me</option><option>Something I want descendants to know</option>
+        <option>Other memory</option>
+      </select>
+      <label for="lv-title">Title</label>
+      <input id="lv-title" type="text" placeholder="Short title for this memory">
+      <label for="lv-story">Written story (optional if recording)</label>
+      <textarea id="lv-story" placeholder="Tell it like you would at the kitchen table — names, places, and approximate years help."></textarea>
+      <div class="voice-record" id="lv-record-box">
+        <button id="lv-record" type="button">● Record with microphone</button>
+        <span id="lv-record-status" style="color:#ccfbf1;font-weight:800">No recording yet</span>
+        <span id="lv-record-time" aria-live="polite"></span>
+        <label for="lv-upload" style="margin:0">Or upload audio</label>
+        <input id="lv-upload" type="file" accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg">
+        <audio id="lv-playback" controls style="display:none"></audio>
+        <button id="lv-delete-audio" type="button" style="display:none">Delete audio</button>
+        <p style="margin:0;font-size:12.5px">Microphone needs browser permission. If recording is blocked, upload an audio file or write the story instead.</p>
+      </div>
+      <div class="voice-consent" id="lv-consent-box">
+        <label><input type="checkbox" id="lv-consent-review"> I agree this may be sent to Justin / family reviewers for review before any use.</label>
+        <label><input type="checkbox" id="lv-consent-privacy"> I understand this page does not upload or auto-publish my submission; I choose where to send the downloaded/shared file.</label>
+        <label><input type="radio" name="lv-use" value="publish-after-review" checked> After review, Justin may publish it on the family tree.</label>
+        <label><input type="radio" name="lv-use" value="private-review-only"> Keep it private for family review only — do not publish.</label>
+      </div>
+      <p id="lv-error" style="color:#fda4af;font-weight:800;min-height:20px"></p>
+      <div class="voice-actions">
+        <button class="primary" id="lv-download" type="button">Download submission</button>
+        <button id="lv-share" type="button">Share submission…</button>
+        <button id="lv-copy" type="button">Copy text</button>
+        <button id="lv-cancel" type="button">Cancel</button>
+      </div>
+    </div>`;
+    document.body.appendChild(modal);
+    const syncAudio = () => {
+      const audio = $("lv-playback"), del = $("lv-delete-audio"), status = $("lv-record-status");
+      if (voiceBlob) {
+        audio.src = URL.createObjectURL(voiceBlob); audio.style.display = "";
+        del.style.display = ""; status.textContent = "Audio ready: " + voiceBlobName;
+      } else {
+        audio.removeAttribute("src"); audio.style.display = "none";
+        del.style.display = "none"; status.textContent = "No recording yet";
+      }
+    };
+    syncAudio();
+    $("lv-close").onclick = closeLeaveVoice;
+    $("lv-cancel").onclick = closeLeaveVoice;
+    modal.addEventListener("click", e => { if (e.target === modal) closeLeaveVoice(); });
+    $("lv-delete-audio").onclick = () => { voiceBlob = null; voiceBlobName = ""; $("lv-upload").value = ""; syncAudio(); };
+    $("lv-upload").onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      voiceBlob = f; voiceBlobName = f.name; syncAudio(); toast("Audio attached — review consent, then download/share");
+    };
+    $("lv-record").onclick = async () => {
+      const btn = $("lv-record"), status = $("lv-record-status"), time = $("lv-record-time");
+      if (voiceRecorder && voiceRecorder.state === "recording") { voiceRecorder.stop(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        $("lv-error").textContent = "Microphone recording is not available in this browser — upload audio or write the story instead.";
+        return;
+      }
+      try {
+        voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        voiceChunks = [];
+        voiceRecorder = new MediaRecorder(voiceStream);
+        voiceRecorder.ondataavailable = e => { if (e.data && e.data.size) voiceChunks.push(e.data); };
+        voiceRecorder.onstop = () => {
+          clearInterval(voiceTimer);
+          const type = voiceRecorder.mimeType || "audio/webm";
+          voiceBlob = new Blob(voiceChunks, { type });
+          voiceBlobName = "family-voice-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") +
+            (type.includes("mp4") ? ".m4a" : type.includes("ogg") ? ".ogg" : ".webm");
+          if (voiceStream) voiceStream.getTracks().forEach(t => t.stop());
+          btn.textContent = "● Record again"; btn.classList.remove("recording");
+          time.textContent = ""; syncAudio();
+        };
+        voiceStarted = Date.now();
+        voiceRecorder.start();
+        btn.textContent = "■ Stop recording"; btn.classList.add("recording");
+        status.textContent = "Recording… speak now";
+        voiceTimer = setInterval(() => {
+          const sec = Math.floor((Date.now() - voiceStarted) / 1000);
+          time.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+        }, 250);
+      } catch (e) {
+        $("lv-error").textContent = "Microphone permission was blocked — upload audio or write the story instead.";
+      }
+    };
+    const submission = () => {
+      const data = {
+        name: $("lv-name").value.trim(), about: $("lv-about").value.trim(),
+        relation: $("lv-relation").value.trim(), prompt: $("lv-prompt").value,
+        title: $("lv-title").value.trim(), story: $("lv-story").value.trim(),
+        audio_file: voiceBlob ? voiceBlobName : "",
+        consent_review: $("lv-consent-review").checked,
+        consent_privacy: $("lv-consent-privacy").checked,
+        use: (document.querySelector('input[name="lv-use"]:checked') || {}).value || "",
+        submitted_at: new Date().toISOString(), viewer: me ? me.names.display : "",
+        status: "FOR JUSTIN REVIEW — NOT AUTO-PUBLISHED"
+      };
+      const text = ["FAMILY VOICE / STORY SUBMISSION", data.status, "",
+        "Name: " + data.name, "About: " + data.about, "Connection: " + data.relation,
+        "Prompt: " + data.prompt, "Title: " + data.title, "Audio file: " + (data.audio_file || "(none)"),
+        "Use after review: " + data.use, "Consent to review: " + (data.consent_review ? "yes" : "no"),
+        "Understands no upload/auto-publish: " + (data.consent_privacy ? "yes" : "no"),
+        "Submitted: " + data.submitted_at, "", "Story:", data.story || "(audio only)"].join("\n");
+      return { data, text };
+    };
+    const validate = () => {
+      const { data } = submission();
+      const err = !data.name ? "Add your name first."
+        : !data.prompt ? "Choose a memory prompt."
+        : (!data.story && !voiceBlob) ? "Write a story, record audio, or upload audio."
+        : !data.consent_review ? "Check consent for Justin/family review."
+        : !data.consent_privacy ? "Check that you understand nothing auto-publishes."
+        : "";
+      $("lv-error").textContent = err;
+      return !err;
+    };
+    const downloadBlob = (blob, name) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
+    $("lv-download").onclick = () => {
+      if (!validate()) return;
+      const { text } = submission();
+      downloadBlob(new Blob([text], { type: "text/plain" }), "family-story-submission.txt");
+      if (voiceBlob) setTimeout(() => downloadBlob(voiceBlob, voiceBlobName), 350);
+      toast("Submission downloaded — send it to Justin for review");
+    };
+    $("lv-copy").onclick = () => { if (validate()) copy(submission().text, "Submission text copied"); };
+    $("lv-share").onclick = async () => {
+      if (!validate()) return;
+      const { text } = submission();
+      const files = [new File([text], "family-story-submission.txt", { type: "text/plain" })];
+      if (voiceBlob) files.push(new File([voiceBlob], voiceBlobName, { type: voiceBlob.type || "audio/webm" }));
+      try {
+        if (navigator.canShare && navigator.canShare({ files })) {
+          await navigator.share({ title: "Family voice / story for Justin review", text, files });
+        } else if (navigator.share) {
+          await navigator.share({ title: "Family voice / story for Justin review", text });
+          if (voiceBlob) toast("Text shared — download the audio file too and send both to Justin");
+        } else {
+          $("lv-download").click();
+        }
+      } catch (e) { if (!e || e.name !== "AbortError") $("lv-download").click(); }
+    };
+    setTimeout(() => { const n = $("lv-name"); if (n) n.focus({ preventScroll: true }); }, 80);
+  }
+  function closeLeaveVoice() {
+    if (voiceRecorder && voiceRecorder.state === "recording") { try { voiceRecorder.stop(); } catch (e) {} }
+    if (voiceStream) voiceStream.getTracks().forEach(t => t.stop());
+    clearInterval(voiceTimer);
+    const modal = $("leave-voice-modal");
+    if (modal) modal.remove();
+  }
+  window.__openLeaveVoice = openLeaveVoice;
+  (function leaveVoiceHomeCard() {
+    const page = document.querySelector("#view-home .page");
+    if (!page || $("leave-voice-home-card")) return;
+    const card = document.createElement("section");
+    card.className = "leave-voice-card"; card.id = "leave-voice-home-card";
+    card.innerHTML = `<h3>🎙 Leave your voice / story</h3>
+      <p>Your memory belongs in this tree. Record with your microphone, upload audio, or write it down — Justin reviews everything before anything publishes.</p>
+      <button id="leave-voice-open-home" type="button">Leave a voice or story</button>`;
+    const welcome = $("welcome-wrap");
+    if (welcome) welcome.after(card); else page.appendChild(card);
+    $("leave-voice-open-home").onclick = () => openLeaveVoice(viewerId);
+  })();
+
+  // Auto-open 60-second tour ONLY when ?tour=60 is requested
+  if (initParam("tour") === "60") {
+    setTimeout(() => start60Tour(), 550);
+  }
+  if (initParam("tour") === "ann") {
+    setTimeout(() => start60Tour("ann"), 550);
   }
 })();
 
