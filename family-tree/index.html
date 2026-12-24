@@ -138,6 +138,25 @@ main{position:fixed;top:calc(var(--top-h) + env(safe-area-inset-top));
 .radial-yrs{pointer-events:none;fill:#66796c;font-family:system-ui,sans-serif;font-weight:600;
   paint-order:stroke;stroke:#fffdf6;stroke-linejoin:round}
 .radial-init{pointer-events:none;fill:#fffdf6;font-family:system-ui,sans-serif;font-weight:800;text-anchor:middle}
+.radial-svg[data-init="0"] .radial-init{display:none}
+.radial-link{stroke-linecap:round;stroke-width:calc(var(--lw,2) * var(--rz,1))}
+.radial-label-pill{fill:rgba(3,17,36,.80);stroke:rgba(103,232,249,.38);stroke-width:1}
+.radial-badge{position:absolute;left:10px;top:10px;background:rgba(3,17,36,.88);border:1px solid var(--line2);
+  color:#bae6fd;font-size:12px;font-weight:750;padding:6px 10px;border-radius:999px;pointer-events:none;
+  box-shadow:0 0 16px rgba(14,165,233,.30);max-width:calc(100% - 20px)}
+.btn-thisisme{background:linear-gradient(180deg,#0284c7,#0369a1);border:1.5px solid #67e8f9;color:#fff;
+  border-radius:999px;padding:10px 18px;font-weight:850;font-size:15px;cursor:pointer;min-height:48px;
+  box-shadow:0 0 20px rgba(34,211,238,.50)}
+.btn-thisisme:active{transform:scale(.97)}
+.this-is-you{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;
+  border:1.5px solid #34d399;color:#a7f3d0;font-weight:850;background:rgba(5,46,34,.72);
+  box-shadow:0 0 16px rgba(52,211,153,.35)}
+#everyone-pane .art-controls{flex-wrap:wrap;overflow:visible}
+#everyone-pane .art-controls>.chips{flex:1 1 100%;min-width:0;flex-wrap:wrap}
+#everyone-pane .art-controls>.preset-chips{flex:0 1 auto}
+#everyone-pane .zoom-btns{margin-left:auto}
+#everyone-pane .art-controls .chip{min-height:40px;padding:6px 11px;font-size:13px}
+#everyone-pane .art-controls button{min-height:40px}
 .art-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 2px}
 .art-legend i{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:4px}
 .face-stats{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 13px;font-size:13.5px;color:var(--muted);margin-bottom:10px}
@@ -802,6 +821,7 @@ button.card{font:inherit;color:inherit}
       <div id="art-title" class="subtxt"></div>
       <div class="radial-stage">
         <svg id="art-svg" class="radial-svg" viewBox="0 0 1000 1000" role="img" aria-label="Ancestor fan, all generations, pinch to zoom"></svg>
+        <div class="radial-badge" id="art-badge">Overview</div>
         <div class="radial-hint">Pinch / drag to explore &middot; tap a face</div>
       </div>
       <div class="art-legend" id="art-legend"></div>
@@ -840,7 +860,7 @@ button.card{font:inherit;color:inherit}
     </div></div>
     <div id="everyone-pane" style="display:none"><div class="art-wrap">
       <h2 style="color:var(--gold2);font-family:Georgia,serif">The Everyone Tree</h2>
-      <p class="subtxt">All <b>2008 people</b> in one tree around Justin &amp; Kristy — rings are steps of kinship, ribbons are family links. Pinch to zoom; names and faces surface as you go. The outer dashed ring is not yet linked in.</p>
+      <p class="subtxt">All <b>2008 people</b> around Justin &amp; Kristy. Start wide — everyone is a dot — then pinch into a branch and dots become faces and names. Tap any dot for their story. The outer dashed ring is not yet linked in.</p>
       <div class="art-controls">
         <span class="chips" id="everyone-chips" style="margin:0">
           <button class="chip on" data-ev="">Everyone</button>
@@ -851,14 +871,19 @@ button.card{font:inherit;color:inherit}
         </span>
         <span class="zoom-btns">
           <button id="ev-zoom-out" aria-label="Zoom out">&minus;</button>
-          <button id="ev-zoom-reset" aria-label="Reset zoom" style="font-size:13px">Reset</button>
+          <button id="ev-zoom-reset" aria-label="Reset zoom" style="font-size:13px">Whole tree</button>
           <button id="ev-zoom-in" aria-label="Zoom in">+</button>
+        </span>
+        <span class="chips preset-chips" style="margin:0">
+          <button class="chip" id="ev-close">Close family</button>
+          <button class="chip" id="ev-branches">Branches</button>
         </span>
       </div>
       <div id="ev-title" class="subtxt"></div>
       <div class="radial-stage">
         <svg id="ev-svg" class="radial-svg" viewBox="0 0 1000 1000" role="img" aria-label="Everyone tree, all 2008 people, pinch to zoom"></svg>
-        <div class="radial-hint">Pinch / drag to explore &middot; tap a face</div>
+        <div class="radial-badge" id="ev-badge">Overview &middot; everyone as dots</div>
+        <div class="radial-hint">Pinch into a branch &middot; tap a dot</div>
       </div>
       <div class="art-legend" id="ev-legend"></div>
     </div></div>
@@ -1304,6 +1329,23 @@ function relationshipInfoUncached(viewerId, targetId) {
 let viewerId = null;
 const relInfo = pid => viewerId ? relationshipInfo(viewerId, pid) : null;
 const relLabel = pid => { const r = relInfo(pid); return r ? r.label : ""; };
+// "This is me" — one tap on any living profile makes them the viewer and the
+// whole tree (relationships, stories, cards) reframes around them.
+function thisIsMeHtml(p) {
+  if (!p || !p.living) return "";
+  if (viewerId === p.id) return `<span class="this-is-you" role="status">&#10003; This is you</span>`;
+  const first = esc((p.names.given || p.names.display).split(/\s+/)[0]);
+  return `<button class="btn-thisisme" data-thisisme="${esc(p.id)}" aria-label="This is me — view the tree as ${esc(p.names.display)}">This is me</button>`;
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest && e.target.closest("[data-thisisme]");
+  if (!btn) return;
+  const p = byId.get(btn.dataset.thisisme);
+  if (!p || !p.living) return;
+  setViewer(p.id);
+  const first = (p.names.given || p.names.display).split(/\s+/)[0];
+  toast("Welcome, " + first + " — now every card shows how they connect to you");
+});
 function relPathHtml(info) {
   if (!info || !info.path || info.path.length < 2) return "";
   return info.path.map((id, i) => {
@@ -1433,10 +1475,11 @@ function renderFocus(anim) {
       <i class="tdot ${esc(p.evidence_tier)}"></i> ${esc(tierLbl(p.evidence_tier))}</div>
       ${viewerId ? `<div><span class="rel-pill">${esc(relLabel(p.id))}</span></div>` : ""}
       <div class="center-actions">
+        ${thisIsMeHtml(p)}
         <button class="btn-story" id="btn-focus-story">Story &amp; photos</button>
         <button class="btn-ghost" id="btn-focus-places">Places &amp; timeline</button>
       </div>
-      ${viewerId ? "" : `<button class="iam-cta" id="btn-iam-cta">I am&hellip; see how everyone connects to you</button>`}${sibHtml}
+      ${viewerId || p.living ? "" : `<button class="iam-cta" id="btn-iam-cta">I am&hellip; see how everyone connects to you</button>`}${sibHtml}
     </div>`;
 
   const spouses = spousesOf(p);
@@ -1541,7 +1584,8 @@ function openPersonSheet(pid, tab = "story") {
   $("sh-sub").textContent = parts.filter(Boolean).join(" · ")
     + (viewerId && p.id !== viewerId ? " · " + relLabel(p.id) : viewerId ? " · This is you" : "");
 
-  $("sh-actions").innerHTML = `<span class="badge ${esc(p.evidence_tier)}">${esc(p.evidence_tier)}</span>`
+  $("sh-actions").innerHTML = thisIsMeHtml(p)
+    + `<span class="badge ${esc(p.evidence_tier)}">${esc(p.evidence_tier)}</span>`
     + `<span class="badge">${esc(p.line)} line</span>`
     + `<button class="btn-gold" id="btn-recenter">Focus Here</button>`;
   $("btn-recenter").onclick = () => { closeSheet(); centerOnPerson(p.id); };
@@ -2242,9 +2286,17 @@ function setViewer(pid, opts = {}) {
     else localStorage.removeItem("ft-viewer-id");
   } catch (e) { /* private mode */ }
   updateIamButton();
+  try {
+    const q = new URLSearchParams(location.search);
+    if (viewerId) q.set("iam", viewerId); else q.delete("iam");
+    const qs = q.toString();
+    history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : ""));
+  } catch (e) { /* file:// */ }
   renderFocus();
   if (vmode==="art") renderArt();
   if (vmode==="river") renderRiver();
+  if (vmode==="everyone") renderEveryone();
+  if (previewPid && $("preview").classList.contains("open")) showPreview(previewPid);
   if (tabRendered.stories) renderStories();
   if (tabRendered.search) renderSearch();
   if (activeSheetPerson && $("sheet-bg").classList.contains("open"))
@@ -2434,6 +2486,7 @@ function showPreview(pid) {
      </div></div>
      <div class="pv-ex">${esc(storyExcerpt(p))}</div>
      <div class="pv-actions">
+       ${thisIsMeHtml(p)}
        <button class="btn-gold" id="pv-open">Open full story</button>
        <button class="chip" id="pv-focus">Focus here</button>
        <button class="chip" id="pv-journey">Journey on map</button>
@@ -2527,110 +2580,229 @@ function buildEveryoneLayout() {
   }
   const children = new Map();
   for (const [v, u] of parent) { if (!children.has(u)) children.set(u, []); children.get(u).push(v); }
-  const subtree = new Map();
+  // Group siblings by family line so colour branches stay together.
+  for (const kids of children.values()) kids.sort((a, b) =>
+    (lineStyle(byId.get(a)).name + byId.get(a).names.display)
+      .localeCompare(lineStyle(byId.get(b)).name + byId.get(b).names.display));
+  // Leaf-equal angular allocation: every leaf gets the same slice of circle,
+  // so dense branches spread out instead of collapsing into a blob.
+  const leafCount = new Map();
   for (let i = order.length - 1; i >= 0; i--) {
-    const u = order[i];
-    subtree.set(u, 1 + (children.get(u) || []).reduce((s, c) => s + subtree.get(c), 0));
+    const u = order[i], kids = children.get(u) || [];
+    leafCount.set(u, kids.length ? kids.reduce((sum, c) => sum + leafCount.get(c), 0) : 1);
   }
   const maxDepth = Math.max(...depth.values());
   const nodes = [], links = [], nodeByPid = new Map();
-  const radiusFor = g => g === 0 ? 0 : 58 + 404 * Math.pow(g / Math.max(maxDepth, 1), 0.55);
+  const depthCounts = new Map();
+  for (const g of depth.values()) depthCounts.set(g, (depthCounts.get(g) || 0) + 1);
+  const linkedTotal = depth.size;
+  const cumBefore = new Map(); let cum = 0;
+  for (let g = 0; g <= maxDepth; g++) { cumBefore.set(g, cum); cum += depthCounts.get(g) || 0; }
+  const radiusFor = g => g === 0 ? 0
+    : 66 + 392 * Math.sqrt(((cumBefore.get(g) || 0) + (depthCounts.get(g) || 0) / 2) / linkedTotal);
+  // Overview dots are deliberately small; semantic zoom grows them (capped).
+  const sizeFor = (g, p) => {
+    let size = g === 0 ? 27 : g === 1 ? 15 : g === 2 ? 12 : g === 3 ? 9.8 : g === 4 ? 8.2
+      : g === 5 ? 6.9 : g === 6 ? 5.9 : g === 7 ? 5.1 : g === 8 ? 4.6 : 4;
+    if (p.portrait && g >= 2) size = Math.min(13.5, size * 1.45);
+    return size;
+  };
   function place(pid, a0, a1) {
     const p = byId.get(pid), g = depth.get(pid);
-    const angle = (a0 + a1) / 2, r = radiusFor(g);
-    let size = g === 0 ? 40 : g === 1 ? 25 : g === 2 ? 20 : g === 3 ? 16 : g === 4 ? 13 : g === 5 ? 11 : g <= 8 ? 8.5 : 6.5;
-    if (p.portrait) size = Math.max(size, 15);
-    const node = {pid, p, gen: g, angle, x: 500 + r * Math.cos(angle), y: 500 + r * Math.sin(angle),
-                  r: size, sector: a1 - a0};
+    const angle = (a0 + a1) / 2, ringR = radiusFor(g);
+    // Justin/Kristy sit side by side at the centre, each facing their half.
+    const x = g === 0 ? 500 + (pid === roots[0] ? 37 : -37) : 500 + ringR * Math.cos(angle);
+    const y = g === 0 ? 500 : 500 + ringR * Math.sin(angle);
+    const node = {pid, p, gen: g, angle, x, y, ringR, r: sizeFor(g, p), sector: a1 - a0,
+                  fixed: g === 0};
     nodes.push(node); nodeByPid.set(pid, node);
-    const kids = (children.get(pid) || []).slice().sort((a, b) => subtree.get(b) - subtree.get(a));
-    const total = kids.reduce((s, c) => s + Math.pow(subtree.get(c), 0.72), 0) || 1;
+    const kids = children.get(pid) || [];
+    const total = kids.reduce((sum, c) => sum + leafCount.get(c), 0) || 1;
     let cur = a0;
     for (const c of kids) {
-      const span = (a1 - a0) * Math.pow(subtree.get(c), 0.72) / total;
+      const span = (a1 - a0) * leafCount.get(c) / total;
       place(c, cur, cur + span);
       links.push({from: node, to: nodeByPid.get(c)});
       cur += span;
     }
   }
-  // Justin half / Kristy half
+  // Justin half (right) / Kristy half (left)
   place(roots[0], -Math.PI / 2, Math.PI / 2);
   place(roots[1], Math.PI / 2, Math.PI * 1.5);
-  // unlinked outer ring
+  // Unlinked outer ring
   const unlinked = D.persons.filter(p => !depth.has(p.id));
   unlinked.forEach((p, i) => {
     const angle = -Math.PI / 2 + (i / Math.max(unlinked.length, 1)) * Math.PI * 2;
-    const node = {pid: p.id, p, gen: maxDepth + 1, angle,
+    const node = {pid: p.id, p, gen: maxDepth + 1, angle, ringR: 478,
                   x: 500 + 478 * Math.cos(angle), y: 500 + 478 * Math.sin(angle),
-                  r: p.portrait ? 13 : 6, sector: 0, unlinked: true};
+                  r: p.portrait ? 7 : 4.2, sector: 0, unlinked: true, fixed: true};
     nodes.push(node); nodeByPid.set(p.id, node);
   });
+  // Collision relaxation: nudge overlapping dots apart (spatial grid, roots
+  // and the outer ring fixed), with a gentle pull back to their kinship ring.
+  const CELL = 26;
+  for (let iter = 0; iter < 64; iter++) {
+    const grid = new Map();
+    nodes.forEach((n, i) => {
+      const k = Math.floor(n.x / CELL) + ":" + Math.floor(n.y / CELL);
+      if (!grid.has(k)) grid.set(k, []);
+      grid.get(k).push(i);
+    });
+    let movedAny = false;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      const gx = Math.floor(a.x / CELL), gy = Math.floor(a.y / CELL);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        for (const j of grid.get((gx + dx) + ":" + (gy + dy)) || []) {
+          if (j <= i) continue;
+          const b = nodes[j];
+          const want = (a.r + b.r) * 0.94 + 1.4;
+          let vx = b.x - a.x, vy = b.y - a.y;
+          let dist = Math.hypot(vx, vy);
+          if (dist >= want) continue;
+          if (dist < 0.01) { vx = Math.cos(a.angle + j); vy = Math.sin(a.angle + j); dist = 1; }
+          const push = Math.min((want - dist) / 2, 4);
+          const ux = vx / dist, uy = vy / dist;
+          if (!a.fixed) { a.x -= ux * push; a.y -= uy * push; movedAny = true; }
+          if (!b.fixed) { b.x += ux * push; b.y += uy * push; movedAny = true; }
+        }
+      }
+    }
+    for (const n of nodes) {
+      if (n.fixed || n.gen === 0) continue;
+      const dx = n.x - 500, dy = n.y - 500;
+      const dist = Math.hypot(dx, dy) || 1;
+      const target = n.ringR + (dist - n.ringR) * 0.80; // soft ring pull
+      const clamped = Math.min(476, Math.max(56, target));
+      n.x = 500 + dx / dist * clamped;
+      n.y = 500 + dy / dist * clamped;
+      n.angle = Math.atan2(n.y - 500, n.x - 500);
+    }
+    if (!movedAny) break;
+  }
   return {nodes, links, maxGen: maxDepth + 1, root: byId.get(roots[0]), kind: "everyone",
           unlinked: unlinked.length,
           ringRadii: Array.from({length: maxDepth + 1}, (_, i) => radiusFor(i + 1))};
 }
-function radialLabelCandidates(state) {
-  const z = state.z, layout = state.layout;
-  const maxGenShown = layout.kind === "fan"
-    ? (z < 1.35 ? 3 : z < 2.1 ? 5 : z < 3.1 ? 7 : z < 4.4 ? 9 : z < 6 ? 11 : 99)
-    : (z < 1.35 ? 2 : z < 2.1 ? 4 : z < 3.1 ? 6 : z < 4.4 ? 9 : z < 6 ? 12 : 99);
-  return layout.nodes.filter(n => n.gen <= maxGenShown || (n.p.portrait && z >= 2.1 && n.gen <= maxGenShown + 3));
+function radialScale(state) {
+  // Semantic zoom: nodes grow with sqrt(zoom), not linearly, so zooming
+  // separates people instead of inflating them into a bigger blob.
+  const exp = state.layout && state.layout.kind === "everyone" ? 0.5 : 0.42;
+  return Math.pow(state.z, -exp);
 }
 function renderRadialLabels(state) {
   const g = document.querySelector(`#${state.svgId} .radial-labels`);
   if (!g || !state.layout) return;
-  const z = state.z;
-  const font = Math.max(8.5, 29 / z);
-  const showYears = z >= 1.9;
-  const cands = radialLabelCandidates(state).slice().sort((a, b) =>
-    a.gen - b.gen || (b.p.portrait ? 1 : 0) - (a.p.portrait ? 1 : 0));
-  const placed = state.layout.kind === "fan" ? [{x0:398,x1:602,y0:540,y1:602}] : [];
+  const z = state.z, layout = state.layout, everyone = layout.kind === "everyone";
+  // Constant on-screen label size at every zoom (no floor that explodes).
+  const font = (z < 1.45 ? 27 : 31) / z, fontY = 24 / z;
+  const showYears = z >= (everyone ? 2.0 : 1.9);
+  const cap = z < 1.45 ? 12 : z < 2.2 ? 24 : z < 3.5 ? 36 : 54;
+  const scale = radialScale(state);
+  // Viewport in layout coordinates.
+  const vx0 = (0 - state.tx) / z, vx1 = (1000 - state.tx) / z;
+  const vy0 = (0 - state.ty) / z, vy1 = (1000 - state.ty) / z;
+  const margin = 190 / z;
+  const dim = state.dimFilter || null;
+  let cands = layout.nodes.filter(n => {
+    if (!everyone && n.gen === 0) return false;
+    if (dim && !dim(n.p)) return false;
+    if (n.x < vx0 - margin || n.x > vx1 + margin || n.y < vy0 - margin || n.y > vy1 + margin) return false;
+    if (everyone && z < 1.45) return n.gen <= 2;
+    if (everyone && z < 2.0) return n.gen <= 6 || n.p.portrait;
+    return true;
+  });
+  const score = n => (n.gen <= 2 ? 100 : 0) + (n.p.portrait ? 30 : 0)
+    + (n.p.living ? 12 : 0) + ((n.p.story_ids || []).length ? 8 : 0) - n.gen * 2;
+  cands.sort((a, b) => score(b) - score(a) || a.gen - b.gen);
+  // Obstacle grid of nearby node discs (effective, counter-scaled radius).
+  if (!layout._labelGrid) {
+    const grid = new Map(), CELL = 64;
+    for (const n of layout.nodes) {
+      const k = Math.floor(n.x / CELL) + ":" + Math.floor(n.y / CELL);
+      if (!grid.has(k)) grid.set(k, []);
+      grid.get(k).push(n);
+    }
+    layout._labelGrid = grid;
+  }
+  const nearNodes = box => {
+    const out = [], CELL = 64;
+    for (let gx = Math.floor(box.x0 / CELL); gx <= Math.floor(box.x1 / CELL); gx++)
+      for (let gy = Math.floor(box.y0 / CELL); gy <= Math.floor(box.y1 / CELL); gy++)
+        out.push(...(layout._labelGrid.get(gx + ":" + gy) || []));
+    return out;
+  };
+  const placed = everyone ? [] : [{x0: 398, x1: 602, y0: 540, y1: 602}];
+  const pad = 4 / z, padX = 9 / z;
   let html = "";
   for (const n of cands) {
-    if (n.gen === 0) continue;
-    // viewport culling in viewBox coords
-    const sx = n.x * z + state.tx, sy = n.y * z + state.ty;
-    if (sx < -160 || sx > 1160 || sy < -80 || sy > 1080) continue;
-    const name = z >= 3.1 ? n.p.names.display : shortName(n.p);
+    if (placed.length >= cap + (everyone ? 0 : 1)) break;
+    let name = z >= 3.4 ? n.p.names.display : shortName(n.p);
+    if (name.length > 28) name = name.slice(0, 27).trim() + "…";
     const years = showYears ? lifespan(n.p) : "";
-    const w = Math.max(name.length * font * 0.5, years.length * font * 0.36) + 10;
-    const h = font * (showYears ? 2.05 : 1.25);
-    const pad = 3 / z;
-    const obstacles = state.layout.nodes.filter(m => m !== n && (m.gen <= 5 || m.p.portrait));
-    let chosen = null;
-    const sides = Math.cos(n.angle) >= -0.18 ? [true, false] : [false, true];
-    for (const right of sides) {
-      for (const dy of [0, -font * 1.15, font * 1.15, -font * 2.3, font * 2.3]) {
-        const x = right ? n.x + n.r + 9 / z : n.x - n.r - 9 / z;
-        const cy = n.y + dy;
-        const box = {x0: right ? x : x - w, x1: right ? x + w : x, y0: cy - h / 2, y1: cy + h / 2};
-        if (box.x0 < 8 || box.x1 > 992) continue;
-        if (placed.some(b => box.x0 < b.x1 + pad && box.x1 > b.x0 - pad && box.y0 < b.y1 + pad && box.y1 > b.y0 - pad)) continue;
-        if (obstacles.some(m => box.x0 < m.x + m.r * 0.78 && box.x1 > m.x - m.r * 0.78 &&
-                                box.y0 < m.y + m.r * 0.78 && box.y1 > m.y - m.r * 0.78)) continue;
-        chosen = {right, x, cy, box};
-        break;
-      }
-      if (chosen) break;
+    const w = Math.max(name.length * font * 0.52, years.length * fontY * 0.5) + padX * 2;
+    const h = font * (years ? 2.38 : 1.5);
+    const nr = n.r * scale + 7 / z;
+    const sideSpots = [
+      {x0: n.x + nr, y0: n.y - h / 2},                       // right
+      {x0: n.x - nr - w, y0: n.y - h / 2},                   // left
+      {x0: n.x - w / 2, y0: n.y - nr - h},                   // above
+      {x0: n.x - w / 2, y0: n.y + nr}];                     // below
+    const spots = (everyone && n.gen === 0
+      ? [sideSpots[3], sideSpots[2], sideSpots[0], sideSpots[1]] : sideSpots).concat([
+      {x0: n.x + nr, y0: n.y - nr - h}, {x0: n.x - nr - w, y0: n.y - nr - h},
+      {x0: n.x + nr, y0: n.y + nr}, {x0: n.x - nr - w, y0: n.y + nr},
+      {x0: n.x + nr, y0: n.y - h * 1.7}, {x0: n.x - nr - w, y0: n.y - h * 1.7},
+      {x0: n.x + nr, y0: n.y + h * 0.7}, {x0: n.x - nr - w, y0: n.y + h * 0.7}
+    ]);
+    let box = null;
+    for (const sp of spots) {
+      const b = {x0: sp.x0, x1: sp.x0 + w, y0: sp.y0, y1: sp.y0 + h};
+      if (b.x0 < vx0 + 6 / z || b.x1 > vx1 - 6 / z || b.y0 < vy0 + 6 / z || b.y1 > vy1 - 6 / z) continue;
+      if (placed.some(o => b.x0 < o.x1 + pad && b.x1 > o.x0 - pad && b.y0 < o.y1 + pad && b.y1 > o.y0 - pad)) continue;
+      if (nearNodes(b).some(m => m !== n && (n.gen === 0 ? m.gen === 0 : m.gen <= (everyone ? 2 : 3)) &&
+          b.x0 < m.x + m.r * scale * 0.8 && b.x1 > m.x - m.r * scale * 0.8 &&
+          b.y0 < m.y + m.r * scale * 0.8 && b.y1 > m.y - m.r * scale * 0.8)) continue;
+      box = b; break;
     }
-    if (!chosen) continue;
-    placed.push(chosen.box);
-    const anchor = chosen.right ? "start" : "end";
-    html += `<text class="radial-lbl" x="${chosen.x.toFixed(1)}" y="${(chosen.cy - (showYears ? font * 0.18 : -font * 0.36)).toFixed(1)}" font-size="${font.toFixed(1)}" stroke-width="${(3.4 / z).toFixed(2)}" text-anchor="${anchor}">${esc(name)}</text>`;
-    if (years) {
-      html += `<text class="radial-yrs" x="${chosen.x.toFixed(1)}" y="${(chosen.cy + font * 0.86).toFixed(1)}" font-size="${(font * 0.72).toFixed(1)}" stroke-width="${(3 / z).toFixed(2)}" text-anchor="${anchor}">${esc(years)}</text>`;
-    }
+    if (!box) continue;
+    placed.push(box);
+    const tx = box.x0 + padX;
+    html += `<rect class="radial-label-pill" x="${box.x0.toFixed(1)}" y="${box.y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${(h / 2).toFixed(1)}"/>`;
+    html += `<text class="radial-lbl" x="${tx.toFixed(1)}" y="${(box.y0 + font * 1.04).toFixed(1)}" font-size="${font.toFixed(2)}" stroke-width="${(2.6 / z).toFixed(2)}">${esc(name)}</text>`;
+    if (years) html += `<text class="radial-yrs" x="${tx.toFixed(1)}" y="${(box.y0 + font * 1.04 + fontY * 1.3).toFixed(1)}" font-size="${fontY.toFixed(2)}" stroke-width="${(2.2 / z).toFixed(2)}">${esc(years)}</text>`;
   }
   g.innerHTML = html;
-  state.labelCount = placed.length;
+  state.labelCount = placed.length - (everyone ? 0 : 1);
+}
+function updateRadialDetail(state) {
+  const svg = $(state.svgId);
+  if (!svg || !state.layout) return;
+  const scale = radialScale(state);
+  svg.dataset.init = state.z >= 2.1 ? "1" : "0";
+  svg.style.setProperty("--rz", (1 / Math.sqrt(state.z)).toFixed(3));
+  const hitR = Math.max(4, Math.min(48 / state.z, 34));
+  for (const rec of state.nodeEls || []) {
+    rec.scaleEl.setAttribute("transform", `scale(${scale.toFixed(3)})`);
+    rec.hitEl.setAttribute("r", Math.max(rec.node.r * scale, hitR).toFixed(1));
+  }
+  const badge = state.badgeId && $(state.badgeId);
+  if (badge) {
+    const everyone = state.layout.kind === "everyone";
+    const stage = state.z < 1.45 ? (everyone ? "Overview · everyone as dots" : "Overview")
+      : state.z < 3 ? "Branch view · names appearing"
+      : "Close-up · tap a face for their story";
+    badge.textContent = stage + " · " + state.z.toFixed(1) + "×";
+  }
+  renderRadialLabels(state);
 }
 function applyRadialTransform(state) {
   const vp = document.querySelector(`#${state.svgId} .radial-viewport`);
   if (vp) vp.setAttribute("transform", `translate(${state.tx.toFixed(1)} ${state.ty.toFixed(1)}) scale(${state.z.toFixed(3)})`);
-  if (!state.raf) state.raf = requestAnimationFrame(() => { state.raf = 0; renderRadialLabels(state); });
+  if (!state.raf) state.raf = requestAnimationFrame(() => { state.raf = 0; updateRadialDetail(state); });
 }
 function clampRadial(state) {
-  state.z = Math.min(9, Math.max(1, state.z));
+  state.z = Math.min(12, Math.max(1, state.z));
   const lo = 640 - 1000 * state.z, hi = 360;
   state.tx = Math.min(hi, Math.max(lo, state.tx));
   state.ty = Math.min(hi, Math.max(lo, state.ty));
@@ -2638,13 +2810,30 @@ function clampRadial(state) {
 }
 function zoomRadial(state, factor, cx = 500, cy = 500) {
   const z0 = state.z;
-  state.z = Math.min(9, Math.max(1, z0 * factor));
+  state.z = Math.min(12, Math.max(1, z0 * factor));
   const k = state.z / z0;
   state.tx = cx - (cx - state.tx) * k;
   state.ty = cy - (cy - state.ty) * k;
   clampRadial(state);
   applyRadialTransform(state);
 }
+function animateRadial(state, z, tx, ty) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const from = {z: state.z, tx: state.tx, ty: state.ty};
+  const to = {z, tx, ty};
+  if (reduce) { Object.assign(state, to); clampRadial(state); applyRadialTransform(state); return; }
+  const t0 = performance.now(), dur = 480;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+    state.z = from.z + (to.z - from.z) * e;
+    state.tx = from.tx + (to.tx - from.tx) * e;
+    state.ty = from.ty + (to.ty - from.ty) * e;
+    clampRadial(state); applyRadialTransform(state);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const radialCentered = z => ({z, tx: 500 - 500 * z, ty: 500 - 500 * z});
 function bindRadialGestures(state) {
   const svg = $(state.svgId);
   if (!svg || svg.dataset.bound) return;
@@ -2682,7 +2871,7 @@ function bindRadialGestures(state) {
         state.tx += mid.x - lastMid.x;
         state.ty += mid.y - lastMid.y;
         const z0 = state.z;
-        state.z = Math.min(9, Math.max(1, z0 * dist / lastDist));
+        state.z = Math.min(12, Math.max(1, z0 * dist / lastDist));
         const k = state.z / z0;
         state.tx = mid.x - (mid.x - state.tx) * k;
         state.ty = mid.y - (mid.y - state.ty) * k;
@@ -2706,43 +2895,50 @@ function bindRadialGestures(state) {
   }, {passive: false});
   svg.addEventListener("dblclick", e => {
     const pt = toSvg(e);
-    zoomRadial(state, state.z >= 4 ? 1 / state.z : 1.9, pt.x, pt.y);
+    zoomRadial(state, state.z >= 6 ? 1 / state.z : 2, pt.x, pt.y);
   });
 }
 function renderRadial(state, layout, colorMode, dimFilter) {
   state.layout = layout;
+  state.dimFilter = dimFilter || null;
   const svg = $(state.svgId);
+  const everyone = layout.kind === "everyone";
+  // Portrait clips live in node-local coords (0,0) so counter-scaling works.
   const defs = layout.nodes.filter(n => n.p.portrait).map((n, i) =>
-    `<clipPath id="${state.key}-clip-${i}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${(n.r - 1.5).toFixed(1)}"/></clipPath>`).join("");
+    `<clipPath id="${state.key}-clip-${i}"><circle cx="0" cy="0" r="${(n.r - 1.2).toFixed(1)}"/></clipPath>`).join("");
   let clipIdx = -1;
   const rings = layout.ringRadii.map((r, i) =>
-    `<circle cx="500" cy="500" r="${r.toFixed(1)}" fill="none" stroke="${i % 2 ? "rgba(56,189,248,.13)" : "rgba(103,232,249,.22)"}" stroke-width="1.2"/>`).join("");
+    `<circle cx="500" cy="500" r="${r.toFixed(1)}" fill="none" stroke="${i % 2 ? "rgba(56,189,248,.10)" : "rgba(103,232,249,.17)"}" stroke-width="1.1"/>`).join("");
   const links = layout.links.map(l => {
     const mx = (l.from.x + l.to.x) / 2, my = (l.from.y + l.to.y) / 2;
     const cxp = 500 + (mx - 500) * 0.82, cyp = 500 + (my - 500) * 0.82;
-    const w = Math.max(1.1, 5.2 - l.to.gen * 0.42);
-    const dim = dimFilter && !dimFilter(l.to.p) ? 0.07 : 0.5;
-    return `<path d="M${l.from.x.toFixed(1)} ${l.from.y.toFixed(1)} Q${cxp.toFixed(1)} ${cyp.toFixed(1)} ${l.to.x.toFixed(1)} ${l.to.y.toFixed(1)}" fill="none" stroke="${nodeFill(l.to.p, colorMode)}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="${dim}"/>`;
+    const w = everyone ? Math.max(0.8, 2.6 - l.to.gen * 0.2) : Math.max(1.1, 5.2 - l.to.gen * 0.42);
+    const dim = dimFilter && !dimFilter(l.to.p) ? 0.035 : (everyone ? 0.34 : 0.5);
+    return `<path class="radial-link" style="--lw:${w.toFixed(2)}" d="M${l.from.x.toFixed(1)} ${l.from.y.toFixed(1)} Q${cxp.toFixed(1)} ${cyp.toFixed(1)} ${l.to.x.toFixed(1)} ${l.to.y.toFixed(1)}" fill="none" stroke="${nodeFill(l.to.p, colorMode)}" opacity="${dim}"/>`;
   }).join("");
   const nodes = layout.nodes.map(n => {
-    const dim = dimFilter && !dimFilter(n.p) ? 0.13 : 1;
+    const dim = dimFilter && !dimFilter(n.p) ? (everyone ? 0.07 : 0.13) : 1;
     const fill = nodeFill(n.p, colorMode);
     let inner = "";
     if (n.p.portrait) {
       clipIdx++;
-      inner = `<image href="media/${esc(n.p.portrait)}" x="${(n.x - n.r).toFixed(1)}" y="${(n.y - n.r).toFixed(1)}" width="${(n.r * 2).toFixed(1)}" height="${(n.r * 2).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${state.key}-clip-${clipIdx})" pointer-events="none"/>`;
-    } else if (n.r >= 13) {
-      inner = `<text class="radial-init" x="${n.x.toFixed(1)}" y="${(n.y + n.r * 0.36).toFixed(1)}" font-size="${(n.r * 0.92).toFixed(1)}">${esc(initials(n.p))}</text>`;
+      inner = `<image href="media/${esc(n.p.portrait)}" x="${(-n.r).toFixed(1)}" y="${(-n.r).toFixed(1)}" width="${(n.r * 2).toFixed(1)}" height="${(n.r * 2).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${state.key}-clip-${clipIdx})" pointer-events="none"/>`;
+    } else if (n.r >= 7) {
+      inner = `<text class="radial-init" x="0" y="${(n.r * 0.36).toFixed(1)}" font-size="${(n.r * 0.92).toFixed(1)}">${esc(initials(n.p))}</text>`;
     }
-    return `<g class="radial-node" data-rpid="${esc(n.pid)}" opacity="${dim}">
-      <circle class="face-ring" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" fill="${fill}" ${n.unlinked ? 'stroke-dasharray="4 3"' : ""}/>
-      ${inner}<title>${esc(n.p.names.display)} ${esc(lifespan(n.p))}</title></g>`;
+    return `<g class="radial-node" data-rpid="${esc(n.pid)}" opacity="${dim}" transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})">
+      <circle class="radial-hit" cx="0" cy="0" r="${Math.max(n.r, 20).toFixed(1)}" fill="transparent"/>
+      <g class="node-scale">
+        <circle class="face-ring" cx="0" cy="0" r="${n.r.toFixed(1)}" fill="${fill}" ${n.unlinked ? 'stroke-dasharray="4 3"' : ""}/>
+        ${inner}
+      </g>
+      <title>${esc(n.p.names.display)} ${esc(lifespan(n.p))}</title></g>`;
   }).join("");
   const root = layout.root;
   const rootLabel = layout.kind === "fan"
     ? `<text x="500" y="${500 + layout.nodes[0].r + 26}" text-anchor="middle" font-size="23" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif" paint-order="stroke" stroke="#020610" stroke-width="6">${esc(shortName(root))}</text>
        <text x="500" y="${500 + layout.nodes[0].r + 50}" text-anchor="middle" font-size="16" fill="#aec9de" font-family="system-ui" paint-order="stroke" stroke="#020610" stroke-width="5">${esc(lifespan(root))}${viewerId && viewerId !== root.id ? " · " + esc(relLabel(root.id)) : ""}</text>`
-    : `<text x="500" y="500" text-anchor="middle" font-size="19" font-weight="700" fill="#eaf6ff" font-family="Georgia,serif" paint-order="stroke" stroke="#020610" stroke-width="5">Justin &amp; Kristy</text>`;
+    : "";
   svg.innerHTML = `<defs>${defs}</defs>
     <circle cx="500" cy="500" r="492" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
     <circle cx="500" cy="500" r="482" fill="none" stroke="rgba(103,232,249,.42)" stroke-width="1.2"/>
@@ -2751,6 +2947,9 @@ function renderRadial(state, layout, colorMode, dimFilter) {
       <g class="radial-labels"></g>
       ${rootLabel}
     </g>`;
+  state.nodeEls = [...svg.querySelectorAll(".radial-node")].map((el, i) => ({
+    node: layout.nodes[i], scaleEl: el.querySelector(".node-scale"), hitEl: el.querySelector(".radial-hit")
+  }));
   svg.querySelectorAll("[data-rpid]").forEach(el => {
     el.addEventListener("click", () => {
       if (Date.now() < state.suppressUntil) return;
@@ -2763,7 +2962,7 @@ function renderRadial(state, layout, colorMode, dimFilter) {
   bindRadialGestures(state);
   clampRadial(state);
   applyRadialTransform(state);
-  renderRadialLabels(state);
+  updateRadialDetail(state);
 }
 function legendHtml(mode) {
   if (mode === "tier") return `<span><i style="background:#34d399"></i>Verified</span><span><i style="background:#fbbf24"></i>Tree claim</span><span><i style="background:#fb923c"></i>Candidate</span><span><i style="background:#c4b5fd"></i>Open</span>`;
@@ -2772,7 +2971,7 @@ function legendHtml(mode) {
     .map(v => `<span><i style="background:${v.base}"></i>${v.name}</span>`).join("");
 }
 // ---------- Ancestor Fan ----------
-const artState = radialState("art", "art-svg");
+const artState = radialState("art", "art-svg"); artState.badgeId = "art-badge";
 function artRootId() { return artRootMode === "kristy" ? D.meta.root_right : artRootMode === "focus" ? focusId : D.meta.root_left; }
 function renderArt() {
   faceStats();
@@ -2792,7 +2991,7 @@ document.querySelectorAll("[data-artroot]").forEach(b => b.onclick = () => {
 $("art-color").onchange = renderArt;
 $("art-zoom-in").onclick = () => zoomRadial(artState, 1.45);
 $("art-zoom-out").onclick = () => zoomRadial(artState, 1 / 1.45);
-$("art-zoom-reset").onclick = () => { artState.z = 1; artState.tx = 0; artState.ty = 0; applyRadialTransform(artState); };
+$("art-zoom-reset").onclick = () => { const t = radialCentered(1); animateRadial(artState, t.z, t.tx, t.ty); };
 $("art-print").onclick = () => window.print();
 // Poster: every label, print scale, faces embedded
 async function buildPosterSvg() {
@@ -2883,7 +3082,7 @@ $("art-poster-png").onclick = async () => {
   canvas.toBlob(b => downloadBlob(b, "ancestor-fan-poster.png"), "image/png");
 };
 // ---------- Everyone Tree ----------
-const evState = radialState("ev", "ev-svg");
+const evState = radialState("ev", "ev-svg"); evState.badgeId = "ev-badge";
 let everyoneLayout = null;
 function renderEveryone() {
   if (!everyoneLayout) everyoneLayout = buildEveryoneLayout();
@@ -2893,7 +3092,7 @@ function renderEveryone() {
     evFilter === "photo" ? !!p.portrait :
     evFilter === "living" ? p.living : true;
   renderRadial(evState, everyoneLayout, "line", dim);
-  $("ev-title").textContent = `${everyoneLayout.nodes.length} people · ${everyoneLayout.maxGen} rings of kinship · ${everyoneLayout.unlinked} not yet linked (outer ring)`;
+  $("ev-title").textContent = `${everyoneLayout.nodes.length.toLocaleString()} people · close family in the middle, distant kin toward the edge · ${everyoneLayout.unlinked} not yet linked (outer ring)`;
   $("ev-legend").innerHTML = legendHtml("line");
 }
 document.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => {
@@ -2901,9 +3100,11 @@ document.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-ev]").forEach(x => x.classList.toggle("on", x === b));
   renderEveryone();
 });
-$("ev-zoom-in").onclick = () => zoomRadial(evState, 1.45);
-$("ev-zoom-out").onclick = () => zoomRadial(evState, 1 / 1.45);
-$("ev-zoom-reset").onclick = () => { evState.z = 1; evState.tx = 0; evState.ty = 0; applyRadialTransform(evState); };
+$("ev-zoom-in").onclick = () => zoomRadial(evState, 1.5);
+$("ev-zoom-out").onclick = () => zoomRadial(evState, 1 / 1.5);
+$("ev-zoom-reset").onclick = () => { const t = radialCentered(1); animateRadial(evState, t.z, t.tx, t.ty); };
+$("ev-close").onclick = () => { const t = radialCentered(3.6); animateRadial(evState, t.z, t.tx, t.ty); };
+$("ev-branches").onclick = () => { const t = radialCentered(2); animateRadial(evState, t.z, t.tx, t.ty); };
 // ---------- River of Generations ----------
 function generationMap() {
   const gen = new Map([[D.meta.root_left, 0], [D.meta.root_right, 0]]);
